@@ -1,0 +1,16 @@
+# Maintained application checkpoint identities
+
+These locally available source archives have been CRC and manifest verified. They are not yet uploaded to this repository.
+
+| Version | SHA-256 | Manifest entries |
+|---|---|---:|
+| v0.6.0 | `6797be34e0a018ce61c58804ab7bc0e1fc7e8980335a07600a6332fa9eb98fcf` | 105 |
+| v0.7.0 | `47caeaff27ab9043d69c321674180ef3f98aa2a7677c50a50078430c2544c051` | 123 |
+| v0.8.0 | `66d2b4abaefb266ab869c8704e99b1f4844db383f9d5bd65681fbbed52814959` | 149 |
+| v0.8.1 | `183991e6aecd2c80d1bed264acd59ce3b4c9d5a798e614fd7713110641926330` | 151 |
+| v0.8.2 | `6ecc372a374312e1f450dfdaebb90a0d69492c9c32cb88be401fc06ca4241dbd` | 152 |
+| v0.8.3 | `20e961124afb7aedef4e7e16b471faa70cdfb71f32f7654970a519b574813575` | 171 |
+
+The separately reported v0.7.1 checkpoint was not supplied as a standalone archive; no tag will be fabricated for it.
+
+The intended repository backup includes exact application snapshots, Astra research and assurance, independent acceptance tools and their historical evidence. Original proposal authority and release HOLD are preserved.
