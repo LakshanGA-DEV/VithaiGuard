@@ -1,0 +1,29 @@
+=== VithaiGuard v0.8.5 Genuine Sandbox Frontend Build Probe ===
+Timestamp UTC: 2026-12-05T08:40:17Z
+Node version : v18.20.4
+npm version  : 9.2.0
+Donor lockfile SHA-256: 0b88af960c55bb05e806420882c3811caca36f5d5db9c303f18f4b5b54c4f7c2
+--- Attempting: npm ci --no-audit --no-fund ---
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: '@playwright/test@1.65.2',
+npm WARN EBADENGINE   required: { node: '>=20' },
+npm WARN EBADENGINE   current: { node: 'v18.20.4', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'playwright@1.65.2',
+npm WARN EBADENGINE   required: { node: '>=20' },
+npm WARN EBADENGINE   current: { node: 'v18.20.4', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm WARN EBADENGINE Unsupported engine {
+npm WARN EBADENGINE   package: 'playwright-core@1.65.2',
+npm WARN EBADENGINE   required: { node: '>=20' },
+npm WARN EBADENGINE   current: { node: 'v18.20.4', npm: '9.2.0' }
+npm WARN EBADENGINE }
+npm ERR! code EAI_AGAIN
+npm ERR! syscall getaddrinfo
+npm ERR! errno EAI_AGAIN
+npm ERR! request to https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
+
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /home/spark/.npm/_logs/2026-12-05T08_40_18_110Z-debug-0.log
+Exit code: 1

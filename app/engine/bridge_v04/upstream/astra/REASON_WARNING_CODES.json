@@ -1,0 +1,284 @@
+{
+  "version": "1.0.0-review",
+  "codes": {
+    "RESERVE_DEFICIT": {
+      "module": "M3",
+      "severity": "warning",
+      "trigger": "Existing commitments and reserve exceed eligible resources.",
+      "meaning": "Existing commitments and reserve exceed eligible resources.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deficitGrams": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "deficitGrams"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "INSUFFICIENT_CAPACITY": {
+      "module": "M2",
+      "severity": "reason",
+      "trigger": "A mandatory minimum exceeds its demand bound or available units.",
+      "meaning": "A mandatory minimum exceeds its demand bound or available units.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "capacityUnits": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "capacityUnits"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RESERVE_BINDING": {
+      "module": "M2",
+      "severity": "reason",
+      "trigger": "Removing the fixed floor would increase the usable capacity in whole allocation units.",
+      "meaning": "Removing the fixed floor would increase the usable capacity in whole allocation units.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reserveGrams": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "reserveGrams"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "RATIONED": {
+      "module": "M2",
+      "severity": "reason",
+      "trigger": "Demand exceeds the issued quantity.",
+      "meaning": "Demand exceeds the issued quantity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "unmetGrams": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "unmetGrams"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "LOT_EXCLUDED": {
+      "module": "M2",
+      "severity": "warning",
+      "trigger": "Lot failed snapshot eligibility or expiry check.",
+      "meaning": "Lot failed snapshot eligibility or expiry check.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "lotId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "lotId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "TIME_LIMIT": {
+      "module": "M2",
+      "severity": "warning",
+      "trigger": "Measured allocation computation exceeded its time budget; no lines are actionable.",
+      "meaning": "Measured allocation computation exceeded its time budget; no lines are actionable.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "limitMs": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "limitMs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PRECISION_TARGET": {
+      "module": "M1",
+      "severity": "warning",
+      "trigger": "Monte Carlo horizon interval exceeds requested half-width.",
+      "meaning": "Monte Carlo horizon interval exceeds requested half-width.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "halfWidth": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "halfWidth"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PATH_FAILED": {
+      "module": "M1",
+      "severity": "warning",
+      "trigger": "One or more realizations violated a path precondition; aggregate estimates suppressed.",
+      "meaning": "One or more realizations violated a path precondition; aggregate estimates suppressed.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "failedPaths": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "failedPaths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "MISSING_OPENING": {
+      "module": "M1",
+      "severity": "warning",
+      "trigger": "Opening eligible quantity is unknown.",
+      "meaning": "Opening eligible quantity is unknown.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "QUALITY_REVIEW": {
+      "module": "M4",
+      "severity": "reason",
+      "trigger": "Quality evidence is missing, stale, failed or below the approved threshold.",
+      "meaning": "Quality evidence is missing, stale, failed or below the approved threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "varietyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "STOCK_URGENT": {
+      "module": "M4",
+      "severity": "reason",
+      "trigger": "Eligible stock is at or below its reviewed threshold.",
+      "meaning": "Eligible stock is at or below its reviewed threshold.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "varietyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "WINDOW_CLOSED": {
+      "module": "M4",
+      "severity": "reason",
+      "trigger": "Target planting window is unavailable.",
+      "meaning": "Target planting window is unavailable.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "varietyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "SEED_LIMIT": {
+      "module": "M4",
+      "severity": "reason",
+      "trigger": "The representative sample exceeds unprotected eligible source stock.",
+      "meaning": "The representative sample exceeds unprotected eligible source stock.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "varietyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PLOT_LIMIT": {
+      "module": "M4",
+      "severity": "reason",
+      "trigger": "Remaining plot resources cannot cover this candidate.",
+      "meaning": "Remaining plot resources cannot cover this candidate.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "varietyId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "NO_TRIGGER": {
+      "module": "M4",
+      "severity": "reason",
+      "trigger": "No urgency trigger is active.",
+      "meaning": "No urgency trigger is active.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "varietyId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

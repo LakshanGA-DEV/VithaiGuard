@@ -1,0 +1,66 @@
+{
+  "suite": "Workstream 4 \u2014 Live Loopback HTTP UI/Asset Verification & Chromium Browser Probe",
+  "chromium_probe_status": "SKIP_ENVIRONMENT_POLICY",
+  "chromium_probe_detail": "Sandbox Chromium enforces an enterprise URLBlocklist policy blocking http://127.0.0.1, http://localhost, and file://. Owner-device Playwright spec (tests/playwright_acceptance.spec.ts) and Selenium harness are ready for unblocked macOS/Windows/Linux execution.",
+  "playwright_spec": "tests/playwright_acceptance.spec.ts",
+  "passed": 10,
+  "skipped": 1,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "js_syntax_node_check",
+      "status": "PASS",
+      "detail": "valid ES syntax"
+    },
+    {
+      "check": "live_http_static_bundle",
+      "status": "PASS",
+      "detail": "html=5823B css=4632B js=17082B"
+    },
+    {
+      "check": "zero_external_urls_in_frontend",
+      "status": "PASS",
+      "detail": "external_urls=[]"
+    },
+    {
+      "check": "html_five_workspaces_and_aria_hooks",
+      "status": "PASS",
+      "detail": "missing=[]"
+    },
+    {
+      "check": "live_tcp_launcher_exchange",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "check": "live_tcp_coordinator_unlock",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "check": "live_tcp_dashboard_and_bilingual_i18n",
+      "status": "PASS",
+      "detail": "lots=3, en_keys=244, ta_keys=244"
+    },
+    {
+      "check": "live_tcp_m2_allocation_draft",
+      "status": "PASS",
+      "detail": "status=201"
+    },
+    {
+      "check": "live_tcp_admin_backup",
+      "status": "PASS",
+      "detail": "status=201"
+    },
+    {
+      "check": "live_sqlite_persistence_verified",
+      "status": "PASS",
+      "detail": "proposals=1, seed_lots=3"
+    },
+    {
+      "check": "real_chromium_browser_render",
+      "status": "SKIP",
+      "detail": "Sandbox Chromium enforces an enterprise URLBlocklist policy blocking http://127.0.0.1, http://localhost, and file://. Owner-device Playwright spec (tests/playwright_acceptance.spec.ts) and Selenium harness are ready for unblocked macOS/Windows/Linux execution."
+    }
+  ]
+}

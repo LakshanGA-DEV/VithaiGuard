@@ -1,0 +1,56 @@
+{
+  "contractVersion": "1.0.0-review",
+  "snapshotRevision": 7,
+  "seedBankId": "SYN01",
+  "varietyId": "v",
+  "scenarioVersion": "A03",
+  "randomSeed": 409,
+  "numPaths": 2000,
+  "targetHalfWidth": 0.05,
+  "openingEligibleMassGrams": 10,
+  "reserveGrams": 2,
+  "reservePolicyVersion": 1,
+  "horizonSeasons": 2,
+  "openingHeldGrams": 0,
+  "openingCommittedGrams": 0,
+  "issueMultiplierNum": 1,
+  "issueMultiplierDen": 1,
+  "returnLagSeasons": 3,
+  "regenWithdrawalSchedule": [
+    0,
+    0
+  ],
+  "harvestPerWithdrawnGram": 0,
+  "openLoanCohorts": [
+    {
+      "loanId": "prev",
+      "varietyId": "v",
+      "outstandingGrams": 4,
+      "dueSeasonOffset": 1,
+      "issuedGrams": 4
+    }
+  ],
+  "exogenousShockSpec": {
+    "modelVersion": "IID_SHARED_STATE_V1",
+    "states": [
+      {
+        "stateId": "0",
+        "probability": 0.5,
+        "requestedGrams": 6,
+        "lossFraction": 0,
+        "returnFraction": 0,
+        "acceptedFraction": 1,
+        "delaySeasons": 0
+      },
+      {
+        "stateId": "1",
+        "probability": 0.5,
+        "requestedGrams": 6,
+        "lossFraction": 0,
+        "returnFraction": 1,
+        "acceptedFraction": 1,
+        "delaySeasons": 0
+      }
+    ]
+  }
+}

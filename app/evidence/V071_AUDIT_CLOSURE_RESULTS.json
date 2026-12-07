@@ -1,0 +1,58 @@
+{
+  "suite": "v0.7.1 Independent Audit Closure (P01-P10)",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "P01_DUPLICATE_IMPORT_AND_CONFLICT",
+      "status": "PASS",
+      "detail": "mass=[10000,9875,9875,9875], co2=IMPORT_REPLAYED, conflict_http=409"
+    },
+    {
+      "id": "P02_MULTIPART_CONTROLLED_415",
+      "status": "PASS",
+      "detail": "http=415"
+    },
+    {
+      "id": "P03_JSON_XLSX_FORMULA_REJECT",
+      "status": "PASS",
+      "detail": "http=422"
+    },
+    {
+      "id": "P04_STRICT_INT_NO_BOOL_OR_FLOAT",
+      "status": "PASS",
+      "detail": "bool=422, float=422"
+    },
+    {
+      "id": "P05_FOREIGN_ORIGIN_403",
+      "status": "PASS",
+      "detail": "http=403"
+    },
+    {
+      "id": "P06_TPL08_SEMANTIC_RECONCILIATION",
+      "status": "PASS",
+      "detail": "bad_valid=False, ok_valid=True, ok_canCommit=False"
+    },
+    {
+      "id": "P09_BACKUP_FULL_TYPED_ROW_FINGERPRINT",
+      "status": "PASS",
+      "detail": "orig_hash=b88b9f2374ae, tampered_hash=6b984f28c8ee, rejected=True"
+    },
+    {
+      "id": "P07_C05_QUALITY_EVIDENCE_REQUIRED",
+      "status": "PASS",
+      "detail": "neg=422, pos=200, credited=8000, excess=200"
+    },
+    {
+      "id": "P08_C05_LEDGER_CONSISTENCY_ZERO_ERRORS",
+      "status": "PASS",
+      "detail": "consistent=True, errors=0"
+    },
+    {
+      "id": "P10_BPART_IDEMPOTENCY_AND_STALE",
+      "status": "PASS",
+      "detail": "r1=200, replay=200, same=True, mass=[4000,4000], conflict=409, stale=409"
+    }
+  ]
+}

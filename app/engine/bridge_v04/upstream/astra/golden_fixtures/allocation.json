@@ -1,0 +1,42 @@
+{
+  "contractVersion": "1.0.0-review",
+  "snapshotRevision": 7,
+  "seedBankId": "SYN01",
+  "seasonId": "s",
+  "asOfDate": "2026-12-03",
+  "allocationObjective": "PROPORTIONAL",
+  "variety": {
+    "varietyId": "v",
+    "enforceWholePackets": false
+  },
+  "eligibleLots": [
+    {
+      "lotId": "l",
+      "eligibleUnreservedGrams": 8,
+      "expiryDateLocal": null,
+      "qualityCurrentPassed": true
+    }
+  ],
+  "reservePolicy": {
+    "policyVersion": 1,
+    "policyMode": "FIXED_GRAMS",
+    "reserveGrams": 2
+  },
+  "tieBreakRule": "RECEIVED_ORDER",
+  "requests": [
+    {
+      "requestId": "a",
+      "anonymousGroupCode": "a",
+      "receivedOrder": 1,
+      "requestedGrams": 6,
+      "approvedMinGrams": 0
+    },
+    {
+      "requestId": "b",
+      "anonymousGroupCode": "b",
+      "receivedOrder": 2,
+      "requestedGrams": 3,
+      "approvedMinGrams": 0
+    }
+  ]
+}

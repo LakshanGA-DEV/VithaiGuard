@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "PASS": 6,
+    "FAIL": 0,
+    "SKIP": 2
+  },
+  "checks": [
+    {
+      "check": "IA-L01_L02_L03_SECURITY_AND_SNAPSHOT",
+      "status": "PASS",
+      "detail": "Unauthenticated snapshot 401; read-only snapshot preserves revision; invalid Host/Origin/CSRF 403; wrong credentials 403."
+    },
+    {
+      "check": "IA-L04_L05_VALIDATION_AND_IMMUTABILITY",
+      "status": "PASS",
+      "detail": "Zero/invalid germination rejected 422; M2 draft+approve succeeded; stale revision 409; direct DB mutation of contractual_due_grams blocked by v0.2.1 trigger."
+    },
+    {
+      "check": "LIVE_ASTRA_M1_M3_M4_AND_C05_FAIL_CLOSED",
+      "status": "PASS",
+      "detail": "M1 reserve, M3 simulation (seed 319), M4 conservation all executed via unchanged Astra 1.0.0-review engine; C05 /v1/returns failed closed with 422."
+    },
+    {
+      "check": "CSV_IMPORT_PII_AND_EXPORT_SAFETY",
+      "status": "PASS",
+      "detail": "PII column rejected with 422; formula-safe inventory CSV export succeeded."
+    },
+    {
+      "check": "BACKUP_VERIFY_RESTORE_PIPELINE",
+      "status": "PASS",
+      "detail": "Consistent SQLite backup, read-only staged verify, and guarded administrator restore all succeeded."
+    },
+    {
+      "check": "FRONTEND_OFFLINE_SAFE_DOM_AND_TAMIL_FONTS",
+      "status": "PASS",
+      "detail": "Frontend served offline with zero external URLs, zero innerHTML, and local OFL NotoSansTamil TTF fonts."
+    },
+    {
+      "check": "FRONTEND_REACT_TSC_VITE_BUILD",
+      "status": "SKIP",
+      "detail": "Offline Linux sandbox does not have TypeScript/Vite npm packages installed; React/TS source in frontend/src/ requires owner-device `npm ci && npm run build`."
+    },
+    {
+      "check": "MACOS_ARM64_AND_WINDOWS_PACKAGING",
+      "status": "SKIP",
+      "detail": "Current sandbox is Linux x86_64; Apple Silicon macOS and Windows launchers/bundles must be built and verified on target hardware."
+    }
+  ]
+}

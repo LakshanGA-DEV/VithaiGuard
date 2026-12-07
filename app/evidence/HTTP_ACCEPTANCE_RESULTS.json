@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "PASS": 10,
+    "FAIL": 0,
+    "BLOCKED": 2
+  },
+  "cases": [
+    {
+      "case_id": "IA-01",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-02",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-03",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-04",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-05",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-06",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-07",
+      "status": "BLOCKED",
+      "reason": "BLOCKED_BY_POLICY_C05: Operational return settlement disabled pending Project Lead approval of C05 (isolated synthetic proof verified in c05_candidate/)."
+    },
+    {
+      "case_id": "IA-08",
+      "status": "BLOCKED",
+      "reason": "BLOCKED_BY_POLICY_B_PART: Partial-request continuation disabled pending Project Lead approval of cumulative fairness denominator (isolated synthetic proof verified in partial_candidate/)."
+    },
+    {
+      "case_id": "IA-09",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-10",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-11",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "case_id": "IA-12",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

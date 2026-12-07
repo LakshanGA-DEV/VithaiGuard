@@ -1,0 +1,28 @@
+{
+  "suite": "VithaiGuard v0.8.2 Final Frontend & Demonstration Closure",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "I18N_REACT_FULL_CLOSURE",
+      "status": "PASS",
+      "detail": "244 EN/TA keys, 199/199 React literal t() keys resolved, 25/25 agronomist [VERIFY] flags preserved."
+    },
+    {
+      "id": "M1_NONPACKET_DEMO_AND_FAIL_CLOSED",
+      "status": "PASS",
+      "detail": "m1-nonpacket-demo (V01-BULK-DEMO, enforce_whole_packets=0) returned HTTP 200 from unchanged Astra M1; default packet-enforced workspace remained fail-closed 422 SIMULATION_REJECTED."
+    },
+    {
+      "id": "REACT_BUILD_SEPARATION_AND_RESTORE_DTO",
+      "status": "PASS",
+      "detail": "Removed duplicate frontend/dist/; configured Vite outDir=dist_react with emptyOutDir=true; explicit X-VG-UI-Mode & /v1/health uiMode reporting; confirmOverwriteLiveDb restore parity verified."
+    },
+    {
+      "id": "PLAYWRIGHT_SPEC_AND_DEPENDENCY",
+      "status": "PASS",
+      "detail": "@playwright/test declared, playwright.config.ts added, and playwright_acceptance.spec.ts aligned to actual React v0.8.2 selectors and operational workflows."
+    }
+  ],
+  "status": "PASS"
+}

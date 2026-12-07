@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VithaiGuard — Integrated Synthetic Candidate</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="synthetic-banner" role="alert" data-i18n="banner.synthetic">
+    SYNTHETIC CANDIDATE ONLY — Real Astra M1-M4 Engine on Isolated Synthetic Data (Not Production)
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1 data-i18n="app.title">VithaiGuard — Community Seed Bank</h1>
+      <small id="bank-subtitle">Offline Localhost · Astra 1.0.0-review + Neon v0.2.1 DDL</small>
+    </div>
+    <div class="topbar-actions">
+      <span id="role-badge" class="badge badge-draft">Role: unauthenticated</span>
+      <button id="lang-toggle" class="btn btn-secondary" type="button" data-i18n="lang.toggle">தமிழ்</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Main Navigation">
+    <button role="tab" aria-selected="true" data-tab="dashboard" data-i18n="nav.dashboard">Dashboard</button>
+    <button role="tab" aria-selected="false" data-tab="inventory" data-i18n="nav.inventory">Inventory & Quality</button>
+    <button role="tab" aria-selected="false" data-tab="distribution" data-i18n="nav.distribution">Distribution & Loans</button>
+    <button role="tab" aria-selected="false" data-tab="planning" data-i18n="nav.planning">Planning & Conservation</button>
+    <button role="tab" aria-selected="false" data-tab="reports" data-i18n="nav.reports">Reports & System</button>
+  </nav>
+
+  <main>
+    <div id="auth-bar" class="card">
+      <strong data-i18n="auth.login_title">Localhost Session Bootstrap</strong>
+      <div class="toolbar" style="margin-top:8px;">
+        <input id="inp-launcher-token" type="password" placeholder="Single-use launcherToken" aria-label="Launcher Token" />
+        <button id="btn-exchange" class="btn" type="button">Exchange Token</button>
+        <input id="inp-role-cred" type="password" placeholder="Coordinator PIN / Admin Passphrase" aria-label="Role Credential" />
+        <select id="sel-role" aria-label="Target Role">
+          <option value="coordinator">coordinator</option>
+          <option value="administrator">administrator</option>
+        </select>
+        <button id="btn-unlock" class="btn btn-secondary" type="button">Unlock Role</button>
+      </div>
+    </div>
+
+    <div id="status-banner" class="alert alert-info" aria-live="polite">
+      Authenticate with your single-use localhost launcher token to load operational inventory.
+    </div>
+
+    <!-- 1. Dashboard -->
+    <section id="tab-dashboard" class="panel active" role="tabpanel">
+      <div class="kpi-grid" id="kpi-container"></div>
+      <div class="card">
+        <h2>Inventory vs. Eligible Unreserved Stock (Integer Grams)</h2>
+        <div id="inventory-chart"></div>
+        <p class="kpi-label" data-i18n="kpi.proxy_disclaimer">Estimated Viability Proxy (Not Direct Physical Eligible Mass)</p>
+      </div>
+    </section>
+
+    <!-- 2. Inventory & Quality -->
+    <section id="tab-inventory" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="toolbar">
+          <input id="lot-search" type="search" placeholder="Search lot code or variety..." aria-label="Search lots" />
+          <select id="lot-filter" aria-label="Filter eligibility">
+            <option value="ALL">All Eligibility States</option>
+            <option value="ELIGIBLE">ELIGIBLE</option>
+            <option value="HOLD_UNTESTED">HOLD_UNTESTED</option>
+            <option value="QUARANTINED">QUARANTINED</option>
+          </select>
+        </div>
+        <div id="lots-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 3. Distribution & Loans -->
+    <section id="tab-distribution" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Seasonal Farmer Seed Requests</h2>
+        <div id="requests-table-wrap"></div>
+      </div>
+      <div class="card">
+        <h2>Issued Seed Loans (Immutable Contractual Terms — IA-L05)</h2>
+        <div id="loans-table-wrap"></div>
+        <p class="kpi-label" data-i18n="error.unapproved_policy_c05">Return settlement is disabled pending Project Lead approval of C05.</p>
+      </div>
+    </section>
+
+    <!-- 4. Planning & Conservation (Real Astra M1-M4) -->
+    <section id="tab-planning" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="toolbar">
+          <button id="btn-draft-m2" class="btn" type="button" data-i18n="action.draft_allocation">Run Astra M2 Allocation Draft</button>
+          <button id="btn-preview-m3" class="btn btn-secondary" type="button">Run Astra M3 Reserve Preview</button>
+        </div>
+        <div id="planning-output" class="explanation-box">
+          <strong>Astra 1.0.0-review Engine Output</strong>
+          <p id="planning-summary">Click "Run Astra M2 Allocation Draft" to invoke the real Astra M2 engine via Integration Bridge v0.4.</p>
+        </div>
+        <div id="proposals-list" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. Reports & System -->
+    <section id="tab-reports" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Recovery, Exports & Audit Trail</h2>
+        <div class="toolbar">
+          <button id="btn-export-csv" class="btn btn-secondary" type="button" data-i18n="action.export_csv">Export Inventory CSV</button>
+          <button id="btn-backup" class="btn" type="button" data-i18n="action.create_backup">Create Verified Backup</button>
+        </div>
+        <p id="recovery-status" class="kpi-label">Backup encryption: DISABLED_PENDING_KEY_POLICY_APPROVAL</p>
+        <div id="audit-table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

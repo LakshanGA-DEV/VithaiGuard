@@ -1,0 +1,113 @@
+[
+  {
+    "archive": "VithaiGuard_Mathematical_Handoff_v1.0.0_review(1).zip",
+    "sha256": "e04de8fdd83fd3652c08364d85a4d81ad0889fcd81a63be46f9fc7c2b02f61c6",
+    "crc": "PASS",
+    "manifestEntriesVerified": 21,
+    "copiedFiles": [
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/allocation_input.schema.json",
+        "sha256": "9c52e3c26c7d52b8ba50351c3d9fc43d33362858e0ff812953ba976128160559"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/allocation_output.schema.json",
+        "sha256": "019b4319e396799a09997520593d30885a1dfd8764953380068cbcb1f9321df8"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/conservation_input.schema.json",
+        "sha256": "668e2e6ef21ce4113aa4d6a1e1e3cbd1665ef5262288bf8d82cfcf6919efd959"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/conservation_output.schema.json",
+        "sha256": "76d632651af30eb45e13237511363dd537824ffdf21090889286df4ed9acb3c3"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/reserve_input.schema.json",
+        "sha256": "72916d0015440eba59ab77f8abbfde40216bab603b652c9d78505f0183588098"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/reserve_output.schema.json",
+        "sha256": "c681c28690096674f97420666481519fc4f9b0fb2405f1db5eb003b0b5598279"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/simulation_input.schema.json",
+        "sha256": "4b78a19ca1f1b6087a7f553230a28d50a21c94744db1a14ccb097488ee802e8d"
+      },
+      {
+        "file": "upstream/astra/COMPUTATIONAL_SCHEMAS/simulation_output.schema.json",
+        "sha256": "af474803621cf36cccebe50d4d2d52e8d021fe8333413b9915976a37b1e0011d"
+      },
+      {
+        "file": "upstream/astra/MATHEMATICAL_CONTRACTS.md",
+        "sha256": "46165ebe1416f33a69805884effb3415d36e804ce9856c4087f9132d18eedfd4"
+      },
+      {
+        "file": "upstream/astra/NEON_INTEGRATION_HANDOFF.md",
+        "sha256": "a32864f16fa1393762e905ffac3bf664ee5351931c63940fb1546a00fb5eae7e"
+      },
+      {
+        "file": "upstream/astra/REASON_WARNING_CODES.json",
+        "sha256": "bc42b727ca1c4188958640cc1786e84f8d2c02d3b5ee1fc0a13d3d4d185f3313"
+      },
+      {
+        "file": "upstream/astra/golden_fixtures/allocation.json",
+        "sha256": "fc6021687f035dd581182a5a28a08d52b8acc42d9f6ca355cb69a255e6988df6"
+      },
+      {
+        "file": "upstream/astra/golden_fixtures/conservation.json",
+        "sha256": "c1e72d275376cb7f642bd683dcc1c1bde5e18a374f6b55e6d4325a97bf8e8df8"
+      },
+      {
+        "file": "upstream/astra/golden_fixtures/reserve.json",
+        "sha256": "48ea00205ff0eb7a92d212b21392440aab74d007bd96331ec01d680db0b0a95b"
+      },
+      {
+        "file": "upstream/astra/golden_fixtures/simulation.json",
+        "sha256": "346436b343caddab3d697e1997a1ef64f03dfde726e53196c17c467eba4d7b66"
+      },
+      {
+        "file": "upstream/astra/reference_engine/__init__.py",
+        "sha256": "780a8c30f320334c003ea9732cbfe1bc0e86ec7f91e35a7a7c0391c9dfdad716"
+      },
+      {
+        "file": "upstream/astra/requirements.txt",
+        "sha256": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6"
+      }
+    ]
+  },
+  {
+    "archive": "VithaiGuard_Neon_Phase2_2_Corrections_v0.2.1(1).zip",
+    "sha256": "bb45e234b45eba24367274da53c47fc16f33f6489ad252b25bb03b88482cf07a",
+    "crc": "PASS",
+    "manifestEntriesVerified": 29,
+    "copiedFiles": [
+      {
+        "file": "upstream/neon/PROVISIONAL_DATABASE_SCHEMA.sql",
+        "sha256": "8ee72cc70efcecd46123aba613452f6c159f5882076a741d4702f971d96c8c44"
+      }
+    ]
+  },
+  {
+    "archive": "VithaiGuard_Neon_Engineering_Lab_v0.3.0.zip",
+    "sha256": "20e3d107ce567c9d23fb888d018eed1fc36bcfce6a7acd43c3e36ac3f326c36a",
+    "crc": "PASS",
+    "manifestEntriesVerified": 30,
+    "copiedFiles": []
+  },
+  {
+    "archive": "VithaiGuard_Integration_Acceptance_v0.1.zip",
+    "sha256": "dc8f033c0e3316e49cc58f5962dd56db829e02c343eace269433432591de4e29",
+    "crc": "PASS",
+    "manifestEntriesVerified": 10,
+    "copiedFiles": [
+      {
+        "file": "acceptance_baseline/fixtures/journeys.json",
+        "sha256": "efa27ba0707f8a030429220b5eead4febe972aa4e6bf9191b270490380058583"
+      },
+      {
+        "file": "acceptance_baseline/run_acceptance.py",
+        "sha256": "ccbc35bc3014bcef3f4e964310b4acdc083824119bbe3992137e989cee95106d"
+      }
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "P01_DUPLICATE_LOSS",
+    "first": [
+      200,
+      true,
+      201
+    ],
+    "second": [
+      200,
+      true,
+      201
+    ],
+    "mass": [
+      10000,
+      9875,
+      9750
+    ],
+    "pass_expected": false
+  },
+  {
+    "id": "P02_MULTIPART_CONTROLLED_ERROR",
+    "http": 422,
+    "mass_unchanged": true,
+    "pass_expected": true
+  },
+  {
+    "id": "P03_JSON_FORMULA_REJECT",
+    "http": 422,
+    "pass_expected": true
+  },
+  {
+    "id": "P04_BOOL_GRAMS",
+    "http": 201,
+    "pass_expected": false,
+    "mass_unchanged": true
+  },
+  {
+    "id": "P05_FOREIGN_ORIGIN",
+    "http": 403,
+    "mass_unchanged": true,
+    "pass_expected": true
+  },
+  {
+    "id": "P06_HISTORICAL_BALANCE",
+    "http": 200,
+    "body": {
+      "templateId": "TPL-08",
+      "format": "csv",
+      "dbMode": "SYNTHETIC_ISOLATED",
+      "baseRevision": 3,
+      "rowCount": 1,
+      "headerMapping": {
+        "season_code": "season_code",
+        "variety_code": "variety_code",
+        "opening_qty_value": "opening_qty_value",
+        "total_issued_value": "total_issued_value",
+        "total_returned_value": "total_returned_value",
+        "total_loss_value": "total_loss_value",
+        "closing_qty_value": "closing_qty_value",
+        "quantity_unit": "quantity_unit",
+        "measurement_type": "measurement_type"
+      },
+      "valid": true,
+      "canCommit": false,
+      "errors": [],
+      "warnings": [
+        {
+          "row": 1,
+          "field": "season_code",
+          "code": "RECONCILIATION_ONLY",
+          "message": "TPL-08 season summary is read-only reconciliation and cannot mutate ledger stock"
+        }
+      ],
+      "previewDigest": "483c2c390a6c940f12e83f5c22c0ee066ef1e648ed3a8759796c3c96c6581eb1",
+      "payloadDigest": "78007cd46a58e5a9f0bcecae1d428dbcabdff4232d30b017a630229f0ff293f9",
+      "normalizedRows": [
+        {
+          "rowNumber": 1,
+          "provenance": "SYNTHETIC_FIXTURE",
+          "raw": {
+            "season_code": "S1",
+            "variety_code": "V01",
+            "opening_qty_value": "10",
+            "total_issued_value": "2",
+            "total_returned_value": "0",
+            "total_loss_value": "0",
+            "closing_qty_value": "99",
+            "quantity_unit": "kg",
+            "measurement_type": "SYNTHETIC_FIXTURE"
+          }
+        }
+      ]
+    },
+    "pass_expected": false
+  },
+  {
+    "id": "P07_SETTLEMENT_WITHOUT_QUALITY",
+    "http": 200,
+    "quality_records": 0,
+    "credited": 8000,
+    "pass_expected": false
+  },
+  {
+    "id": "P08_POST_SETTLEMENT_LEDGER",
+    "body": {
+      "schemaVersion": "0.2.1-provisional",
+      "dbMode": "SYNTHETIC_ISOLATED",
+      "asOfDateLocal": "2026-12-03",
+      "consistent": false,
+      "errorCount": 2,
+      "findings": [
+        {
+          "code": "OA_G03_ORPHAN_RETURN_MOVEMENT",
+          "id": "mov-ret-aaf17aa4",
+          "severity": "ERROR"
+        },
+        {
+          "code": "OA_G08_SETTLED_WITH_OUTSTANDING_BALANCE",
+          "id": "97c94f66-069f-4556-8e8a-b9ab38ff5b6a",
+          "severity": "ERROR"
+        }
+      ],
+      "auditChain": {
+        "valid": true,
+        "eventCount": 3,
+        "invalidEntries": [],
+        "note": "Verifies canonical SHA-256 hash chain integrity; does not prevent privileged out-of-band DB file replacement."
+      }
+    }
+  }
+]

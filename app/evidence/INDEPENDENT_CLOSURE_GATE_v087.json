@@ -1,0 +1,638 @@
+{
+  "candidate_sha256": "v0.8.7-prepackage",
+  "executedAtUtc": "2026-12-05T10:25:47.670485+00:00",
+  "scope": "SYNTHETIC ASGI PRODUCT PROBES AND BACKUP FUNCTION BOUNDARY; NOT RELEASE APPROVAL",
+  "summary": {
+    "PASS": 54,
+    "FAIL": 0,
+    "BLOCKED": 0
+  },
+  "results": [
+    {
+      "id": "IMP-01",
+      "title": "Preview does not mutate committed rows",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200
+      }
+    },
+    {
+      "id": "IMP-02",
+      "title": "Authorized loss commits exactly once",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "mass": [
+          10000,
+          9875
+        ]
+      }
+    },
+    {
+      "id": "IMP-03",
+      "title": "Same event in equivalent units must not deduct again",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "mass": [
+          10000,
+          9875,
+          9875
+        ],
+        "unchanged": true
+      }
+    },
+    {
+      "id": "IMP-04",
+      "title": "Same source identifier with changed quantity conflicts",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 409,
+        "mass": [
+          9875,
+          9875
+        ]
+      }
+    },
+    {
+      "id": "IMP-05",
+      "title": "Distinct source event may have identical mass and metadata",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "mass": [
+          9875,
+          9750
+        ],
+        "note": "Distinct stable source ID positive control"
+      }
+    },
+    {
+      "id": "IMP-06",
+      "title": "Concurrent identical preview commits deduct exactly once",
+      "status": "PASS",
+      "observations": {
+        "HTTP": [
+          201,
+          409
+        ],
+        "mass": [
+          10000,
+          9875
+        ]
+      }
+    },
+    {
+      "id": "HIST-01",
+      "title": "Contradictory historical balance rejected without mutation",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "body": {
+          "templateId": "TPL-08",
+          "format": "csv",
+          "dbMode": "SYNTHETIC_ISOLATED",
+          "baseRevision": 0,
+          "rowCount": 1,
+          "headerMapping": {
+            "season_code": "season_code",
+            "variety_code": "variety_code",
+            "opening_qty_value": "opening_qty_value",
+            "total_issued_value": "total_issued_value",
+            "total_returned_value": "total_returned_value",
+            "total_loss_value": "total_loss_value",
+            "closing_qty_value": "closing_qty_value",
+            "quantity_unit": "quantity_unit",
+            "measurement_type": "measurement_type"
+          },
+          "valid": false,
+          "canCommit": false,
+          "errors": [
+            {
+              "row": 1,
+              "field": "closing_qty_value",
+              "code": "HISTORICAL_BALANCE_MISMATCH",
+              "message": "TPL-08 reconciliation mismatch: opening(10000g) - issued(2000g) + returned(0g) - loss(0g) = 8000g, but closing is 99000g"
+            }
+          ],
+          "warnings": [
+            {
+              "row": 1,
+              "field": "season_code",
+              "code": "RECONCILIATION_ONLY",
+              "message": "TPL-08 season summary is read-only reconciliation and cannot mutate ledger stock"
+            }
+          ],
+          "previewDigest": "94afa99759b99f18228ded1a58cf863c38d210098a2849e30f21f92ce4ed3f7d",
+          "payloadDigest": "78007cd46a58e5a9f0bcecae1d428dbcabdff4232d30b017a630229f0ff293f9",
+          "normalizedRows": [
+            {
+              "rowNumber": 1,
+              "provenance": "SYNTHETIC_FIXTURE",
+              "openingGrams": 10000,
+              "totalIssuedGrams": 2000,
+              "totalReturnedGrams": 0,
+              "totalLossGrams": 0,
+              "closingGrams": 99000,
+              "expectedClosingGrams": 8000,
+              "raw": {
+                "season_code": "S1",
+                "variety_code": "V01",
+                "opening_qty_value": "10",
+                "total_issued_value": "2",
+                "total_returned_value": "0",
+                "total_loss_value": "0",
+                "closing_qty_value": "99",
+                "quantity_unit": "kg",
+                "measurement_type": "SYNTHETIC_FIXTURE"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "HIST-02",
+      "title": "Correct historical balance accepted read-only",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "valid": true,
+        "canCommit": false,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "REQ-01",
+      "title": "Unsupported multipart request has controlled error",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 415,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "REQ-02",
+      "title": "Formula-bearing spreadsheet refused without mutation",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-01",
+      "title": "Regeneration grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-02",
+      "title": "Regeneration grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": false,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-03",
+      "title": "Regeneration grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": 1.5,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-04",
+      "title": "Regeneration grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": "1",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-05",
+      "title": "Regeneration grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": 1.0,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-06",
+      "title": "Receipt grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-07",
+      "title": "Receipt grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": 1.5,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-08",
+      "title": "Receipt grams rejects non-integer JSON type",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "input": "125",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "INT-09",
+      "title": "Strict integer positive control",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "mass": [
+          10000,
+          10125
+        ]
+      }
+    },
+    {
+      "id": "DATE-01",
+      "title": "Invalid or future quality-test date fails semantic preview",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "valid": false,
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "id": "DATE-02",
+      "title": "Invalid or future quality-test date fails semantic preview",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "valid": false,
+        "date": "2026-02-30"
+      }
+    },
+    {
+      "id": "IMP-07",
+      "title": "New request import adds one request",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "counts": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "IMP-08",
+      "title": "Repeated imported request cannot duplicate demand",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "counts": [
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "RET-01",
+      "title": "Pending intake is consistent before settlement",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "consistent": true,
+        "findings": []
+      }
+    },
+    {
+      "id": "RET-02",
+      "title": "No quality evidence: reject without mutation",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true,
+        "credit": null
+      }
+    },
+    {
+      "id": "RET-03",
+      "title": "Quality evidence from wrong lot cannot credit debt",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "RET-04",
+      "title": "Linked passing quality settlement must preserve mass and ledger consistency",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "credit": 8000,
+        "mass": [
+          12000,
+          12000
+        ],
+        "ledger": true,
+        "findings": []
+      }
+    },
+    {
+      "id": "RET-05",
+      "title": "Identical settlement retry stable and non-mutating",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "PART-01",
+      "title": "Positive cumulative allocation issues remaining 3000 g",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "mass": [
+          8000,
+          5000
+        ]
+      }
+    },
+    {
+      "id": "PART-02",
+      "title": "Identical successful retry returns original result",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "PART-03",
+      "title": "Changed replay payload rejected without mutation (status only)",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 409,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "PART-04",
+      "title": "New stale submission rejected without mutation",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 409,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Denied mutation leaves entire committed DB unchanged",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 403,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Denied mutation leaves entire committed DB unchanged",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 403,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G02",
+      "title": "Direct domain movement is rejected without any committed row changes",
+      "status": "PASS",
+      "observations": {
+        "eventKind": "LOAN_ISSUE",
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G03",
+      "title": "Direct domain movement is rejected without any committed row changes",
+      "status": "PASS",
+      "observations": {
+        "eventKind": "LOAN_RETURN_RECEIPT",
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G04a",
+      "title": "Direct domain movement is rejected without any committed row changes",
+      "status": "PASS",
+      "observations": {
+        "eventKind": "REGENERATION_WITHDRAWAL",
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G05a",
+      "title": "Direct domain movement is rejected without any committed row changes",
+      "status": "PASS",
+      "observations": {
+        "eventKind": "REGENERATION_HARVEST",
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G06a",
+      "title": "Direct domain movement is rejected without any committed row changes",
+      "status": "PASS",
+      "observations": {
+        "eventKind": "DESTRUCTIVE_TEST_SAMPLE",
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G07",
+      "title": "Unissued request cannot be marked fully fulfilled",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G06b",
+      "title": "Quality sample debits physical stock exactly once and links to test",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "mass": [
+          10000,
+          9900
+        ],
+        "linked": true
+      }
+    },
+    {
+      "id": "OA-G08",
+      "title": "Outstanding loan cannot be marked settled",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G04b",
+      "title": "Reservation does not withdraw physical inventory",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 201,
+        "mass": [
+          10000,
+          10000
+        ]
+      }
+    },
+    {
+      "id": "OA-G05b",
+      "title": "Harvest before sowing rejected",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G04c",
+      "title": "Sowing status and one linked withdrawal committed",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "statusValue": "WITHDRAWN_FOR_SOWING",
+        "links": 1,
+        "mass": [
+          10000,
+          9500
+        ]
+      }
+    },
+    {
+      "id": "OA-G01-GUARD",
+      "title": "Unmigrated post-sow failure remains fail-closed",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G10a",
+      "title": "Cannot record completed harvest without positive receipt",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 422,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G10b",
+      "title": "Harvest links exactly one positive receipt",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "statusValue": "HARVESTED",
+        "links": 1,
+        "mass": [
+          10000,
+          12000
+        ]
+      }
+    },
+    {
+      "id": "OA-G09",
+      "title": "Second harvest rejected without committed changes",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 409,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "OA-G11a",
+      "title": "Legitimate regeneration chain consistent and valid",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "consistent": true
+      }
+    },
+    {
+      "id": "OA-G11b",
+      "title": "Verifier detects invalid appended audit hash in synthetic DB",
+      "status": "PASS",
+      "observations": {
+        "HTTP": 200,
+        "consistent": false,
+        "chainValid": false,
+        "scope": "detection-only synthetic negative control"
+      }
+    },
+    {
+      "id": "REC-01",
+      "title": "Backup matches independent full typed-row snapshot",
+      "status": "PASS",
+      "observations": {
+        "unchanged": true
+      }
+    },
+    {
+      "id": "REC-02",
+      "title": "Changed row rejected using independent expected logical identity",
+      "status": "PASS",
+      "observations": {
+        "independent_changed": true,
+        "file_changed": true,
+        "product_rejected": true,
+        "product_hash_changed": true
+      }
+    },
+    {
+      "id": "REC-03",
+      "title": "Two backups in one second preserve both distinct snapshots",
+      "status": "PASS",
+      "observations": {
+        "samePath": false,
+        "firstPreserved": true,
+        "secondMatchesLive": true,
+        "scope": "frozen-clock deterministic function-boundary test"
+      }
+    }
+  ]
+}

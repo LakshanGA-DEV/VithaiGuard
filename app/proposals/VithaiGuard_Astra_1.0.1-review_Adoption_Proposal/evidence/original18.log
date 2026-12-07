@@ -1,0 +1,23 @@
+test_delayed_once (__main__.Contracts.test_delayed_once) ... ok
+test_direct (__main__.Contracts.test_direct) ... ok
+test_exact_branches (__main__.Contracts.test_exact_branches) ... ok
+test_excluded (__main__.Contracts.test_excluded) ... ok
+test_failed_paths (__main__.Contracts.test_failed_paths) ... ok
+test_floors (__main__.Contracts.test_floors) ... ok
+test_harvest (__main__.Contracts.test_harvest) ... ok
+test_loss_hold (__main__.Contracts.test_loss_hold) ... ok
+test_maxmin (__main__.Contracts.test_maxmin) ... ok
+test_mc_replay (__main__.Contracts.test_mc_replay) ... ok
+test_packets (__main__.Contracts.test_packets) ... ok
+test_remainder (__main__.Contracts.test_remainder) ... ok
+test_reserve (__main__.Contracts.test_reserve) ... ok
+test_resource (__main__.Contracts.test_resource) ... ok
+test_schema (__main__.Contracts.test_schema) ... ok
+test_stale (__main__.Contracts.test_stale) ... ok
+test_timeout (__main__.Contracts.test_timeout) ... ok
+test_zero (__main__.Contracts.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.332s
+
+OK

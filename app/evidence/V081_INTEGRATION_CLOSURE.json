@@ -1,0 +1,33 @@
+{
+  "suite": "VithaiGuard v0.8.1 Final Integration Closure",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "IMP-08",
+      "status": "PASS",
+      "detail": "TPL-05 0.125 kg then 125 g replayed cleanly without duplicate rows; changed payload 409; distinct request_ref inserted."
+    },
+    {
+      "id": "DATE-01_DATE-02",
+      "status": "PASS",
+      "detail": "Future (2026-12-04) and impossible (2026-02-30) dates rejected in TPL-04 preview/commit and manual POST /v1/tests & /v1/requests; valid historical control 2026-12-01 passed."
+    },
+    {
+      "id": "REC-03",
+      "status": "PASS",
+      "detail": "Two frozen-clock backups preserved distinct snapshots (vithaiguard_backup_20261203T100000Z_c6948b03be12.sqlite3 vs vithaiguard_backup_20261203T100000Z_c43fc63eee8a.sqlite3) with verified manifests."
+    },
+    {
+      "id": "REACT_DTO_AND_BOOTSTRAP",
+      "status": "PASS",
+      "detail": "Legacy mismatched payloads 422; reconciled /v1/requests (201), M1 simulation (200), M4 conservation (200), and fresh owner bootstrap-credentials (201 -> unlock 200) all passed."
+    },
+    {
+      "id": "REMAINING_DEMAND_AND_LOAN_BALANCES",
+      "status": "PASS",
+      "detail": "Snapshot, /v1/requests, and /v1/loans expose exact remaining unfulfilled demand and remaining unpaid/unwaived loan balances."
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,13 @@
+test_cumulative_minima (test_partial_candidate.PartialCandidateTests.test_cumulative_minima) ... ok
+test_cumulative_not_reset_fairness (test_partial_candidate.PartialCandidateTests.test_cumulative_not_reset_fairness) ... ok
+test_empty_and_full_requests (test_partial_candidate.PartialCandidateTests.test_empty_and_full_requests) ... ok
+test_exact_repayment_quantum (test_partial_candidate.PartialCandidateTests.test_exact_repayment_quantum) ... ok
+test_fragmentation_and_fefo (test_partial_candidate.PartialCandidateTests.test_fragmentation_and_fefo) ... ok
+test_fresh_scope_matches_astra_m2 (test_partial_candidate.PartialCandidateTests.test_fresh_scope_matches_astra_m2) ... ok
+test_grid_against_exhaustive_reference (test_partial_candidate.PartialCandidateTests.test_grid_against_exhaustive_reference) ... ok
+test_prior_issue_above_demand_rejected (test_partial_candidate.PartialCandidateTests.test_prior_issue_above_demand_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.245s
+
+OK

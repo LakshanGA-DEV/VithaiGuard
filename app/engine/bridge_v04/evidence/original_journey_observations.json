@@ -1,0 +1,527 @@
+{
+  "IA-01": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-01",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "7a4d621e-4906-42f5-88cb-5d2c73f6201a"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "OK",
+        "raw": {
+          "proposalId": "7a4d621e-4906-42f5-88cb-5d2c73f6201a",
+          "approvalId": "0b7bd435-97f9-48a1-802e-11dcaf189197",
+          "loanIds": [
+            "58c1e949-52e8-4ccc-b4da-839833b091e9",
+            "312181b8-060e-4ddd-bb47-577374688b06"
+          ],
+          "issuedGrams": 6000,
+          "revision": 1,
+          "mode": "SYNTHETIC_ISOLATED"
+        },
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      },
+      {
+        "outcome": "OK",
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      }
+    ]
+  },
+  "IA-02": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-02",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "d92eb42d-cd22-4559-b918-5ac7a0cda652"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "OK",
+        "raw": {
+          "proposalId": "d92eb42d-cd22-4559-b918-5ac7a0cda652",
+          "approvalId": "ab76f9c0-f885-4099-8ebd-1bb5f6d72294",
+          "loanIds": [
+            "8375a67b-afe3-4dcf-a79a-faa7ec1fa426",
+            "48f1c667-8915-4ba1-bc89-5d553b51d45f"
+          ],
+          "issuedGrams": 6000,
+          "revision": 1,
+          "mode": "SYNTHETIC_ISOLATED"
+        },
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      },
+      {
+        "outcome": "REPLAY",
+        "raw": {
+          "approvalId": "ab76f9c0-f885-4099-8ebd-1bb5f6d72294",
+          "issuedGrams": 6000,
+          "loanIds": [
+            "8375a67b-afe3-4dcf-a79a-faa7ec1fa426",
+            "48f1c667-8915-4ba1-bc89-5d553b51d45f"
+          ],
+          "mode": "SYNTHETIC_ISOLATED",
+          "proposalId": "d92eb42d-cd22-4559-b918-5ac7a0cda652",
+          "revision": 1
+        },
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      },
+      {
+        "outcome": "OK",
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      }
+    ]
+  },
+  "IA-03": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-03",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "80628bc2-be47-4667-a8db-987f749762e9"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "OK",
+        "raw": {
+          "proposalId": "80628bc2-be47-4667-a8db-987f749762e9",
+          "approvalId": "f4550d10-f0e5-4b3e-8ec9-de10ccb81d07",
+          "loanIds": [
+            "0be03bfd-4a3c-4514-b1ce-1c35b9d34b0b",
+            "92a2ab3d-a128-4da1-9feb-f38c67830096"
+          ],
+          "issuedGrams": 6000,
+          "revision": 1,
+          "mode": "SYNTHETIC_ISOLATED"
+        },
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      },
+      {
+        "outcome": "CONFLICT",
+        "raw": {
+          "error": "idempotency key reused with different payload"
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      }
+    ]
+  },
+  "IA-04": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-04",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "a914ae7f-369f-49a0-9314-d707a92bf047"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "d3bd0d39-37c9-473c-b539-eb6aac69236c"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "OK",
+        "raw": {
+          "proposalId": "a914ae7f-369f-49a0-9314-d707a92bf047",
+          "approvalId": "c524df04-c165-44d3-90b5-fb7e080cc0db",
+          "loanIds": [
+            "b62f5baf-6efd-4ac2-9740-5629e68d0862",
+            "d263db9f-d336-432f-bf83-5aae15e77f2d"
+          ],
+          "issuedGrams": 6000,
+          "revision": 1,
+          "mode": "SYNTHETIC_ISOLATED"
+        },
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      },
+      {
+        "outcome": "STALE",
+        "raw": {
+          "error": "inventory, policy, date or request changed; recompute"
+        },
+        "state": {
+          "revision": 1,
+          "physical_g": 2000,
+          "eligible_g": 2000,
+          "issued_g": 6000,
+          "received_g": 0,
+          "contractual_outstanding_g": 12000
+        }
+      }
+    ]
+  },
+  "IA-05": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-05",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "05fc1dd4-4123-4bcf-aace-81ddf1dac3f5"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "FORBIDDEN",
+        "raw": {
+          "error": "coordinator permission required"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      }
+    ]
+  },
+  "IA-06": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-06",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {
+          "A": 4000,
+          "B": 2000
+        },
+        "equity": 0.6666666666666666,
+        "deficit_g": 0,
+        "raw": {
+          "status": "OPTIMAL",
+          "warningCodes": [],
+          "reasonCodes": [
+            "RESERVE_BINDING",
+            "RATIONED"
+          ],
+          "proposalId": "2e0948b8-bf92-4244-992c-fb58c34c933a"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "ROLLED_BACK",
+        "raw": {
+          "error": "after_movement"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      },
+      {
+        "outcome": "OK",
+        "raw": {
+          "integrityCheck": "ok"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      }
+    ]
+  },
+  "IA-09": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-09",
+    "observations": [
+      {
+        "outcome": "INFEASIBLE",
+        "allocations": {},
+        "equity": 0.0,
+        "deficit_g": 0,
+        "raw": {
+          "status": "INFEASIBLE",
+          "warningCodes": [],
+          "reasonCodes": [
+            "INSUFFICIENT_CAPACITY"
+          ],
+          "proposalId": "2b7cedb4-7601-41c0-a77d-a129de694f9d"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      }
+    ]
+  },
+  "IA-10": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-10",
+    "observations": [
+      {
+        "outcome": "OK",
+        "allocations": {},
+        "equity": null,
+        "deficit_g": 0,
+        "raw": {
+          "status": "FEASIBLE",
+          "warningCodes": [],
+          "reasonCodes": [],
+          "proposalId": "04f3bb36-2e23-4f56-b422-0e937eefeb12"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 8000,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      }
+    ]
+  },
+  "IA-11": {
+    "protocol": "vg-acceptance/0.1",
+    "case_id": "IA-11",
+    "observations": [
+      {
+        "outcome": "RESERVE_DEFICIT",
+        "allocations": {},
+        "equity": 0.0,
+        "deficit_g": 2000,
+        "raw": {
+          "status": "FEASIBLE",
+          "warningCodes": [
+            "LOT_EXCLUDED",
+            "RESERVE_DEFICIT"
+          ],
+          "reasonCodes": [
+            "RATIONED"
+          ],
+          "proposalId": "98a1969b-13d9-457c-8aa2-cef567c8341a"
+        },
+        "state": {
+          "revision": 0,
+          "physical_g": 8000,
+          "eligible_g": 0,
+          "issued_g": 0,
+          "received_g": 0,
+          "contractual_outstanding_g": 0
+        }
+      }
+    ]
+  }
+}

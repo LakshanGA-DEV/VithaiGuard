@@ -1,0 +1,1962 @@
+{
+  "engineSha256": "780a8c30f320334c003ea9732cbfe1bc0e86ec7f91e35a7a7c0391c9dfdad716",
+  "seed": 319,
+  "rows": [
+    {
+      "id": "ENGINE-zero-1",
+      "status": "PASS",
+      "n": 1,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.7934506856227626
+      ],
+      "decimalCI": [
+        0.0,
+        0.7934506856227626
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-1",
+      "status": "PASS",
+      "n": 1,
+      "hits": 1,
+      "estimate": 1.0,
+      "actualCI": [
+        0.20654931437723745,
+        1
+      ],
+      "decimalCI": [
+        0.20654931437723742,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-1",
+      "status": "PASS",
+      "n": 1,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.7934506856227626
+      ],
+      "decimalCI": [
+        0.0,
+        0.7934506856227626
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-2",
+      "status": "PASS",
+      "n": 2,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.6576197724933469
+      ],
+      "decimalCI": [
+        0.0,
+        0.6576197724933469
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-2",
+      "status": "PASS",
+      "n": 2,
+      "hits": 2,
+      "estimate": 1.0,
+      "actualCI": [
+        0.34238022750665303,
+        1
+      ],
+      "decimalCI": [
+        0.3423802275066531,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-2",
+      "status": "PASS",
+      "n": 2,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.6576197724933469
+      ],
+      "decimalCI": [
+        0.0,
+        0.6576197724933469
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-3",
+      "status": "FAIL",
+      "n": 3,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        5.551115123125783e-17,
+        0.5614970317550454
+      ],
+      "decimalCI": [
+        0.0,
+        0.5614970317550455
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-3",
+      "status": "PASS",
+      "n": 3,
+      "hits": 3,
+      "estimate": 1.0,
+      "actualCI": [
+        0.4385029682449546,
+        1
+      ],
+      "decimalCI": [
+        0.43850296824495455,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-3",
+      "status": "PASS",
+      "n": 3,
+      "hits": 1,
+      "estimate": 0.3333333333333333,
+      "actualCI": [
+        0.06149194472039621,
+        0.7923403991979522
+      ],
+      "decimalCI": [
+        0.06149194472039624,
+        0.7923403991979523
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-5",
+      "status": "PASS",
+      "n": 5,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.43448246478317476
+      ],
+      "decimalCI": [
+        0.0,
+        0.43448246478317476
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-5",
+      "status": "PASS",
+      "n": 5,
+      "hits": 5,
+      "estimate": 1.0,
+      "actualCI": [
+        0.5655175352168251,
+        1
+      ],
+      "decimalCI": [
+        0.5655175352168252,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-5",
+      "status": "PASS",
+      "n": 5,
+      "hits": 1,
+      "estimate": 0.2,
+      "actualCI": [
+        0.03622410863243014,
+        0.6244653702374747
+      ],
+      "decimalCI": [
+        0.03622410863243017,
+        0.6244653702374747
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-7",
+      "status": "FAIL",
+      "n": 7,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ],
+      "decimalCI": [
+        0.0,
+        0.3543304350666874
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-7",
+      "status": "PASS",
+      "n": 7,
+      "hits": 7,
+      "estimate": 1.0,
+      "actualCI": [
+        0.6456695649333126,
+        1
+      ],
+      "decimalCI": [
+        0.6456695649333126,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-7",
+      "status": "PASS",
+      "n": 7,
+      "hits": 2,
+      "estimate": 0.2857142857142857,
+      "actualCI": [
+        0.08221892400405678,
+        0.6410655481673808
+      ],
+      "decimalCI": [
+        0.08221892400405677,
+        0.6410655481673807
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-10",
+      "status": "PASS",
+      "n": 10,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.2775327998628892
+      ],
+      "decimalCI": [
+        0.0,
+        0.2775327998628892
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-10",
+      "status": "FAIL",
+      "n": 10,
+      "hits": 10,
+      "estimate": 1.0,
+      "actualCI": [
+        0.7224672001371107,
+        0.9999999999999999
+      ],
+      "decimalCI": [
+        0.7224672001371107,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-10",
+      "status": "PASS",
+      "n": 10,
+      "hits": 4,
+      "estimate": 0.4,
+      "actualCI": [
+        0.16818032970623614,
+        0.6873262302663417
+      ],
+      "decimalCI": [
+        0.16818032970623614,
+        0.6873262302663417
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-16",
+      "status": "PASS",
+      "n": 16,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.1936076805344365
+      ],
+      "decimalCI": [
+        0.0,
+        0.19360768053443647
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-16",
+      "status": "PASS",
+      "n": 16,
+      "hits": 16,
+      "estimate": 1.0,
+      "actualCI": [
+        0.8063923194655637,
+        1
+      ],
+      "decimalCI": [
+        0.8063923194655636,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-16",
+      "status": "PASS",
+      "n": 16,
+      "hits": 7,
+      "estimate": 0.4375,
+      "actualCI": [
+        0.23098652405492354,
+        0.6682144360118811
+      ],
+      "decimalCI": [
+        0.23098652405492354,
+        0.668214436011881
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-24",
+      "status": "FAIL",
+      "n": 24,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "decimalCI": [
+        0.0,
+        0.13797620467498017
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-24",
+      "status": "PASS",
+      "n": 24,
+      "hits": 24,
+      "estimate": 1.0,
+      "actualCI": [
+        0.8620237953250198,
+        1
+      ],
+      "decimalCI": [
+        0.8620237953250198,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-24",
+      "status": "PASS",
+      "n": 24,
+      "hits": 13,
+      "estimate": 0.5416666666666666,
+      "actualCI": [
+        0.3507486535891948,
+        0.72108666268789
+      ],
+      "decimalCI": [
+        0.3507486535891949,
+        0.7210866626878901
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-31",
+      "status": "PASS",
+      "n": 31,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.11025539546043596
+      ],
+      "decimalCI": [
+        0.0,
+        0.11025539546043595
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-31",
+      "status": "PASS",
+      "n": 31,
+      "hits": 31,
+      "estimate": 1.0,
+      "actualCI": [
+        0.889744604539564,
+        1
+      ],
+      "decimalCI": [
+        0.889744604539564,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-31",
+      "status": "PASS",
+      "n": 31,
+      "hits": 16,
+      "estimate": 0.5161290322580645,
+      "actualCI": [
+        0.348403954480288,
+        0.6802974843758269
+      ],
+      "decimalCI": [
+        0.34840395448028805,
+        0.6802974843758269
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-32",
+      "status": "PASS",
+      "n": 32,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.1071791982550706
+      ],
+      "decimalCI": [
+        0.0,
+        0.10717919825507062
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-32",
+      "status": "PASS",
+      "n": 32,
+      "hits": 32,
+      "estimate": 1.0,
+      "actualCI": [
+        0.8928208017449293,
+        1
+      ],
+      "decimalCI": [
+        0.8928208017449294,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-32",
+      "status": "PASS",
+      "n": 32,
+      "hits": 17,
+      "estimate": 0.53125,
+      "actualCI": [
+        0.3644951711897464,
+        0.6913061289193116
+      ],
+      "decimalCI": [
+        0.36449517118974645,
+        0.6913061289193116
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-64",
+      "status": "PASS",
+      "n": 64,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.05662405979280534
+      ],
+      "decimalCI": [
+        0.0,
+        0.05662405979280533
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-64",
+      "status": "PASS",
+      "n": 64,
+      "hits": 64,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9433759402071946,
+        1
+      ],
+      "decimalCI": [
+        0.9433759402071946,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-64",
+      "status": "PASS",
+      "n": 64,
+      "hits": 34,
+      "estimate": 0.53125,
+      "actualCI": [
+        0.41072087051471007,
+        0.6482401257482395
+      ],
+      "decimalCI": [
+        0.41072087051471007,
+        0.6482401257482396
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-99",
+      "status": "PASS",
+      "n": 99,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.03735321206782739
+      ],
+      "decimalCI": [
+        0.0,
+        0.037353212067827386
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-99",
+      "status": "PASS",
+      "n": 99,
+      "hits": 99,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9626467879321726,
+        1
+      ],
+      "decimalCI": [
+        0.9626467879321726,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-99",
+      "status": "PASS",
+      "n": 99,
+      "hits": 51,
+      "estimate": 0.5151515151515151,
+      "actualCI": [
+        0.41799338272235786,
+        0.6111777320634655
+      ],
+      "decimalCI": [
+        0.4179933827223579,
+        0.6111777320634655
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-100",
+      "status": "FAIL",
+      "n": 100,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        3.469446951953614e-18,
+        0.03699349820698568
+      ],
+      "decimalCI": [
+        0.0,
+        0.03699349820698568
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-100",
+      "status": "PASS",
+      "n": 100,
+      "hits": 100,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9630065017930143,
+        1
+      ],
+      "decimalCI": [
+        0.9630065017930143,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-100",
+      "status": "PASS",
+      "n": 100,
+      "hits": 52,
+      "estimate": 0.52,
+      "actualCI": [
+        0.4231657776522397,
+        0.615354482419481
+      ],
+      "decimalCI": [
+        0.4231657776522396,
+        0.615354482419481
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-128",
+      "status": "PASS",
+      "n": 128,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.029136956273508416
+      ],
+      "decimalCI": [
+        0.0,
+        0.029136956273508416
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-128",
+      "status": "PASS",
+      "n": 128,
+      "hits": 128,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9708630437264916,
+        1
+      ],
+      "decimalCI": [
+        0.9708630437264916,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-128",
+      "status": "PASS",
+      "n": 128,
+      "hits": 68,
+      "estimate": 0.53125,
+      "actualCI": [
+        0.44515370795994524,
+        0.6155252322729605
+      ],
+      "decimalCI": [
+        0.44515370795994524,
+        0.6155252322729605
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-256",
+      "status": "PASS",
+      "n": 256,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.01478385642587143
+      ],
+      "decimalCI": [
+        0.0,
+        0.014783856425871428
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-256",
+      "status": "FAIL",
+      "n": 256,
+      "hits": 256,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9852161435741286,
+        0.9999999999999999
+      ],
+      "decimalCI": [
+        0.9852161435741286,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-256",
+      "status": "PASS",
+      "n": 256,
+      "hits": 123,
+      "estimate": 0.48046875,
+      "actualCI": [
+        0.4200087697380131,
+        0.5415062246536225
+      ],
+      "decimalCI": [
+        0.4200087697380131,
+        0.5415062246536225
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-511",
+      "status": "PASS",
+      "n": 511,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.007461440322800432
+      ],
+      "decimalCI": [
+        0.0,
+        0.007461440322800431
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-511",
+      "status": "FAIL",
+      "n": 511,
+      "hits": 511,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9925385596771995,
+        0.9999999999999999
+      ],
+      "decimalCI": [
+        0.9925385596771996,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-511",
+      "status": "PASS",
+      "n": 511,
+      "hits": 242,
+      "estimate": 0.4735812133072407,
+      "actualCI": [
+        0.4306484014883605,
+        0.5169082695267384
+      ],
+      "decimalCI": [
+        0.43064840148836053,
+        0.5169082695267385
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-512",
+      "status": "PASS",
+      "n": 512,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.007446975722882739
+      ],
+      "decimalCI": [
+        0.0,
+        0.007446975722882739
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-512",
+      "status": "FAIL",
+      "n": 512,
+      "hits": 512,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9925530242771171,
+        0.9999999999999999
+      ],
+      "decimalCI": [
+        0.9925530242771172,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-512",
+      "status": "PASS",
+      "n": 512,
+      "hits": 243,
+      "estimate": 0.474609375,
+      "actualCI": [
+        0.43170578221120814,
+        0.5178911345247195
+      ],
+      "decimalCI": [
+        0.43170578221120814,
+        0.5178911345247195
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-999",
+      "status": "PASS",
+      "n": 999,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.0038305744012733026
+      ],
+      "decimalCI": [
+        0.0,
+        0.0038305744012733017
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-999",
+      "status": "FAIL",
+      "n": 999,
+      "hits": 999,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9961694255987266,
+        0.9999999999999998
+      ],
+      "decimalCI": [
+        0.9961694255987267,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-999",
+      "status": "PASS",
+      "n": 999,
+      "hits": 488,
+      "estimate": 0.48848848848848847,
+      "actualCI": [
+        0.4575949382454878,
+        0.5194702301341211
+      ],
+      "decimalCI": [
+        0.4575949382454878,
+        0.5194702301341211
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-1000",
+      "status": "FAIL",
+      "n": 1000,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        2.168404344971009e-19,
+        0.0038267584855551234
+      ],
+      "decimalCI": [
+        0.0,
+        0.003826758485555123
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-1000",
+      "status": "PASS",
+      "n": 1000,
+      "hits": 1000,
+      "estimate": 1.0,
+      "actualCI": [
+        0.996173241514445,
+        1
+      ],
+      "decimalCI": [
+        0.9961732415144449,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-1000",
+      "status": "PASS",
+      "n": 1000,
+      "hits": 488,
+      "estimate": 0.488,
+      "actualCI": [
+        0.4571243966097442,
+        0.5189674455939091
+      ],
+      "decimalCI": [
+        0.45712439660974424,
+        0.5189674455939091
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-2000",
+      "status": "FAIL",
+      "n": 2000,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        1.0842021724855044e-19,
+        0.001917047281252934
+      ],
+      "decimalCI": [
+        0.0,
+        0.0019170472812529342
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-2000",
+      "status": "FAIL",
+      "n": 2000,
+      "hits": 2000,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9980829527187469,
+        0.9999999999999998
+      ],
+      "decimalCI": [
+        0.998082952718747,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-2000",
+      "status": "PASS",
+      "n": 2000,
+      "hits": 994,
+      "estimate": 0.497,
+      "actualCI": [
+        0.4751140951980067,
+        0.5188974070856807
+      ],
+      "decimalCI": [
+        0.47511409519800674,
+        0.5188974070856808
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-4096",
+      "status": "PASS",
+      "n": 4096,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.0009369774073651883
+      ],
+      "decimalCI": [
+        0.0,
+        0.0009369774073651882
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-4096",
+      "status": "FAIL",
+      "n": 4096,
+      "hits": 4096,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9990630225926348,
+        0.9999999999999999
+      ],
+      "decimalCI": [
+        0.9990630225926348,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-4096",
+      "status": "PASS",
+      "n": 4096,
+      "hits": 2024,
+      "estimate": 0.494140625,
+      "actualCI": [
+        0.4788421217206552,
+        0.5094501084833374
+      ],
+      "decimalCI": [
+        0.47884212172065516,
+        0.5094501084833374
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-9999",
+      "status": "PASS",
+      "n": 9999,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.0003840367596056073
+      ],
+      "decimalCI": [
+        0.0,
+        0.0003840367596056073
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-9999",
+      "status": "FAIL",
+      "n": 9999,
+      "hits": 9999,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9996159632403944,
+        0.9999999999999999
+      ],
+      "decimalCI": [
+        0.9996159632403944,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-9999",
+      "status": "PASS",
+      "n": 9999,
+      "hits": 5032,
+      "estimate": 0.5032503250325032,
+      "actualCI": [
+        0.49345085581397996,
+        0.5130472977624402
+      ],
+      "decimalCI": [
+        0.49345085581397996,
+        0.5130472977624402
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-zero-10000",
+      "status": "PASS",
+      "n": 10000,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.00038399837067659573
+      ],
+      "decimalCI": [
+        0.0,
+        0.00038399837067659573
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-all-10000",
+      "status": "PASS",
+      "n": 10000,
+      "hits": 10000,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9996160016293234,
+        1
+      ],
+      "decimalCI": [
+        0.9996160016293234,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "ENGINE-mixed-10000",
+      "status": "PASS",
+      "n": 10000,
+      "hits": 5032,
+      "estimate": 0.5032,
+      "actualCI": [
+        0.49340103360739207,
+        0.5129965088030356
+      ],
+      "decimalCI": [
+        0.49340103360739207,
+        0.5129965088030356
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true
+      }
+    },
+    {
+      "id": "HTTP-zero-24",
+      "status": "FAIL",
+      "n": 24,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ],
+      "decimalCI": [
+        0.0,
+        0.13797620467498017
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": false,
+        "endpoints": false,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "HTTP-all-24",
+      "status": "PASS",
+      "n": 24,
+      "hits": 24,
+      "estimate": 1.0,
+      "actualCI": [
+        0.8620237953250198,
+        1
+      ],
+      "decimalCI": [
+        0.8620237953250198,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "HTTP-mixed-24",
+      "status": "PASS",
+      "n": 24,
+      "hits": 13,
+      "estimate": 0.5416666666666666,
+      "actualCI": [
+        0.3507486535891948,
+        0.72108666268789
+      ],
+      "decimalCI": [
+        0.3507486535891949,
+        0.7210866626878901
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "HTTP-zero-99",
+      "status": "PASS",
+      "n": 99,
+      "hits": 0,
+      "estimate": 0.0,
+      "actualCI": [
+        0,
+        0.03735321206782739
+      ],
+      "decimalCI": [
+        0.0,
+        0.037353212067827386
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "HTTP-all-99",
+      "status": "PASS",
+      "n": 99,
+      "hits": 99,
+      "estimate": 1.0,
+      "actualCI": [
+        0.9626467879321726,
+        1
+      ],
+      "decimalCI": [
+        0.9626467879321726,
+        1.0
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true,
+        "unchanged": true
+      }
+    },
+    {
+      "id": "HTTP-mixed-99",
+      "status": "PASS",
+      "n": 99,
+      "hits": 51,
+      "estimate": 0.5151515151515151,
+      "actualCI": [
+        0.41799338272235786,
+        0.6111777320634655
+      ],
+      "decimalCI": [
+        0.4179933827223579,
+        0.6111777320634655
+      ],
+      "checks": {
+        "completed": true,
+        "probability": true,
+        "contains": true,
+        "endpoints": true,
+        "decimalAgreement": true,
+        "unmet": true,
+        "stock": true,
+        "returns": true,
+        "seasonProbability": true,
+        "unchanged": true
+      }
+    }
+  ]
+}

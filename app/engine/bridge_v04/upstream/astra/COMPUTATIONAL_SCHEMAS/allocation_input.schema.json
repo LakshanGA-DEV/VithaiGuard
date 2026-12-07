@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vithaiguard:math:allocation_input:1.0.0-review",
+  "title": "AllocationInputDTO",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "seedBankId",
+    "seasonId",
+    "snapshotRevision",
+    "variety",
+    "eligibleLots",
+    "reservePolicy",
+    "tieBreakRule",
+    "requests",
+    "asOfDate",
+    "allocationObjective"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0-review"
+    },
+    "seedBankId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seasonId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "snapshotRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "variety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "varietyId",
+        "enforceWholePackets"
+      ],
+      "properties": {
+        "varietyId": {
+          "type": "string"
+        },
+        "enforceWholePackets": {
+          "type": "boolean"
+        },
+        "packetGramsNum": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "packetGramsDen": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "enforceWholePackets": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "packetGramsNum",
+          "packetGramsDen"
+        ],
+        "properties": {
+          "packetGramsNum": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "packetGramsDen": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "eligibleLots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lotId",
+          "eligibleUnreservedGrams",
+          "expiryDateLocal",
+          "qualityCurrentPassed"
+        ],
+        "properties": {
+          "lotId": {
+            "type": "string"
+          },
+          "eligibleUnreservedGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expiryDateLocal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "qualityCurrentPassed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "reservePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policyVersion",
+        "policyMode",
+        "reserveGrams"
+      ],
+      "properties": {
+        "policyVersion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "policyMode": {
+          "const": "FIXED_GRAMS"
+        },
+        "reserveGrams": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "tieBreakRule": {
+      "enum": [
+        "RECEIVED_ORDER",
+        "STABLE_GROUP_ID"
+      ]
+    },
+    "solverTimeLimitMs": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 60000
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "anonymousGroupCode",
+          "receivedOrder",
+          "requestedGrams",
+          "approvedMinGrams"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "anonymousGroupCode": {
+            "type": "string"
+          },
+          "receivedOrder": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requestedGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "approvedMinGrams": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "asOfDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "allocationObjective": {
+      "enum": [
+        "PROPORTIONAL",
+        "MAX_MIN"
+      ]
+    }
+  }
+}

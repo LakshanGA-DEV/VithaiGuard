@@ -1,0 +1,85 @@
+{
+  "suite": "Workstream 6 \u2014 Individually Executed OA-G01 through OA-G11 Acceptance Evidence",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "items": [
+    {
+      "gap_id": "OA-G01",
+      "verbatim_definition": "Failed regeneration after actual sowing",
+      "enforcement_boundary": "CANDIDATE_MIGRATION (0.2.2-candidate-oa-g01) + SERVICE_TX",
+      "status": "PASS",
+      "executed_evidence": "unmigrated_0.2.1=422, migrated_candidate=200"
+    },
+    {
+      "gap_id": "OA-G02",
+      "verbatim_definition": "Orphan loan movements",
+      "enforcement_boundary": "SERVICE_TX + LEDGER_CHECKER",
+      "status": "PASS",
+      "executed_evidence": "direct LOAN_ISSUE adjustment rejected HTTP 422"
+    },
+    {
+      "gap_id": "OA-G03",
+      "verbatim_definition": "Orphan return movements",
+      "enforcement_boundary": "SERVICE_TX + DB_TRIGGER (guard_return_receipts_118)",
+      "status": "PASS",
+      "executed_evidence": "direct LOAN_RETURN_RECEIPT=422, ordinary /v1/returns=422"
+    },
+    {
+      "gap_id": "OA-G04",
+      "verbatim_definition": "Sowing withdrawal without reservation transition",
+      "enforcement_boundary": "SERVICE_TX",
+      "status": "PASS",
+      "executed_evidence": "atomic sow=200, duplicate sow=409"
+    },
+    {
+      "gap_id": "OA-G05",
+      "verbatim_definition": "Orphan harvest movements",
+      "enforcement_boundary": "SERVICE_TX + LEDGER_CHECKER",
+      "status": "PASS",
+      "executed_evidence": "direct REGENERATION_HARVEST adjustment rejected HTTP 422"
+    },
+    {
+      "gap_id": "OA-G06",
+      "verbatim_definition": "Missing destructive quality-sample deductions",
+      "enforcement_boundary": "SERVICE_TX + ATOMIC_DEBIT",
+      "status": "PASS",
+      "executed_evidence": "75g sample deducted atomically (9100->9025); 999999g over-debit rejected 422"
+    },
+    {
+      "gap_id": "OA-G07",
+      "verbatim_definition": "Falsely fulfilled requests",
+      "enforcement_boundary": "SERVICE_TX",
+      "status": "PASS",
+      "executed_evidence": "unissued request marked FULFILLED_FULL rejected HTTP 422"
+    },
+    {
+      "gap_id": "OA-G08",
+      "verbatim_definition": "Settled loans with outstanding debt",
+      "enforcement_boundary": "SERVICE_TX + DB_TRIGGER (immutable contractual_due_grams)",
+      "status": "PASS",
+      "executed_evidence": "settling loan with nonzero debt rejected HTTP 422"
+    },
+    {
+      "gap_id": "OA-G09",
+      "verbatim_definition": "Duplicate harvests",
+      "enforcement_boundary": "SERVICE_TX",
+      "status": "PASS",
+      "executed_evidence": "first harvest=200, duplicate harvest=409"
+    },
+    {
+      "gap_id": "OA-G10",
+      "verbatim_definition": "Harvest completion without physical receipt",
+      "enforcement_boundary": "SERVICE_TX",
+      "status": "PASS",
+      "executed_evidence": "0g harvest rejected HTTP 422"
+    },
+    {
+      "gap_id": "OA-G11",
+      "verbatim_definition": "Invalid audit-chain entries",
+      "enforcement_boundary": "SERVICE_TX + SHA256_CHAIN + DB_IMMUTABILITY_TRIGGER",
+      "status": "PASS",
+      "executed_evidence": "live_chain_valid=True (7 events), tampered_copy_detected=True"
+    }
+  ]
+}

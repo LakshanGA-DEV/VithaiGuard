@@ -1,0 +1,16 @@
+{
+  "suite": "Workstream 10 \u2014 Performance Latency & Peak Memory Benchmarks",
+  "timings_ms": {
+    "startup_and_seed_ms": 105.26,
+    "snapshot_read_ms": 11.99,
+    "m2_allocation_draft_ms": 106.24,
+    "m2_allocation_approve_ms": 8.69,
+    "m3_conservation_preview_ms": 5.25,
+    "reserve_preview_ms": 89.45,
+    "csv_export_ms": 8.07,
+    "audit_chain_verify_ms": 10.23,
+    "verified_backup_ms": 14.26
+  },
+  "peak_python_memory_mib": 1.32,
+  "current_python_memory_mib": 0.99
+}

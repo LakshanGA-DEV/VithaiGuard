@@ -1,0 +1,134 @@
+[
+  {
+    "id": "RACE-01",
+    "status": "PASS",
+    "results": [
+      {
+        "HTTP": 409,
+        "body": {
+          "detail": {
+            "errorCode": "PROPOSAL_ALREADY_APPLIED",
+            "message": "Allocation proposal already applied",
+            "localeKey": "error.proposal_already_applied",
+            "details": null
+          }
+        }
+      },
+      {
+        "HTTP": 200,
+        "body": {
+          "proposalId": "9221518a-73f8-488c-b2cb-e44a784f7e64",
+          "approvalId": "a98d8974-12ac-4f43-afd6-7f01efdb78c1",
+          "loanIds": [
+            "2b5f81c8-dd91-4333-a4ee-933a95a73f80",
+            "f1e09dc1-c019-4a82-a27d-111f812c4149",
+            "7f77da37-23aa-4fb2-8df7-fcebeb82d806"
+          ],
+          "issuedGrams": 6000,
+          "revision": 1,
+          "mode": "SYNTHETIC_ISOLATED",
+          "idempotentReplay": false
+        }
+      }
+    ],
+    "before": {
+      "stock": 10000,
+      "revision": 0,
+      "movements": 3,
+      "audit": 0,
+      "receipts": 0
+    },
+    "after": {
+      "stock": 4000,
+      "revision": 1,
+      "movements": 6,
+      "audit": 1,
+      "receipts": 1
+    }
+  },
+  {
+    "id": "RACE-02",
+    "status": "PASS",
+    "response": {
+      "HTTP": 200,
+      "body": {
+        "approvalId": "a98d8974-12ac-4f43-afd6-7f01efdb78c1",
+        "issuedGrams": 6000,
+        "loanIds": [
+          "2b5f81c8-dd91-4333-a4ee-933a95a73f80",
+          "f1e09dc1-c019-4a82-a27d-111f812c4149",
+          "7f77da37-23aa-4fb2-8df7-fcebeb82d806"
+        ],
+        "mode": "SYNTHETIC_ISOLATED",
+        "proposalId": "9221518a-73f8-488c-b2cb-e44a784f7e64",
+        "revision": 1,
+        "idempotentReplay": true
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "id": "RACE-03",
+    "status": "PASS",
+    "response": {
+      "HTTP": 409,
+      "body": {
+        "detail": {
+          "errorCode": "IDEMPOTENCY_CONFLICT",
+          "message": "idempotency key reused with different payload",
+          "localeKey": "error.idempotency_conflict",
+          "details": null
+        }
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "id": "RACE-04",
+    "status": "PASS",
+    "response": {
+      "HTTP": 409,
+      "body": {
+        "detail": {
+          "errorCode": "STALE_PROPOSAL",
+          "message": "inventory, policy, date or request changed; recompute",
+          "localeKey": "error.stale_proposal",
+          "details": null
+        }
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "id": "RACE-05",
+    "status": "PASS",
+    "response": {
+      "HTTP": 409,
+      "body": {
+        "detail": {
+          "errorCode": "PROPOSAL_ALREADY_APPLIED",
+          "message": "Allocation proposal already applied",
+          "localeKey": "error.proposal_already_applied",
+          "details": null
+        }
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "id": "RACE-06",
+    "status": "PASS",
+    "response": {
+      "HTTP": 422,
+      "body": {
+        "detail": {
+          "errorCode": "APPROVAL_REJECTED",
+          "message": "zero allocation requires no physical application",
+          "localeKey": "error.approval_rejected",
+          "details": null
+        }
+      }
+    },
+    "unchanged": true
+  }
+]

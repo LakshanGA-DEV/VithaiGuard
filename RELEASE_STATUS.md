@@ -1,4 +1,23 @@
-# Candidate status — v0.8.3
+# Candidate status — v0.9.0 (current)
+
+Release authorization remains on **HOLD**.
+
+Checked on 2026-12-07 (Linux, FastAPI not installed):
+
+| Verification | Result |
+|---|---|
+| Source manifest | 218/218 |
+| Bridge manifest | 56/56 |
+| Bridge unit tests | 64/64 |
+| Owner-host pipeline tests | 7/7 |
+| Localization validation | Pass, 25 terms flagged `[VERIFY]` |
+| Other 14 test and verification scripts | Not verified |
+
+Owner Mac log (reported, not rerun here): typecheck, 8/8 unit tests and Vite build passed. The official owner-host run failed at the Vitest stage because Vitest loaded the Playwright spec. A direct Playwright run failed to load (`__dirname` in an ES module). No browser cases ran.
+
+---
+
+# Historical status — v0.8.3
 
 Independent audit of the submitted source archive reproduced:
 

@@ -1,0 +1,3504 @@
+openapi: 3.0.2
+info:
+  title: VithaiGuard Localhost API (v0.8.0 Synthetic Candidate)
+  version: 0.8.7
+  description: Complete localhost-only OpenAPI 3.1 contract reconciled against all
+    46 runtime /v1/* operations. Experimental routes (/v1/experimental/*) are strictly
+    gated to SYNTHETIC_ISOLATED workspaces; ordinary /v1/returns remains fail-closed
+    pending C05 policy approval.
+paths:
+  /v1/adjustments:
+    post:
+      summary: Post Adjustment
+      operationId: post_adjustment_v1_adjustments_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description: Mandatory 1-128 visible ASCII idempotency key for atomic persistent
+          replay protection (IA-N02).
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdjustmentCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Adjustment V1 Adjustments Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '200':
+          description: Idempotent replay of previously committed stock adjustment
+            receipt.
+          content:
+            application/json:
+              schema:
+                type: object
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/admin/migrate-oa-g01:
+    post:
+      summary: Post Admin Migrate
+      operationId: post_admin_migrate_v1_admin_migrate_oa_g01_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MigrationRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Admin Migrate V1 Admin Migrate Oa G01 Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/analytics:
+    get:
+      summary: Get Analytics
+      operationId: get_analytics_v1_analytics_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Get Analytics V1 Analytics Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/audit:
+    get:
+      summary: List Audit
+      operationId: list_audit_v1_audit_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Audit V1 Audit Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/audit/verify:
+    get:
+      summary: Get Audit Verify
+      operationId: get_audit_verify_v1_audit_verify_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Get Audit Verify V1 Audit Verify Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/auth/bootstrap-credentials:
+    post:
+      summary: Bootstrap Credentials
+      operationId: bootstrap_credentials_v1_auth_bootstrap_credentials_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BootstrapCredentialsRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Bootstrap Credentials V1 Auth Bootstrap Credentials
+                  Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/auth/exchange:
+    post:
+      summary: Auth Exchange
+      operationId: auth_exchange_v1_auth_exchange_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExchangeRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Auth Exchange V1 Auth Exchange Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /v1/auth/logout:
+    post:
+      summary: Auth Logout
+      operationId: auth_logout_v1_auth_logout_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Auth Logout V1 Auth Logout Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/auth/unlock:
+    post:
+      summary: Auth Unlock
+      operationId: auth_unlock_v1_auth_unlock_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnlockRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Auth Unlock V1 Auth Unlock Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/experimental/b-part/apply:
+    post:
+      summary: Exp Bpart Apply
+      operationId: exp_bpart_apply_v1_experimental_b_part_apply_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Idempotency-Key
+          type: string
+        name: Idempotency-Key
+        in: header
+      - required: false
+        schema:
+          title: X-Vg-Experimental-Policy
+          type: string
+        name: X-VG-EXPERIMENTAL-POLICY
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpBPartRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Exp Bpart Apply V1 Experimental B Part Apply Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/experimental/b-part/preview:
+    post:
+      summary: Exp Bpart Preview
+      operationId: exp_bpart_preview_v1_experimental_b_part_preview_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: X-Vg-Experimental-Policy
+          type: string
+        name: X-VG-EXPERIMENTAL-POLICY
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpBPartRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Exp Bpart Preview V1 Experimental B Part Preview Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/experimental/c05/intake:
+    post:
+      summary: Exp C05 Intake
+      operationId: exp_c05_intake_v1_experimental_c05_intake_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Idempotency-Key
+          type: string
+        name: Idempotency-Key
+        in: header
+      - required: false
+        schema:
+          title: X-Vg-Experimental-Policy
+          type: string
+        name: X-VG-EXPERIMENTAL-POLICY
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpC05IntakeRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Exp C05 Intake V1 Experimental C05 Intake Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/experimental/c05/intakes/{intake_id}/resolve:
+    post:
+      summary: Exp C05 Resolve
+      operationId: exp_c05_resolve_v1_experimental_c05_intakes__intake_id__resolve_post
+      parameters:
+      - required: true
+        schema:
+          title: Intake Id
+          type: string
+        name: intake_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Idempotency-Key
+          type: string
+        name: Idempotency-Key
+        in: header
+      - required: false
+        schema:
+          title: X-Vg-Experimental-Policy
+          type: string
+        name: X-VG-EXPERIMENTAL-POLICY
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpC05ResolveRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Exp C05 Resolve V1 Experimental C05 Intakes  Intake
+                  Id  Resolve Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/exports/inventory.csv:
+    get:
+      summary: Export Csv
+      operationId: export_csv_v1_exports_inventory_csv_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericOperationalObject'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/health:
+    get:
+      summary: Health
+      operationId: health_v1_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Health V1 Health Get
+                type: object
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation or policy error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /v1/imports/commit:
+    post:
+      summary: Commit Import
+      operationId: commit_import_v1_imports_commit_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnifiedImportCommitRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Commit Import V1 Imports Commit Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/imports/preview:
+    post:
+      summary: Preview Import
+      operationId: preview_import_v1_imports_preview_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnifiedImportPreviewRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Preview Import V1 Imports Preview Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/loans:
+    get:
+      summary: List Loans
+      operationId: list_loans_v1_loans_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Loans V1 Loans Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/loans/{loan_id}/waive:
+    post:
+      summary: Post Loan Waive Or Settle
+      operationId: post_loan_waive_or_settle_v1_loans__loan_id__waive_post
+      parameters:
+      - required: true
+        schema:
+          title: Loan Id
+          type: string
+        name: loan_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanWaiveSettleRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Loan Waive Or Settle V1 Loans  Loan Id  Waive
+                  Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/locales/{lang}:
+    get:
+      summary: Get Locale
+      operationId: get_locale_v1_locales__lang__get
+      parameters:
+      - required: true
+        schema:
+          title: Lang
+          type: string
+        name: lang
+        in: path
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Get Locale V1 Locales  Lang  Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security: []
+  /v1/lots:
+    get:
+      summary: List Lots
+      operationId: list_lots_v1_lots_get
+      parameters:
+      - required: false
+        schema:
+          title: Asofdate
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          type: string
+        name: asOfDate
+        in: query
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Lots V1 Lots Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/planning/allocation/draft:
+    post:
+      summary: Create Allocation Draft
+      operationId: create_allocation_draft_v1_planning_allocation_draft_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllocationDraftRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Create Allocation Draft V1 Planning Allocation Draft
+                  Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/planning/allocation/{proposal_id}/approve:
+    post:
+      summary: Approve Allocation Draft
+      operationId: approve_allocation_draft_v1_planning_allocation__proposal_id__approve_post
+      parameters:
+      - required: true
+        schema:
+          title: Proposal Id
+          type: string
+        name: proposal_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Idempotency-Key
+          type: string
+        name: Idempotency-Key
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AllocationApproveRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Approve Allocation Draft V1 Planning Allocation  Proposal
+                  Id  Approve Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/planning/conservation/preview:
+    post:
+      summary: Post Conservation Preview
+      operationId: post_conservation_preview_v1_planning_conservation_preview_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConservationPreviewRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Conservation Preview V1 Planning Conservation
+                  Preview Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/planning/reserve/preview:
+    get:
+      summary: Get Reserve Preview
+      operationId: get_reserve_preview_v1_planning_reserve_preview_get
+      parameters:
+      - required: false
+        schema:
+          title: Seasonid
+          type: string
+          default: sea-1
+        name: seasonId
+        in: query
+      - required: false
+        schema:
+          title: Varietyid
+          type: string
+          default: var-1
+        name: varietyId
+        in: query
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Get Reserve Preview V1 Planning Reserve Preview Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/planning/simulation/preview:
+    post:
+      summary: Post Simulation Preview
+      operationId: post_simulation_preview_v1_planning_simulation_preview_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationPreviewRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Simulation Preview V1 Planning Simulation Preview
+                  Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/receipts:
+    post:
+      summary: Create Receipt
+      operationId: create_receipt_v1_receipts_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReceiptCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Create Receipt V1 Receipts Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/recovery/backup:
+    post:
+      summary: Post Backup
+      operationId: post_backup_v1_recovery_backup_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Backup V1 Recovery Backup Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericOperationalObject'
+  /v1/recovery/restore:
+    post:
+      summary: Post Restore Apply
+      operationId: post_restore_apply_v1_recovery_restore_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RestoreApplyRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Restore Apply V1 Recovery Restore Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/recovery/verify:
+    post:
+      summary: Post Restore Verify
+      operationId: post_restore_verify_v1_recovery_verify_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RestoreVerifyRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Restore Verify V1 Recovery Verify Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/regeneration/reservations:
+    get:
+      summary: List Regeneration Reservations
+      operationId: list_regeneration_reservations_v1_regeneration_reservations_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Regeneration Reservations V1 Regeneration Reservations
+                  Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+    post:
+      summary: Post Regeneration Reservation
+      operationId: post_regeneration_reservation_v1_regeneration_reservations_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegenerationCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Regeneration Reservation V1 Regeneration Reservations
+                  Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/regeneration/reservations/{reservation_id}/fail:
+    post:
+      summary: Post Regeneration Fail
+      operationId: post_regeneration_fail_v1_regeneration_reservations__reservation_id__fail_post
+      parameters:
+      - required: true
+        schema:
+          title: Reservation Id
+          type: string
+        name: reservation_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegenerationFailRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Regeneration Fail V1 Regeneration Reservations  Reservation
+                  Id  Fail Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/regeneration/reservations/{reservation_id}/harvest:
+    post:
+      summary: Post Regeneration Harvest
+      operationId: post_regeneration_harvest_v1_regeneration_reservations__reservation_id__harvest_post
+      parameters:
+      - required: true
+        schema:
+          title: Reservation Id
+          type: string
+        name: reservation_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Idempotency-Key
+          type: string
+        name: Idempotency-Key
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegenerationHarvestRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Regeneration Harvest V1 Regeneration Reservations  Reservation
+                  Id  Harvest Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/regeneration/reservations/{reservation_id}/sow:
+    post:
+      summary: Post Regeneration Sow
+      operationId: post_regeneration_sow_v1_regeneration_reservations__reservation_id__sow_post
+      parameters:
+      - required: true
+        schema:
+          title: Reservation Id
+          type: string
+        name: reservation_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Idempotency-Key
+          type: string
+        name: Idempotency-Key
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegenerationSowRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Regeneration Sow V1 Regeneration Reservations  Reservation
+                  Id  Sow Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/requests:
+    get:
+      summary: List Requests
+      operationId: list_requests_v1_requests_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Requests V1 Requests Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+    post:
+      summary: Create Request
+      operationId: create_request_v1_requests_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SeedRequestCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Create Request V1 Requests Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/requests/{request_id}/status:
+    patch:
+      summary: Patch Request Status
+      operationId: patch_request_status_v1_requests__request_id__status_patch
+      parameters:
+      - required: true
+        schema:
+          title: Request Id
+          type: string
+        name: request_id
+        in: path
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestStatusUpdateRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Patch Request Status V1 Requests  Request Id  Status
+                  Patch
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/reserves:
+    get:
+      summary: List Reserves
+      operationId: list_reserves_v1_reserves_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Reserves V1 Reserves Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+    post:
+      summary: Update Reserve Policy
+      operationId: update_reserve_policy_v1_reserves_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReservePolicyCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Update Reserve Policy V1 Reserves Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/returns:
+    post:
+      summary: Post Return Blocked
+      operationId: post_return_blocked_v1_returns_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Return Blocked V1 Returns Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenericOperationalObject'
+  /v1/settings:
+    get:
+      summary: Get Settings
+      operationId: get_settings_v1_settings_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Get Settings V1 Settings Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/snapshot:
+    get:
+      summary: Get Snapshot
+      operationId: get_snapshot_v1_snapshot_get
+      parameters:
+      - required: false
+        schema:
+          title: Asofdate
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          type: string
+        name: asOfDate
+        in: query
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Get Snapshot V1 Snapshot Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/tests:
+    post:
+      summary: Post Quality Test
+      operationId: post_quality_test_v1_tests_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QualityTestCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Post Quality Test V1 Tests Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/varieties:
+    get:
+      summary: List Varieties
+      operationId: list_varieties_v1_varieties_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response List Varieties V1 Varieties Get
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+    post:
+      summary: Create Variety
+      operationId: create_variety_v1_varieties_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VarietyCreateRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                title: Response Create Variety V1 Varieties Post
+                type: object
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '409':
+          description: Conflict (stale revision or idempotency collision)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '415':
+          description: Unsupported Media Type (multipart rejected on JSON endpoints)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+components:
+  schemas:
+    AdjustmentCreateRequest:
+      title: AdjustmentCreateRequest
+      required:
+      - lotId
+      - eventKind
+      type: object
+      properties:
+        lotId:
+          title: Lotid
+          type: string
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+        eventKind:
+          title: Eventkind
+          pattern: ^(PHYSICAL_LOSS|REVERSAL_CORRECTION)$
+          type: string
+        deltaGrams:
+          title: Deltagrams
+        counterEntryMovementId:
+          title: Counterentrymovementid
+          type: string
+        reasonText:
+          title: Reasontext
+          type: string
+          default: Operational inspection
+    AllocationApproveRequest:
+      title: AllocationApproveRequest
+      type: object
+      properties:
+        expectedRevision:
+          title: Expectedrevision
+        reason:
+          title: Reason
+          type: string
+          default: Coordinator reviewed and approved allocation
+    AllocationDraftRequest:
+      title: AllocationDraftRequest
+      type: object
+      properties:
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+        varietyId:
+          title: Varietyid
+          type: string
+          default: var-1
+        dueSeasonId:
+          title: Dueseasonid
+          type: string
+          default: sea-2
+        objective:
+          title: Objective
+          pattern: ^(MAX_MIN|PROPORTIONAL)$
+          type: string
+          default: MAX_MIN
+    BootstrapCredentialsRequest:
+      title: BootstrapCredentialsRequest
+      required:
+      - coordinatorCredential
+      - adminCredential
+      type: object
+      properties:
+        coordinatorCredential:
+          title: Coordinatorcredential
+          type: string
+        adminCredential:
+          title: Admincredential
+          type: string
+    ConservationPreviewRequest:
+      title: ConservationPreviewRequest
+      required:
+      - sources
+      type: object
+      properties:
+        targetSeasonId:
+          title: Targetseasonid
+          type: string
+          default: sea-1
+        sources:
+          title: Sources
+          type: object
+          additionalProperties:
+            type: object
+        netPlotSlots:
+          title: Netplotslots
+          default: 2
+    ExchangeRequest:
+      title: ExchangeRequest
+      required:
+      - launcherToken
+      type: object
+      properties:
+        launcherToken:
+          title: Launchertoken
+          type: string
+    ExpBPartRequest:
+      title: ExpBPartRequest
+      type: object
+      properties:
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+        varietyId:
+          title: Varietyid
+          type: string
+          default: var-1
+        expectedRevision:
+          title: Expectedrevision
+          type: integer
+    ExpC05IntakeRequest:
+      title: ExpC05IntakeRequest
+      required:
+      - loanId
+      - receivedGrams
+      - intakeDateLocal
+      type: object
+      properties:
+        loanId:
+          title: Loanid
+          type: string
+        receivedGrams:
+          title: Receivedgrams
+          type: integer
+        intakeDateLocal:
+          title: Intakedatelocal
+          type: string
+        reason:
+          title: Reason
+          type: string
+          default: Synthetic return intake
+    ExpC05ResolveRequest:
+      title: ExpC05ResolveRequest
+      required:
+      - acceptedGrams
+      - rejectedGrams
+      type: object
+      properties:
+        acceptedGrams:
+          title: Acceptedgrams
+          type: integer
+        rejectedGrams:
+          title: Rejectedgrams
+          type: integer
+        qualityTestId:
+          title: Qualitytestid
+          type: string
+        reason:
+          title: Reason
+          type: string
+          default: Quality assessment resolution
+    HTTPValidationError:
+      title: HTTPValidationError
+      type: object
+      properties:
+        detail:
+          title: Detail
+          type: array
+          items:
+            $ref: '#/components/schemas/ValidationError'
+    LoanWaiveSettleRequest:
+      title: LoanWaiveSettleRequest
+      required:
+      - targetStatus
+      type: object
+      properties:
+        waiveGrams:
+          title: Waivegrams
+          type: integer
+          default: 0
+        targetStatus:
+          title: Targetstatus
+          type: string
+        reason:
+          title: Reason
+          type: string
+          default: Coordinator review
+    MigrationRequest:
+      title: MigrationRequest
+      type: object
+      properties:
+        confirmCandidateMigration:
+          title: Confirmcandidatemigration
+          type: boolean
+          default: false
+    QualityTestCreateRequest:
+      title: QualityTestCreateRequest
+      required:
+      - lotId
+      - testDateLocal
+      type: object
+      properties:
+        lotId:
+          title: Lotid
+          type: string
+        testDateLocal:
+          title: Testdatelocal
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          type: string
+        testMethod:
+          title: Testmethod
+          type: string
+          default: RAG_DOLL_CLOTH
+        testedSeedCount:
+          title: Testedseedcount
+        germinatedSeedCount:
+          title: Germinatedseedcount
+        destructiveSampleGrams:
+          title: Destructivesamplegrams
+          default: 0
+        verdict:
+          title: Verdict
+          type: string
+    ReceiptCreateRequest:
+      title: ReceiptCreateRequest
+      required:
+      - varietyId
+      - lotCode
+      - intakeDateLocal
+      type: object
+      properties:
+        varietyId:
+          title: Varietyid
+          type: string
+        lotCode:
+          title: Lotcode
+          type: string
+        grams:
+          title: Grams
+        intakeDateLocal:
+          title: Intakedatelocal
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          type: string
+        expiryDateLocal:
+          title: Expirydatelocal
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          type: string
+        provenance:
+          title: Provenance
+          type: string
+          default: SYNTHETIC_FIXTURE
+    RegenerationCreateRequest:
+      title: RegenerationCreateRequest
+      required:
+      - varietyId
+      - sourceLotId
+      - targetSeasonId
+      - reservedGrams
+      type: object
+      properties:
+        varietyId:
+          title: Varietyid
+          type: string
+        sourceLotId:
+          title: Sourcelotid
+          type: string
+        targetSeasonId:
+          title: Targetseasonid
+          type: string
+        reservedGrams:
+          title: Reservedgrams
+          type: integer
+        plotSlotsRequired:
+          title: Plotslotsrequired
+          type: integer
+          default: 1
+        notes:
+          title: Notes
+          type: string
+          default: Regeneration commitment
+    RegenerationFailRequest:
+      title: RegenerationFailRequest
+      required:
+      - reason
+      type: object
+      properties:
+        reason:
+          title: Reason
+          type: string
+    RegenerationHarvestRequest:
+      title: RegenerationHarvestRequest
+      required:
+      - harvestEventId
+      - harvestLotCode
+      - harvestedGrams
+      - harvestDateLocal
+      type: object
+      properties:
+        harvestEventId:
+          title: Harvesteventid
+          type: string
+        harvestLotCode:
+          title: Harvestlotcode
+          type: string
+        harvestedGrams:
+          title: Harvestedgrams
+          type: integer
+        harvestDateLocal:
+          title: Harvestdatelocal
+          type: string
+    RegenerationSowRequest:
+      title: RegenerationSowRequest
+      required:
+      - sowDateLocal
+      type: object
+      properties:
+        sowDateLocal:
+          title: Sowdatelocal
+          type: string
+    RequestStatusUpdateRequest:
+      title: RequestStatusUpdateRequest
+      required:
+      - requestStatus
+      type: object
+      properties:
+        requestStatus:
+          title: Requeststatus
+          type: string
+    ReservePolicyCreate:
+      title: ReservePolicyCreate
+      type: object
+      properties:
+        varietyId:
+          title: Varietyid
+          type: string
+          default: var-1
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+        reserveGrams:
+          title: Reservegrams
+        rationale:
+          title: Rationale
+          type: string
+          default: Coordinator updated fixed reserve floor
+    RestoreApplyRequest:
+      title: RestoreApplyRequest
+      required:
+      - backupPath
+      - expectedSha256
+      type: object
+      properties:
+        backupPath:
+          title: Backuppath
+          type: string
+        expectedSha256:
+          title: Expectedsha256
+          type: string
+        confirmOverwriteLiveDb:
+          title: Confirmoverwritelivedb
+          type: boolean
+          default: false
+    RestoreVerifyRequest:
+      title: RestoreVerifyRequest
+      required:
+      - backupPath
+      - expectedSha256
+      type: object
+      properties:
+        backupPath:
+          title: Backuppath
+          type: string
+        expectedSha256:
+          title: Expectedsha256
+          type: string
+    SeedRequestCreate:
+      title: SeedRequestCreate
+      required:
+      - anonymousGroupCode
+      type: object
+      properties:
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+        varietyId:
+          title: Varietyid
+          type: string
+          default: var-1
+        anonymousGroupCode:
+          title: Anonymousgroupcode
+          type: string
+        requestedGrams:
+          title: Requestedgrams
+        approvedMinGrams:
+          title: Approvedmingrams
+          default: 0
+        requestDateLocal:
+          title: Requestdatelocal
+          pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$
+          type: string
+          default: '2026-12-03'
+    SimulationPreviewRequest:
+      title: SimulationPreviewRequest
+      required:
+      - scenario
+      type: object
+      properties:
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+        varietyId:
+          title: Varietyid
+          type: string
+          default: var-1
+        scenario:
+          title: Scenario
+          type: object
+        openingReceiptsInTransit:
+          title: Openingreceiptsintransit
+          default: false
+    UnifiedImportCommitRequest:
+      title: UnifiedImportCommitRequest
+      required:
+      - expectedPreviewDigest
+      - expectedRevision
+      type: object
+      properties:
+        csvText:
+          title: Csvtext
+          type: string
+        xlsxBase64:
+          title: Xlsxbase64
+          type: string
+        templateId:
+          title: Templateid
+          type: string
+        expectedPreviewDigest:
+          title: Expectedpreviewdigest
+          type: string
+        expectedRevision:
+          title: Expectedrevision
+          type: integer
+        seasonId:
+          title: Seasonid
+          type: string
+          default: sea-1
+    UnifiedImportPreviewRequest:
+      title: UnifiedImportPreviewRequest
+      type: object
+      properties:
+        csvText:
+          title: Csvtext
+          type: string
+        xlsxBase64:
+          title: Xlsxbase64
+          type: string
+        templateId:
+          title: Templateid
+          type: string
+    UnlockRequest:
+      title: UnlockRequest
+      required:
+      - role
+      - credential
+      type: object
+      properties:
+        role:
+          title: Role
+          pattern: ^(coordinator|administrator)$
+          type: string
+        credential:
+          title: Credential
+          type: string
+    ValidationError:
+      title: ValidationError
+      required:
+      - loc
+      - msg
+      - type
+      type: object
+      properties:
+        loc:
+          title: Location
+          type: array
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+        msg:
+          title: Message
+          type: string
+        type:
+          title: Error Type
+          type: string
+    VarietyCreateRequest:
+      title: VarietyCreateRequest
+      required:
+      - varietyId
+      - varietyCode
+      - nameEn
+      - nameTa
+      type: object
+      properties:
+        varietyId:
+          title: Varietyid
+          type: string
+        varietyCode:
+          title: Varietycode
+          type: string
+        cropType:
+          title: Croptype
+          type: string
+          default: PADDY
+        nameEn:
+          title: Nameen
+          type: string
+        nameTa:
+          title: Nameta
+          type: string
+        enforceWholePackets:
+          title: Enforcewholepackets
+          type: boolean
+          default: false
+        packetGramsNum:
+          title: Packetgramsnum
+        packetGramsDen:
+          title: Packetgramsden
+    ErrorEnvelope:
+      type: object
+      required:
+      - detail
+      properties:
+        detail:
+          oneOf:
+          - type: object
+            properties:
+              errorCode:
+                type: string
+              code:
+                type: string
+              message:
+                type: string
+              localeKey:
+                type: string
+              details: {}
+          - type: array
+            items:
+              type: object
+          - type: string
+    GenericOperationalObject:
+      type: object
+      additionalProperties: true
+  securitySchemes:
+    cookieSession:
+      type: apiKey
+      in: cookie
+      name: vg_session
+      description: HttpOnly localhost session cookie issued by POST /v1/auth/exchange.
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-VG-CSRF
+      description: Per-session CSRF token required on all authenticated state-changing
+        requests.

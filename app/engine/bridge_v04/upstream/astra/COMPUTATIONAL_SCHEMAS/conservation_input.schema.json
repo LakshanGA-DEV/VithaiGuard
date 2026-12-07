@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vithaiguard:math:conservation_input:1.0.0-review",
+  "title": "ConservationInputDTO",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "seedBankId",
+    "targetSeasonId",
+    "targetSeasonType",
+    "snapshotRevision",
+    "availablePlotSlots",
+    "candidates"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0-review"
+    },
+    "seedBankId": {
+      "type": "string"
+    },
+    "targetSeasonId": {
+      "type": "string"
+    },
+    "targetSeasonType": {
+      "type": "string"
+    },
+    "snapshotRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "availablePlotSlots": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "varietyId",
+          "eligibleUnreservedGrams",
+          "reserveGrams",
+          "lowStockCutoffGrams",
+          "minGerminationRatio",
+          "latestGerminationRatio",
+          "qualityTestStatus",
+          "minRepresentativeSampleGrams",
+          "allowedSeasonTypes",
+          "hasVerifiedBackup",
+          "localRarityClass",
+          "plotCostUnits",
+          "sourceLotId",
+          "sourceEligibleUnreservedGrams",
+          "windowDaysRemaining"
+        ],
+        "properties": {
+          "varietyId": {
+            "type": "string"
+          },
+          "eligibleUnreservedGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reserveGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lowStockCutoffGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minGerminationRatio": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "latestGerminationRatio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "qualityTestStatus": {
+            "enum": [
+              "UNTESTED",
+              "PASSED",
+              "FAILED",
+              "STALE"
+            ]
+          },
+          "minRepresentativeSampleGrams": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "allowedSeasonTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hasVerifiedBackup": {
+            "type": "boolean"
+          },
+          "localRarityClass": {
+            "enum": [
+              "COMMON",
+              "MODERATE",
+              "RARE",
+              "CRITICALLY_RARE",
+              "UNCLASSIFIED"
+            ]
+          },
+          "plotCostUnits": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceLotId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceEligibleUnreservedGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "windowDaysRemaining": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

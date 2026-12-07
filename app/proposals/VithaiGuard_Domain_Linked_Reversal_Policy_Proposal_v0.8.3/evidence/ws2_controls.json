@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "passed": 6,
+  "total": 6,
+  "controls": [
+    {
+      "id": "WS2-POS-PHYSICAL-LOSS-REVERSAL",
+      "status": "PASS",
+      "http": 201
+    },
+    {
+      "id": "WS2-NEG-DESTRUCTIVE-SAMPLE-REVERSAL",
+      "status": "PASS",
+      "http": 422
+    },
+    {
+      "id": "WS2-NEG-OPENING-RECEIPT-REVERSAL",
+      "status": "PASS",
+      "http": 422
+    },
+    {
+      "id": "WS2-NEG-LOAN-ISSUE-REVERSAL",
+      "status": "PASS",
+      "http": 422
+    },
+    {
+      "id": "WS2-NEG-REGENERATION-WITHDRAWAL-REVERSAL",
+      "status": "PASS",
+      "http": 422
+    },
+    {
+      "id": "WS2-AUDIT-CONSISTENCY-AND-HISTORICAL-REPORTING",
+      "status": "PASS",
+      "warnings": 0
+    }
+  ]
+}

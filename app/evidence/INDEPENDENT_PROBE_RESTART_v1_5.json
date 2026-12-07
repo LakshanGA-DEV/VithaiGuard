@@ -1,0 +1,43 @@
+[
+  {
+    "id": "LIVE-01",
+    "status": "PASS",
+    "observations": {
+      "backupMatches": true
+    }
+  },
+  {
+    "id": "LIVE-02",
+    "status": "PASS",
+    "observations": {
+      "distinctProcesses": true,
+      "committedStatePreserved": true
+    }
+  },
+  {
+    "id": "LIVE-03",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "sameResponse": true,
+      "unchanged": true
+    }
+  },
+  {
+    "id": "LIVE-04",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "restoredStateMatches": true
+    }
+  },
+  {
+    "id": "LIVE-05",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "sameResponse": true,
+      "unchanged": true
+    }
+  }
+]

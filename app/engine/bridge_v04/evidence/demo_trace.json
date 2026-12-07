@@ -1,0 +1,195 @@
+{
+  "scope": "synthetic-only; actual reference-engine and ledger calls",
+  "initial": {
+    "physicalGrams": 10000,
+    "eligibleUnreservedGrams": 8000,
+    "loans": 0,
+    "contractualDueGrams": 0,
+    "revision": 0
+  },
+  "reservePreview": {
+    "allocatableSurplusGrams": 6000,
+    "commitmentDeficitGrams": 0,
+    "contractVersion": "1.0.0-review",
+    "explanationFactors": [],
+    "policyVersion": 1,
+    "preExistingReserveDeficitGrams": 0,
+    "protectedGrams": 2000,
+    "warningCodes": []
+  },
+  "simulationPreview": {
+    "assumptions": {
+      "modelVersion": "IID_SHARED_STATE_V1",
+      "scenarioVersion": "LAB-DEVELOPMENT-ONLY"
+    },
+    "contractVersion": "1.0.0-review",
+    "explanationFactors": [],
+    "horizonAnyShortageProb": 0.0,
+    "horizonWilsonCi95": [
+      3.469446951953614e-18,
+      0.03699349820698568
+    ],
+    "inputDigestSha256": "27b78a69a47a915d52ced81b6e22d7782bdfbd1231975d320c6ba4fb7af62ef3",
+    "methodVersion": "ref-1",
+    "numPathsCompleted": 100,
+    "numPathsFailed": 0,
+    "perSeasonStats": [
+      {
+        "expectedActualReturnGrams": 0.0,
+        "expectedClosingPhysicalGrams": 4000.0,
+        "expectedUnfulfilledGrams": 0.0,
+        "seasonOffset": 0,
+        "shortageProbability": 0.0
+      },
+      {
+        "expectedActualReturnGrams": 12000.0,
+        "expectedClosingPhysicalGrams": 10000.0,
+        "expectedUnfulfilledGrams": 0.0,
+        "seasonOffset": 1,
+        "shortageProbability": 0.0
+      }
+    ],
+    "randomSeed": 319,
+    "reasonCodes": [],
+    "snapshotRevision": 0,
+    "status": "COMPLETED",
+    "warningCodes": []
+  },
+  "conservationPreview": {
+    "admittedShortlist": [
+      {
+        "plots": 1,
+        "reservedGrams": 1000,
+        "sourceLotId": "lot-1",
+        "tier": "URGENT",
+        "varietyId": "var-1"
+      }
+    ],
+    "contractVersion": "1.0.0-review",
+    "exceptionList": [],
+    "explanationFactors": [
+      {
+        "code": "STOCK_URGENT",
+        "params": {
+          "varietyId": "var-1"
+        }
+      }
+    ],
+    "inputDigestSha256": "7fe1baab2d40ef7092627137b8cb6adfaf478b7542c9b733abea99fbdf0555af",
+    "methodVersion": "ref-1",
+    "reasonCodes": [
+      "STOCK_URGENT"
+    ],
+    "skippedCandidates": [],
+    "snapshotRevision": 0,
+    "status": "FEASIBLE",
+    "warningCodes": []
+  },
+  "allocationDraft": {
+    "bindingConstraints": [
+      "FIXED_RESERVE"
+    ],
+    "contractVersion": "1.0.0-review",
+    "eligibleMassGrams": 8000,
+    "explanationFactors": [
+      {
+        "code": "LOT_EXCLUDED",
+        "params": {
+          "lotId": "lot-held"
+        }
+      },
+      {
+        "code": "RESERVE_BINDING",
+        "params": {
+          "reserveGrams": 2000
+        }
+      },
+      {
+        "code": "RATIONED",
+        "params": {
+          "unmetGrams": 3000
+        }
+      }
+    ],
+    "inputDigestSha256": "81b0b190f0e1fd19a5cd484eac6c78adf3b4d887765a0a4e638f1595215e199f",
+    "lines": [
+      {
+        "fulfillmentRatio": 0.6666666666666666,
+        "recommendedGrams": 4000,
+        "recommendedPackets": null,
+        "requestId": "req-a"
+      },
+      {
+        "fulfillmentRatio": 0.6666666666666666,
+        "recommendedGrams": 2000,
+        "recommendedPackets": null,
+        "requestId": "req-b"
+      }
+    ],
+    "lotAssignments": [
+      {
+        "assignedGrams": 4000,
+        "lotId": "lot-1",
+        "requestId": "req-a"
+      },
+      {
+        "assignedGrams": 1000,
+        "lotId": "lot-1",
+        "requestId": "req-b"
+      },
+      {
+        "assignedGrams": 1000,
+        "lotId": "lot-2",
+        "requestId": "req-b"
+      }
+    ],
+    "methodVersion": "ref-1",
+    "metrics": {
+      "executionMs": 0.339593,
+      "minFulfillmentRatio": 0.6666666666666666,
+      "totalRecommendedGrams": 6000,
+      "totalRequestedGrams": 9000,
+      "unmetGrams": 3000
+    },
+    "preExistingReserveDeficitGrams": 0,
+    "reasonCodes": [
+      "RESERVE_BINDING",
+      "RATIONED"
+    ],
+    "reserveGrams": 2000,
+    "snapshotRevision": 0,
+    "solverPath": "EXACT_MAX_MIN",
+    "status": "OPTIMAL",
+    "warningCodes": [
+      "LOT_EXCLUDED"
+    ]
+  },
+  "afterDraft": {
+    "physicalGrams": 10000,
+    "eligibleUnreservedGrams": 8000,
+    "loans": 0,
+    "contractualDueGrams": 0,
+    "revision": 0
+  },
+  "applied": {
+    "proposalId": "399b3ff1-7674-4f57-980d-c1869acb7ae6",
+    "approvalId": "d7937c58-8d67-4aab-8002-4bdd321fdba7",
+    "loanIds": [
+      "3cca9a0f-9253-4d38-bfa9-e40f2c4e60bb",
+      "ef97b0b4-ec5c-410a-9027-fe5aef2123ae",
+      "5af25c67-a7e8-4925-8fa5-ca9ab5f3b946"
+    ],
+    "issuedGrams": 6000,
+    "revision": 1,
+    "mode": "SYNTHETIC_ISOLATED"
+  },
+  "final": {
+    "physicalGrams": 4000,
+    "eligibleUnreservedGrams": 2000,
+    "loans": 3,
+    "contractualDueGrams": 12000,
+    "revision": 1
+  },
+  "replayIdentical": true,
+  "auditChainHead": "9284dedc2301018c1dc0bb1b2a6217b3ed80acacf8a52469e9536be146f6c1a5"
+}

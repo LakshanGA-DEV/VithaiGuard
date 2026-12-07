@@ -1,0 +1,29 @@
+{
+  "contractVersion": "1.0.0-review",
+  "snapshotRevision": 7,
+  "seedBankId": "SYN01",
+  "targetSeasonId": "s",
+  "targetSeasonType": "CUSTOM",
+  "availablePlotSlots": 1,
+  "candidates": [
+    {
+      "varietyId": "v",
+      "sourceLotId": "l",
+      "sourceEligibleUnreservedGrams": 8,
+      "eligibleUnreservedGrams": 8,
+      "reserveGrams": 2,
+      "lowStockCutoffGrams": 10,
+      "minGerminationRatio": 0.8,
+      "latestGerminationRatio": 0.85,
+      "qualityTestStatus": "PASSED",
+      "minRepresentativeSampleGrams": 2,
+      "allowedSeasonTypes": [
+        "CUSTOM"
+      ],
+      "hasVerifiedBackup": false,
+      "localRarityClass": "RARE",
+      "plotCostUnits": 1,
+      "windowDaysRemaining": 5
+    }
+  ]
+}
