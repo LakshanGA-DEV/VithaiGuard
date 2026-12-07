@@ -10,7 +10,7 @@
 | Playwright, profiles `default` and `m1-nonpacket-demo` | 12/12 + 12/12 PASS, identities reconciled |
 | Sanitized evidence export | 8/8 profile files, verdict PASS |
 
-Follow-up after the verified run (CSS and demo-screenshot capture only): the reserve panel no longer overflows into its neighbour at 1280 px, kg values do not wrap, and demo screenshots scroll to the top first. A repeat owner-host run is recommended to re-verify these files.
+Follow-up after the verified run (CSS, demo-screenshot capture and documentation): the reserve panel no longer overflows at 1280 px, kg values do not wrap, demo screenshots scroll to the top first, and the decision registers point to `docs/project-lead/DECISIONS.md`. **Re-verified on the owner Mac, 7 Dec 2026, commit `19ddfb8` (manifest `6c839fa3bb8dcd14ebf9a260e03310106b145a8c62d502c69bae8781d416eebe`): verdict `PASS`, Playwright 12/12 + 12/12, manifest 227/227 before and after.** (The backend suites were last run on `bd7ce2d`; no backend code changed since.)
 
 Release authorization remains on **HOLD** for project-lead items only: 26 policy decisions (including S2 and S5), Tamil review (25 flagged terms plus 41 new labels), and field validation.
 
