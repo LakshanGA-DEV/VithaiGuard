@@ -1,7 +1,6 @@
 # VithaiGuard v0.9.3 — Current State (7 December 2026)
 
-- **v0.9.3** redesigns the interface (sidebar shell and "Vithai Intelligence" dashboard on real data). **Owner-host verification of v0.9.3 is pending.**
-- **Last owner-verified build:** v0.9.2 (`38ddda3`, verdict PASS).
+- **v0.9.3** redesigns the interface (sidebar shell and "Vithai Intelligence" dashboard on real data). **Owner Mac verdict PASS** on `bd7ce2d`: backend 18/18, Playwright 24/24, manifest 227/227. A follow-up changes only CSS and demo-screenshot capture; a repeat run is recommended.
 
 ---
 

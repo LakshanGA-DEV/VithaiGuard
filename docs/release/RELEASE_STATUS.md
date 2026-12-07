@@ -1,6 +1,18 @@
-# Candidate status — v0.9.3 (current, owner-host run pending)
+# Candidate status — v0.9.3 (current, verified on the owner Mac)
 
-v0.9.3 changes the frontend only (new app shell and dashboard; see `app/CHANGELOG.md`). Checked in the review environment: stand-in typecheck, localisation, pipeline and static security tests, and a rendered preview against a synthetic stand-in API. **Required:** `bash scripts/owner_host_frontend_verify.sh` on the owner Mac (backend 18 suites and 24 browser tests).
+**Owner Mac, 7 Dec 2026, commit `bd7ce2d` (manifest `14173fb90b7fcb649fa62a6a32d528ec2bcd3d18b845876ccdd72e05efceb8e0`, 227 entries): owner-host verdict `PASS`.**
+
+| Verification | Result |
+|---|---|
+| Backend, engine, security and localisation suites | 18/18 PASS |
+| Source manifest, before and after the run | 227/227 |
+| `npm ci`, typecheck, Vitest 8/8, Vite 8 build, live asset byte check | PASS |
+| Playwright, profiles `default` and `m1-nonpacket-demo` | 12/12 + 12/12 PASS, identities reconciled |
+| Sanitized evidence export | 8/8 profile files, verdict PASS |
+
+Follow-up after the verified run (CSS and demo-screenshot capture only): the reserve panel no longer overflows into its neighbour at 1280 px, kg values do not wrap, and demo screenshots scroll to the top first. A repeat owner-host run is recommended to re-verify these files.
+
+Release authorization remains on **HOLD** for project-lead items only: 26 policy decisions (including S2 and S5), Tamil review (25 flagged terms plus 41 new labels), and field validation.
 
 ---
 

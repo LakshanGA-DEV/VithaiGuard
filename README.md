@@ -50,7 +50,7 @@ Every allocation comes with a plain-language explanation of *why* each farmer re
 
 **From the running app** (captured after each passing browser test; all 24 are in [`docs/screenshots/app/`](docs/screenshots/app/)):
 
-| Live dashboard | Live fair allocation (two-thirds of every request met, reserve protected) |
+| Live dashboard (v0.9.3 interface) | Live fair allocation (two-thirds of every request met, reserve protected) |
 |---|---|
 | <img src="docs/screenshots/live_dashboard.png" width="420" alt="Live dashboard" /> | <img src="docs/screenshots/live_allocation.png" width="420" alt="Live allocation" /> |
 
@@ -131,7 +131,7 @@ VithaiGuard/
 
 ## Current status
 
-**v0.9.2: research prototype, fully verified on the owner's Mac (7 December 2026); release still on HOLD for project-lead decisions and field validation.**
+**v0.9.3: research prototype with the redesigned "Vithai Intelligence" interface, fully verified on the owner's Mac (7 December 2026); release still on HOLD for project-lead decisions and field validation.**
 
 | Check | Result |
 |---|---|
@@ -139,7 +139,7 @@ VithaiGuard/
 | Browser acceptance (real Chrome, two demo profiles) | 24/24 pass |
 | Security tests (headers, SQL injection, lockout) | Pass |
 | Dependency audit (`pip-audit`, `npm audit`) | No known vulnerabilities |
-| Source manifest before and after the run | 226/226 |
+| Source manifest before and after the run | 227/227 |
 
 Not done yet: field validation with a real seed bank, Tamil agronomy review of 25 terms, and 26 policy decisions. Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
 

@@ -7,6 +7,8 @@ Built from the owner-verified v0.9.2 (`38ddda3`). Backend, ledger, mathematics a
 - **Planning:** passes each completed M1 run to the dashboard (`onSimulationResult`).
 - **Localisation:** 41 new keys in `en.json` and `ta.json`; the Tamil drafts are listed for expert review in `docs/engineering/TAMIL_REVIEW_v0.9.2_NEW_STRINGS.md` (not marked `[VERIFY]`, so the pinned count stays 25).
 - **Tests and labels:** header label and browser test 01 expectation `v0.9.3`; frontend version `0.9.3`; evidence zip `VithaiGuard_v0.9.3_…`; `vitest.config.ts` imports `./vite.config.ts` (removes the Vite 8 config-loader warning).
+- **Owner Mac verification:** verdict PASS on `bd7ce2d` — backend 18/18, Playwright 24/24, manifest 227/227.
+- **Follow-up (CSS and screenshot capture only):** reserve panel stacks its gauge above the figures (no overflow at 1280 px), kg values never wrap, demo screenshots scroll to the top before capture.
 - **Checked in the review environment:** stand-in typecheck of all sources (0 errors apart from the stylesheet import that Vite handles), localisation PASS, owner-pipeline and static security tests PASS, real components bundled with esbuild and rendered in Chrome against a synthetic stand-in API (no page errors; no horizontal overflow at 375 px). The full owner-host run on v0.9.3 is still required.
 
 ## v0.9.2 — Security Hardening, Interface Redesign and Repository Presentation (7 December 2026)
