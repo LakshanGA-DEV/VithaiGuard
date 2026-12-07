@@ -1,12 +1,12 @@
 # Candidate status — v0.9.2 (current)
 
-Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `cc0dc482d6b947948c89e1671496ffec5ce03f1408f1dce51ed1f0e25a430674` (225 entries).
+Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `d36c4c1065eaff9be003e90d8bc87e8221172a3ced69b5e4a8d94587b82321f2` (226 entries).
 
 Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages unavailable):
 
 | Verification | Result |
 |---|---|
-| Source manifest | 225/225 |
+| Source manifest | 226/226 |
 | Bridge manifest | 56/56 (Bridge files unchanged) |
 | Bridge unit tests | 64/64 |
 | Engine property checks | 4/4 |
@@ -16,6 +16,8 @@ Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages 
 | Fallback UI script | `node --check` passes |
 | Changed TypeScript files | Syntax check passes; full typecheck needs the owner Mac |
 | UI design preview | Rendered in Chrome from the real stylesheet (`docs/screenshots/design_preview_*.png`) |
+
+Owner Mac, 7 Dec 2026, **v0.9.2** (`78afc41`): backend suites **15/18 PASS**, including the v0.9.2 runtime security tests. The 3 failures (`v082_frontend_demo`, `integrated_application`, `browser_acceptance_harness`) check the no-build fallback UI, while the Mac had a React build in `frontend/dist_react/`. They now request the fallback explicitly (`create_app(force_static_fallback=True)`); a rerun is needed to confirm. The owner-host pipeline stopped at the manifest check because those suites had rewritten tracked evidence files; `run_backend_tests.sh` now restores them. Dependency audit: see S6 in `docs/engineering/SECURITY_REVIEW.md`.
 
 Owner Mac, 7 Dec 2026, **v0.9.1**: source manifest 221/221, `npm ci`, typecheck, Vitest 8/8 and Vite build passed; the run stopped at the live asset check (HTTP 404, fixed in `e07cc62`).
 

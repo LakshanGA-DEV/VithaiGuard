@@ -407,7 +407,10 @@ def create_app(
     demo_profile: str = "default",
     enforce_loss_only_reversals: bool = False,
     launcher_token_ttl_seconds: Optional[float] = None,
+    force_static_fallback: bool = False,
 ) -> FastAPI:
+    # force_static_fallback lets tests exercise the no-build UI even when a React build exists.
+    use_react_ui = (not force_static_fallback) and (FRONTEND_REACT_DIST / "index.html").exists()
     app = FastAPI(title="VithaiGuard Integrated Application Candidate", version="0.8.8-synthetic-candidate")
 
     if db_path is None:
@@ -458,7 +461,7 @@ def create_app(
         "decision_date": decision_date,
         "demo_profile": effective_demo_profile,
         "enforce_loss_only_reversals": enforce_loss_only_reversals,
-        "ui_mode": "compiled-react" if (FRONTEND_REACT_DIST / "index.html").exists() else "static-fallback",
+        "ui_mode": "compiled-react" if use_react_ui else "static-fallback",
         "bank_id": bank_id,
         "security": sec,
         "started_at_utc": utc_now_iso(),
@@ -1368,7 +1371,7 @@ def create_app(
         err_resp=err_resp,
     )
 
-    active_frontend = FRONTEND_REACT_DIST if (FRONTEND_REACT_DIST / "index.html").exists() else FRONTEND_STATIC_FALLBACK
+    active_frontend = FRONTEND_REACT_DIST if use_react_ui else FRONTEND_STATIC_FALLBACK
     if active_frontend.exists():
         app.mount("/static", StaticFiles(directory=str(active_frontend)), name="static")
 

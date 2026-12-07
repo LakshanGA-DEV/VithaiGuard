@@ -45,6 +45,7 @@ def run_suite() -> dict:
         seed_synthetic=True,
         backup_dir=tmpdir / "backups",
         coordinator_credential=coord_pin,
+        force_static_fallback=True,
         admin_credential=admin_pass,
     )
     launcher_token = app.state.vg["security"].launcher_token

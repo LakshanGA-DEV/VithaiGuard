@@ -23,6 +23,7 @@ def make_client(db_path: Path, role: str = "coordinator"):
         seed_synthetic=True,
         allow_testserver=True,
         coordinator_credential="test-coord-pin",
+        force_static_fallback=True,
         admin_credential="test-admin-passphrase",
     )
     client = TestClient(app)
