@@ -1,6 +1,6 @@
 # VithaiGuard v0.9.3 — Current State (7 December 2026)
 
-- **v0.9.3** redesigns the interface (sidebar shell and "Vithai Intelligence" dashboard on real data). **Owner Mac verdict PASS** on `bd7ce2d`: backend 18/18, Playwright 24/24, manifest 227/227. A follow-up changes only CSS and demo-screenshot capture; a repeat run is recommended.
+- **v0.9.3** redesigns the interface (sidebar shell and "Vithai Intelligence" dashboard on real data). **Owner Mac verdict PASS** on `bd7ce2d`: backend 18/18, Playwright 24/24, manifest 227/227. Follow-ups re-verified (PASS on `19ddfb8`). **Release decision (D31): authorized as a competition demo on synthetic data only.** D15 (300 s launcher token expiry) added afterwards; one more owner-host run needed.
 
 ---
 

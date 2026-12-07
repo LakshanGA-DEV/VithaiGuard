@@ -4,11 +4,24 @@
 **Time needed:** about 60–90 minutes.
 **What to send back:** this file (or a copy) with the last column filled in.
 
+## Where to find a reviewer near PSNACET, Dindigul
+
+Contact details come from public web pages, some of them old. Check them on the official website before calling or emailing, and ask politely for the right person.
+
+| Where | Why | Public contact (verify first) |
+|---|---|---|
+| ICAR Krishi Vigyan Kendra, Gandhigram (hosted by Gandhigram Rural Institute) | District farm-science centre; staff work with farmers in Tamil every day | KVK, Gandhigram – 624 302, Dindigul District; phone 0451-2452168; kvkdindigulpc@gmail.com (TNAU Agritech page) |
+| School of Agriculture and Animal Science, Gandhigram Rural Institute | Agriculture faculty who publish on traditional seed preservation in Tamil Nadu | Gandhigram Rural Institute switchboard 0451-2452371 |
+| PSNACET Tamil department or your faculty mentor | Can check language quality and introduce you to an agriculture contact | In person |
+| CIRHEP (supports the Kaduvakurichi women's community seed bank) | Seed-bank practitioners who know the everyday Tamil terms | cirhepfe@gmail.com, +91 93458 08504 (Farmers' Rights seed-bank profile) |
+
+**Tip:** a Tamil teacher plus a farm-science worker together is ideal: one checks the language, the other checks the farming meaning.
+
 ## Message to send the reviewer (English)
 
 > Dear Sir/Madam,
 >
-> I am a college student building VithaiGuard, a free, offline, Tamil-first tool to help community seed banks keep exact seed records and share scarce seed fairly. It is a prototype entered for RIDE 2027 (TNECFWA with RuTAG, IIT Madras).
+> I am a second-year AI & ML student at PSNA College of Engineering and Technology (PSNACET), Dindigul, building VithaiGuard, a free, offline, Tamil-first tool to help community seed banks keep exact seed records and share scarce seed fairly. It is a prototype entered for RIDE 2027 (TNECFWA with RuTAG, IIT Madras).
 >
 > Could you check the Tamil wording of about 80 short labels and messages? For each row, please mark it correct or write a better phrase that a seed-bank coordinator in a village would understand. Section 1 needs new Tamil sentences; Sections 2 and 3 need checking. I will acknowledge your help in the project unless you prefer not to be named.
 >
@@ -19,7 +32,7 @@
 
 > மதிப்பிற்குரிய ஐயா/அம்மா,
 >
-> நான் ஒரு கல்லூரி மாணவர். சமூக விதை வங்கிகள் விதை இருப்பைத் துல்லியமாகப் பதிவு செய்யவும், பற்றாக்குறையான விதையை நியாயமாகப் பகிர்ந்தளிக்கவும் உதவும் VithaiGuard என்ற இலவச, இணையமில்லாமல் இயங்கும், தமிழை முதன்மையாகக் கொண்ட கருவியை உருவாக்கி வருகிறேன். இது RIDE 2027 போட்டிக்கான முன்மாதிரி.
+> நான் திண்டுக்கல் PSNA பொறியியல் மற்றும் தொழில்நுட்பக் கல்லூரியில் (PSNACET) செயற்கை நுண்ணறிவு மற்றும் இயந்திரக் கற்றல் இரண்டாம் ஆண்டு மாணவர். சமூக விதை வங்கிகள் விதை இருப்பைத் துல்லியமாகப் பதிவு செய்யவும், பற்றாக்குறையான விதையை நியாயமாகப் பகிர்ந்தளிக்கவும் உதவும் VithaiGuard என்ற இலவச, இணையமில்லாமல் இயங்கும், தமிழை முதன்மையாகக் கொண்ட கருவியை உருவாக்கி வருகிறேன். இது RIDE 2027 போட்டிக்கான முன்மாதிரி.
 >
 > சுமார் 80 சிறிய சொற்றொடர்களின் தமிழ் வடிவத்தைச் சரிபார்த்து உதவ முடியுமா? ஒவ்வொரு வரிசையிலும் சரி என்று குறிக்கவும், அல்லது கிராம விதை வங்கி ஒருங்கிணைப்பாளருக்குப் புரியும் சிறந்த சொற்றொடரை எழுதவும்.
 >

@@ -4,6 +4,16 @@
 
 **Who to ask:** a coordinator or volunteer of a community seed bank or seed-saving group in Tamil Nadu, or an NGO or Krishi Vigyan Kendra (KVK) staff member who works with one. Ask your college faculty, local agriculture office or seed festivals for an introduction.
 
+## Who to contact near Dindigul (verify details first)
+
+| Who | Why | Public contact |
+|---|---|---|
+| Kaduvakurichi Women Community Seed Bank, Dindigul district, supported by CIRHEP | A working community seed bank in your own district | Through CIRHEP: cirhepfe@gmail.com, +91 93458 08504 (Farmers' Rights seed-bank profile) |
+| ICAR Krishi Vigyan Kendra, Gandhigram | Can introduce you to seed savers and farmer groups | 0451-2452168, kvkdindigulpc@gmail.com |
+| Vaiyai Organic Farmers Federation (Madurai, Sivagangai, Ramanathapuram, Virudhunagar and Dindigul farmers) | Works on bringing back native paddy varieties in the southern districts | Search for their current contact or ask the KVK |
+
+**Useful context for the call:** one Tamil Nadu foundation's community seed banks lend farmers about 2 kg of indigenous paddy and take 4 kg back after harvest (reported by The Better India). That matches VithaiGuard's synthetic 2× repayment default (D03). Ask whether the bank you speak to uses the same rule.
+
 ## Ground rules (read these first)
 
 - **Collect no personal data.** Do not record farmers' names, phone numbers, addresses or land details. Write down practices and numbers only.

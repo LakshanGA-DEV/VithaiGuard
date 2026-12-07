@@ -87,7 +87,7 @@ pip install -r backend/requirements-pydantic2.txt
 python3 launcher/start_local.py --demo-profile default --port 8765 --data-dir ~/vithaiguard_data
 ```
 
-Open the address the launcher prints, paste the one-time launcher token, then set the coordinator and administrator credentials.
+Open the address the launcher prints, paste the one-time launcher token within 5 minutes (restart the launcher if it expires), then set the coordinator and administrator credentials.
 
 ## Verifying it yourself
 
@@ -131,7 +131,7 @@ VithaiGuard/
 
 ## Current status
 
-**v0.9.3: research prototype with the redesigned "Vithai Intelligence" interface, fully verified on the owner's Mac (7 December 2026); release still on HOLD for project-lead decisions and field validation.**
+**v0.9.3: research prototype with the redesigned "Vithai Intelligence" interface, fully verified on the owner's Mac (7 December 2026). Authorized by the project lead for a competition demo on synthetic data only (decision D31); not authorized for production or real farmer data.**
 
 | Check | Result |
 |---|---|
@@ -141,7 +141,7 @@ VithaiGuard/
 | Dependency audit (`pip-audit`, `npm audit`) | No known vulnerabilities |
 | Source manifest before and after the run | 227/227 |
 
-Not done yet: field validation with a real seed bank, Tamil review (25 flagged entries and 41 new labels), and the project-lead decisions in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md). Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
+All 31 project-lead decisions are recorded in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md); the Wilson correction (D22) awaits a faculty review. Not done yet: field validation with a real seed bank and the Tamil review (25 flagged entries and 41 new labels). Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
 
 ## Roadmap
 
