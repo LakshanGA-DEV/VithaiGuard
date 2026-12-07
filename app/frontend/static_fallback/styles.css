@@ -346,6 +346,8 @@ pre { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radi
   .topbar, .tabs { margin-left: 12px; margin-right: 12px; }
   .tabs { border-radius: var(--radius); }
   main { padding: 14px 12px 40px; }
+  .card { overflow-x: auto; }
+  table { min-width: 520px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
