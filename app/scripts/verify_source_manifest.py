@@ -31,7 +31,7 @@ APPROVED_GENERATED_PREFIXES = (
 )
 
 APPROVED_GENERATED_EXACT = {
-    "evidence/VithaiGuard_v0.9.0_Owner_Host_Evidence_Sanitized.zip",
+    "evidence/VithaiGuard_v0.9.1_Owner_Host_Evidence_Sanitized.zip",
 }
 
 
