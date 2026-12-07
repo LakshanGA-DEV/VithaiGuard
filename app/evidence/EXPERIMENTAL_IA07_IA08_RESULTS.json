@@ -1,0 +1,21 @@
+{
+  "summary": {
+    "PASS": 2,
+    "FAIL": 0
+  },
+  "note": "Isolated synthetic experiments only; original IA-07 and IA-08 journeys remain BLOCKED pending Project Lead approval of C05 and B-PART.",
+  "checks": [
+    {
+      "id": "EXP_IA07_C05_QUALITY_ACCEPTED_REPAYMENT",
+      "status": "PASS",
+      "policyStatus": "ISOLATED_SYNTHETIC_EXPERIMENT_ONLY",
+      "detail": "Quarantined intake (9000 g) credited 0 g until quality pass; partial acceptance (8500 g accepted, 500 g rejected) credited 8000 g, recorded 500 g excess, settled loan to 0 g, preserved audit chain; ordinary /v1/returns remains fail-closed 422."
+    },
+    {
+      "id": "EXP_IA08_BPART_CUMULATIVE_PARTIAL_ALLOCATION",
+      "status": "PASS",
+      "policyStatus": "ISOLATED_SYNTHETIC_EXPERIMENT_ONLY",
+      "detail": "Reused Bridge v0.4 partial_candidate.solve() over previously issued loans + 4,000 g restock; issued exact 3,000 g remaining demand with cumulative fairness ratio 1.0, never exceeding original demand, passing full ledger consistency."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0-review"
+    },
+    "policyVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "allocatableSurplusGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "protectedGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "preExistingReserveDeficitGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "commitmentDeficitGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warningCodes": {
+      "type": "array",
+      "items": {
+        "const": "RESERVE_DEFICIT"
+      }
+    },
+    "explanationFactors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "const": "RESERVE_DEFICIT"
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "deficitGrams": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "deficitGrams"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "code",
+          "params"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "contractVersion",
+    "policyVersion",
+    "allocatableSurplusGrams",
+    "protectedGrams",
+    "preExistingReserveDeficitGrams",
+    "commitmentDeficitGrams",
+    "warningCodes",
+    "explanationFactors"
+  ],
+  "additionalProperties": false,
+  "$id": "urn:vithaiguard:math:reserve_output:1.0.0-review",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,107 @@
+{
+  "suite": "VithaiGuard v0.8.3 CLI Launcher & Delivery Lifecycle Suite (WS5)",
+  "passed": 9,
+  "failed": 0,
+  "total": 9,
+  "results": [
+    {
+      "id": "CLI-01",
+      "title": "--demo-profile default enforces whole packets (M1 422)",
+      "status": "PASS",
+      "durationMs": 662.0,
+      "detail": {
+        "port": 45209,
+        "m1Status": 422,
+        "demoProfile": "default"
+      }
+    },
+    {
+      "id": "CLI-02",
+      "title": "--demo-profile m1-nonpacket-demo supports Astra M1 (200)",
+      "status": "PASS",
+      "durationMs": 635.6,
+      "detail": {
+        "port": 35895,
+        "m1Status": 200,
+        "keys": [
+          "bankStateDigest",
+          "input",
+          "limitations",
+          "manifest",
+          "mode",
+          "result"
+        ]
+      }
+    },
+    {
+      "id": "CLI-03",
+      "title": "Fresh isolated --data-dir isolates DB and backups",
+      "status": "PASS",
+      "durationMs": 541.6,
+      "detail": {
+        "dbBytes": 327680,
+        "backupsDirExists": true
+      }
+    },
+    {
+      "id": "CLI-04",
+      "title": "Reopening existing compatible DB preserves operational data",
+      "status": "PASS",
+      "durationMs": 1308.7,
+      "detail": {
+        "reopenedVarietyId": "VAR-CLI04-PERSIST"
+      }
+    },
+    {
+      "id": "CLI-05",
+      "title": "Incompatible --demo-profile rejected (exit 2) with zero DB mutation",
+      "status": "PASS",
+      "durationMs": 830.7,
+      "detail": {
+        "exitCode": 2,
+        "dbUnchanged": true,
+        "sha256": "ebc40ea42896206dbab9c81cf6dc0139b93a9a38c8716443c320ff09e753f52b"
+      }
+    },
+    {
+      "id": "CLI-06",
+      "title": "Occupied preferred port automatically falls back to free loopback port",
+      "status": "PASS",
+      "durationMs": 544.5,
+      "detail": {
+        "occupiedPort": 44855,
+        "fallbackPort": 44856
+      }
+    },
+    {
+      "id": "CLI-07",
+      "title": "Graceful SIGTERM shutdown exits cleanly with code 0",
+      "status": "PASS",
+      "durationMs": 545.5,
+      "detail": {
+        "sigtermExitCode": 0
+      }
+    },
+    {
+      "id": "CLI-08",
+      "title": "Restart invalidates prior session (401) and requires fresh runtime credentials",
+      "status": "PASS",
+      "durationMs": 1199.6,
+      "detail": {
+        "postRestartCredentialsConfigured": false,
+        "oldCookieStatus": 401
+      }
+    },
+    {
+      "id": "CLI-09",
+      "title": "Relocated source directory executes cleanly with live M2/M4 worker calls",
+      "status": "PASS",
+      "durationMs": 770.9,
+      "detail": {
+        "relocatedPort": 46917,
+        "m2Status": 200,
+        "m4Status": 200
+      }
+    }
+  ]
+}

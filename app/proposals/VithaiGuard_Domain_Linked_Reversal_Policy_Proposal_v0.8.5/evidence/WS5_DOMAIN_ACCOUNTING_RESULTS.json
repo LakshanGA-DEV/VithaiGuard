@@ -1,0 +1,84 @@
+{
+  "suite": "WS5 Isolated Domain-Safe Accounting Proposal (v0.8.5)",
+  "passed": 12,
+  "failed": 0,
+  "total": 12,
+  "results": [
+    {
+      "id": "WS5-01_VALID_LOSS_REVERSAL",
+      "status": "PASS",
+      "http": 201
+    },
+    {
+      "id": "WS5-02_CUMULATIVE_CAP_BLOCKED",
+      "status": "PASS",
+      "http": 422
+    },
+    {
+      "id": "WS5-03_BLOCK_OPENING_BALANCE",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": "sea-1",
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-04_BLOCK_EXTERNAL_RECEIPT",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": null,
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-05_BLOCK_LOAN_ISSUE",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": "sea-1",
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-06_BLOCK_DESTRUCTIVE_TEST_SAMPLE",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": "sea-1",
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-07_BLOCK_REGENERATION_WITHDRAWAL",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": "sea-1",
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-08_BLOCK_REGENERATION_HARVEST",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": "sea-1",
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-09_BLOCK_REVERSAL_CORRECTION",
+      "status": "PASS",
+      "http": 422,
+      "targetSeason": "sea-1",
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-10_MISMATCHED_SEASON_BLOCKED",
+      "status": "PASS",
+      "http": 422,
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-11_FOREIGN_OR_MISSING_TARGET_BLOCKED",
+      "status": "PASS",
+      "http": 422,
+      "dbUnchanged": true
+    },
+    {
+      "id": "WS5-12_AUDIT_AND_LEDGER_CONSISTENT",
+      "status": "PASS",
+      "consistent": true
+    }
+  ]
+}

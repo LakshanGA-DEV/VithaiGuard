@@ -1,0 +1,97 @@
+[
+  {
+    "id": "UI-QUALITY",
+    "status": "PASS",
+    "http": 201,
+    "mass": 1950,
+    "quality": "PASSED",
+    "eligibility": "ELIGIBLE"
+  },
+  {
+    "id": "UI-REPLAY",
+    "status": "PASS",
+    "http": 200,
+    "exact_receipt": true,
+    "unchanged": true
+  },
+  {
+    "id": "UI-CONFLICT",
+    "status": "PASS",
+    "http": 409,
+    "unchanged": true
+  },
+  {
+    "id": "UI-REVERSAL",
+    "status": "PASS",
+    "http": 201,
+    "mass": 1890
+  },
+  {
+    "id": "UI-CSV-PREVIEW",
+    "status": "PASS",
+    "http": 200,
+    "unchanged": true
+  },
+  {
+    "id": "UI-CSV-COMMIT",
+    "status": "PASS",
+    "http": 201,
+    "mass": 750
+  },
+  {
+    "id": "UI-CSV-STALE-RETRY",
+    "status": "PASS",
+    "http": 409,
+    "unchanged": true
+  },
+  {
+    "id": "UI-XLSX-PREVIEW",
+    "status": "PASS",
+    "http": 200,
+    "unchanged": true
+  },
+  {
+    "id": "UI-XLSX-COMMIT",
+    "status": "PASS",
+    "http": 201,
+    "mass": 750
+  },
+  {
+    "id": "UI-XLSX-STALE-RETRY",
+    "status": "PASS",
+    "http": 409,
+    "unchanged": true
+  },
+  {
+    "id": "UI-C05-SPEC",
+    "status": "FAIL",
+    "http": 403,
+    "response": {
+      "detail": {
+        "errorCode": "CSRF_INVALID",
+        "message": "Missing or invalid X-VG-CSRF header"
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "id": "UI-C05-AUTHENTICATED",
+    "status": "PASS",
+    "http": 422,
+    "response": {
+      "detail": {
+        "errorCode": "UNAPPROVED_POLICY_C05",
+        "message": "Operational return settlement is disabled pending Project Lead approval of C05 (quality-accepted vs receipt-time settlement). Isolated synthetic candidate is verified in engine/bridge_v04/c05_candidate/.",
+        "localeKey": "error.unapproved_policy_c05",
+        "details": null
+      }
+    },
+    "unchanged": true
+  },
+  {
+    "id": "UI-EXPORT",
+    "status": "PASS",
+    "http": 200,
+    "contains_lot": true
+  }
+]

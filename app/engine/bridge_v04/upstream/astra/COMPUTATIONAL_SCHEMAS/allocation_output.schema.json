@@ -1,0 +1,593 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vithaiguard:math:allocation_output:1.0.0-review",
+  "title": "AllocationOutputDTO",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "methodVersion",
+    "snapshotRevision",
+    "inputDigestSha256",
+    "solverPath",
+    "status",
+    "eligibleMassGrams",
+    "reserveGrams",
+    "preExistingReserveDeficitGrams",
+    "lines",
+    "lotAssignments",
+    "metrics",
+    "reasonCodes",
+    "bindingConstraints",
+    "warningCodes",
+    "explanationFactors"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0-review"
+    },
+    "methodVersion": {
+      "type": "string"
+    },
+    "snapshotRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inputDigestSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "solverPath": {
+      "enum": [
+        "PROPORTIONAL_REMAINDERS",
+        "EXACT_MAX_MIN",
+        "SHORT_CIRCUIT_ZERO_OR_DEFICIT"
+      ]
+    },
+    "status": {
+      "enum": [
+        "OPTIMAL",
+        "FEASIBLE",
+        "INFEASIBLE",
+        "NONOPTIMAL_TIMEOUT",
+        "ERROR"
+      ]
+    },
+    "eligibleMassGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reserveGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "preExistingReserveDeficitGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "recommendedGrams",
+          "recommendedPackets",
+          "fulfillmentRatio"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "recommendedGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "recommendedPackets": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "fulfillmentRatio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "lotAssignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requestId",
+          "lotId",
+          "assignedGrams"
+        ],
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "lotId": {
+            "type": "string"
+          },
+          "assignedGrams": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "totalRequestedGrams",
+        "totalRecommendedGrams",
+        "unmetGrams",
+        "minFulfillmentRatio",
+        "executionMs"
+      ],
+      "properties": {
+        "totalRequestedGrams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalRecommendedGrams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmetGrams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minFulfillmentRatio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "executionMs": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "reasonCodes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "INSUFFICIENT_CAPACITY",
+          "RESERVE_BINDING",
+          "RATIONED",
+          "QUALITY_REVIEW",
+          "STOCK_URGENT",
+          "WINDOW_CLOSED",
+          "SEED_LIMIT",
+          "PLOT_LIMIT",
+          "NO_TRIGGER"
+        ]
+      }
+    },
+    "bindingConstraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warningCodes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "RESERVE_DEFICIT",
+          "LOT_EXCLUDED",
+          "TIME_LIMIT",
+          "PRECISION_TARGET",
+          "PATH_FAILED",
+          "MISSING_OPENING"
+        ]
+      }
+    },
+    "explanationFactors": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "RESERVE_DEFICIT"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "deficitGrams": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "deficitGrams"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "INSUFFICIENT_CAPACITY"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "capacityUnits": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "capacityUnits"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "RESERVE_BINDING"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "reserveGrams": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "reserveGrams"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "RATIONED"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "unmetGrams": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "unmetGrams"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "LOT_EXCLUDED"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "lotId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "lotId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "TIME_LIMIT"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "limitMs": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "limitMs"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "PRECISION_TARGET"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "halfWidth": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "halfWidth"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "PATH_FAILED"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "failedPaths": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "failedPaths"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "MISSING_OPENING"
+              },
+              "params": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "QUALITY_REVIEW"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "varietyId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "varietyId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "STOCK_URGENT"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "varietyId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "varietyId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "WINDOW_CLOSED"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "varietyId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "varietyId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "SEED_LIMIT"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "varietyId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "varietyId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "PLOT_LIMIT"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "varietyId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "varietyId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "const": "NO_TRIGGER"
+              },
+              "params": {
+                "type": "object",
+                "properties": {
+                  "varietyId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "varietyId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "code",
+              "params"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  }
+}

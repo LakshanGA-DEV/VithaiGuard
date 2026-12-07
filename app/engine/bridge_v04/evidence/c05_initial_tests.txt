@@ -1,0 +1,21 @@
+test_01_original_cannot_encode_pending_without_false_excess (test_c05_candidate.C05Tests.test_01_original_cannot_encode_pending_without_false_excess) ... ok
+test_02_pending_no_debt_credit_or_excess (test_c05_candidate.C05Tests.test_02_pending_no_debt_credit_or_excess) ... ok
+test_03_accept_later_no_second_physical_receipt (test_c05_candidate.C05Tests.test_03_accept_later_no_second_physical_receipt) ... ok
+test_04_excess_credit_capped_at_debt (test_c05_candidate.C05Tests.test_04_excess_credit_capped_at_debt) ... ok
+test_05_reject_no_credit (test_c05_candidate.C05Tests.test_05_reject_no_credit) ... ok
+test_06_failed_or_missing_quality_cannot_accept (test_c05_candidate.C05Tests.test_06_failed_or_missing_quality_cannot_accept) ... ok
+test_07_later_failed_test_blocks_old_pass (test_c05_candidate.C05Tests.test_07_later_failed_test_blocks_old_pass) ... ok
+test_08_no_excess_policy_fails_closed (test_c05_candidate.C05Tests.test_08_no_excess_policy_fails_closed) ... ok
+test_09_stale_revision (test_c05_candidate.C05Tests.test_09_stale_revision) ... ok
+test_10_intake_rollback (test_c05_candidate.C05Tests.test_10_intake_rollback) ... ok
+test_11_credit_rollback (test_c05_candidate.C05Tests.test_11_credit_rollback) ... ok
+test_12_waiver_cannot_exceed_residual (test_c05_candidate.C05Tests.test_12_waiver_cannot_exceed_residual) ... ok
+test_13_candidate_restricts_release_and_baseline_bridge (test_c05_candidate.C05Tests.test_13_candidate_restricts_release_and_baseline_bridge) ... ok
+test_14_immutable_events (test_c05_candidate.C05Tests.test_14_immutable_events) ... ok
+test_15_changed_physical_quantity_requires_separate_policy (test_c05_candidate.C05Tests.test_15_changed_physical_quantity_requires_separate_policy) ... ok
+test_16_non_disposable_file_rejected (test_c05_candidate.C05Tests.test_16_non_disposable_file_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.079s
+
+OK

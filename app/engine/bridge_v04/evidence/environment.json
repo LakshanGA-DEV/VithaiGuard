@@ -1,0 +1,20 @@
+{
+  "recordedAtUtc": "2026-12-03T11:36:37.911809+00:00",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "sqlite": "3.46.1",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "jsonschema": "4.26.0",
+    "attrs": "26.1.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.5.1",
+    "jsonschema-specifications": "2025.9.1"
+  },
+  "commands": [
+    "python -m unittest discover -s tests -p 'test_*.py' -v",
+    "python run_original_journeys.py",
+    "python demo.py",
+    "python verify_manifest.py"
+  ],
+  "limits": "Linux execution only; no target-device native packaging, full HTTP/browser, or real-world records."
+}

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:vithaiguard:math:simulation_input:1.0.0-review",
+  "title": "SimulationInputDTO",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "seedBankId",
+    "snapshotRevision",
+    "horizonSeasons",
+    "scenarioVersion",
+    "randomSeed",
+    "numPaths",
+    "targetHalfWidth",
+    "openingEligibleMassGrams",
+    "reserveGrams",
+    "openLoanCohorts",
+    "exogenousShockSpec",
+    "varietyId",
+    "reservePolicyVersion",
+    "openingHeldGrams",
+    "openingCommittedGrams",
+    "issueMultiplierNum",
+    "issueMultiplierDen",
+    "returnLagSeasons",
+    "regenWithdrawalSchedule",
+    "harvestPerWithdrawnGram"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0-review"
+    },
+    "seedBankId": {
+      "type": "string"
+    },
+    "snapshotRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "horizonSeasons": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "scenarioVersion": {
+      "type": "string"
+    },
+    "randomSeed": {
+      "type": "integer"
+    },
+    "numPaths": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "targetHalfWidth": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.2
+    },
+    "openingEligibleMassGrams": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "reserveGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "openLoanCohorts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "loanId",
+          "varietyId",
+          "outstandingGrams",
+          "dueSeasonOffset",
+          "issuedGrams"
+        ],
+        "properties": {
+          "loanId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "varietyId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outstandingGrams": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dueSeasonOffset": {
+            "type": "integer"
+          },
+          "issuedGrams": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "exogenousShockSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modelVersion",
+        "states"
+      ],
+      "properties": {
+        "modelVersion": {
+          "const": "IID_SHARED_STATE_V1"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stateId",
+              "probability",
+              "requestedGrams",
+              "lossFraction",
+              "returnFraction",
+              "delaySeasons",
+              "acceptedFraction"
+            ],
+            "properties": {
+              "stateId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "probability": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "requestedGrams": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lossFraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "returnFraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "delaySeasons": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "acceptedFraction": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "varietyId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reservePolicyVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "openingHeldGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "openingCommittedGrams": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "issueMultiplierNum": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "issueMultiplierDen": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "returnLagSeasons": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "regenWithdrawalSchedule": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "harvestPerWithdrawnGram": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

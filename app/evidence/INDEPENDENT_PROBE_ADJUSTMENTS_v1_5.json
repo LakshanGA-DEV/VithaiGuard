@@ -1,0 +1,606 @@
+[
+  {
+    "id": "ADJ-01",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 201,
+      "body": {
+        "movementId": "mov-adj-16794d5b",
+        "eventKind": "PHYSICAL_LOSS",
+        "deltaGrams": -20
+      },
+      "before": {
+        "stock": 10000,
+        "revision": 0,
+        "movements": 3,
+        "audit": 0,
+        "receipts": 0
+      },
+      "after": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      }
+    }
+  },
+  {
+    "id": "ADJ-02",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "body": {
+        "deltaGrams": -20,
+        "eventKind": "PHYSICAL_LOSS",
+        "movementId": "mov-adj-16794d5b"
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-03",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 409,
+      "body": {
+        "detail": {
+          "errorCode": "IDEMPOTENCY_CONFLICT",
+          "message": "Idempotency key already bound to another adjustment",
+          "localeKey": "error.idempotency_conflict",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-04",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 201,
+      "body": {
+        "movementId": "mov-adj-8760a2c6",
+        "eventKind": "REVERSAL_CORRECTION",
+        "deltaGrams": 10
+      },
+      "before": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      },
+      "after": {
+        "stock": 9990,
+        "revision": 2,
+        "movements": 5,
+        "audit": 2,
+        "receipts": 2
+      }
+    }
+  },
+  {
+    "id": "ADJ-05",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "body": {
+        "deltaGrams": 10,
+        "eventKind": "REVERSAL_CORRECTION",
+        "movementId": "mov-adj-8760a2c6"
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-06",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 409,
+      "body": {
+        "detail": {
+          "errorCode": "IDEMPOTENCY_CONFLICT",
+          "message": "Idempotency key already bound to another adjustment",
+          "localeKey": "error.idempotency_conflict",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-07",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 409,
+      "body": {
+        "detail": {
+          "errorCode": "IDEMPOTENCY_CONFLICT",
+          "message": "Idempotency key already bound to another adjustment",
+          "localeKey": "error.idempotency_conflict",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-08",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "invalid reversal",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-09",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "invalid reversal",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-10",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "invalid reversal",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-11",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "invalid reversal",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-12",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "CHECK constraint failed: (event_kind IN ('OPENING_BALANCE', 'EXTERNAL_RECEIPT', 'LOAN_RETURN_RECEIPT', 'REGENERATION_HARVEST') AND delta_grams > 0)\n        OR (event_kind IN ('LOAN_ISSUE', 'PHYSICAL_LOSS', 'REGENERATION_WITHDRAWAL', 'DESTRUCTIVE_TEST_SAMPLE') AND delta_grams < 0)\n        OR (event_kind = 'REVERSAL_CORRECTION' AND counter_entry_movement_id IS NOT NULL)",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-13",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 422,
+      "body": {
+        "detail": [
+          {
+            "loc": [
+              "body",
+              "deltaGrams"
+            ],
+            "msg": "IA-N01: deltaGrams must be a strict integer (got bool)",
+            "type": "value_error"
+          }
+        ]
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-14",
+    "status": "PASS",
+    "observations": {
+      "first": {
+        "HTTP": 201,
+        "body": {
+          "movementId": "mov-adj-d92802e4",
+          "eventKind": "REVERSAL_CORRECTION",
+          "deltaGrams": 10
+        }
+      },
+      "second": {
+        "HTTP": 201,
+        "body": {
+          "movementId": "mov-adj-ac4a1d89",
+          "eventKind": "REVERSAL_CORRECTION",
+          "deltaGrams": 10
+        }
+      },
+      "before": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      },
+      "after": {
+        "stock": 10000,
+        "revision": 3,
+        "movements": 6,
+        "audit": 3,
+        "receipts": 3
+      }
+    }
+  },
+  {
+    "id": "ADJ-15",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "invalid reversal",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-16",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "invalid reversal",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-17",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 403,
+      "body": {
+        "detail": {
+          "errorCode": "FORBIDDEN_ROLE",
+          "message": "Role 'coordinator' is not authorized for this action"
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-18",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "body": {
+        "schemaVersion": "0.2.1-provisional",
+        "dbMode": "SYNTHETIC_ISOLATED",
+        "asOfDateLocal": "2026-12-03",
+        "consistent": true,
+        "errorCount": 0,
+        "findings": [],
+        "historicalLinkedReversalWarnings": [],
+        "auditChain": {
+          "valid": true,
+          "eventCount": 3,
+          "invalidEntries": [],
+          "note": "Verifies canonical SHA-256 hash chain integrity; does not prevent privileged out-of-band DB file replacement."
+        }
+      }
+    }
+  },
+  {
+    "id": "ADJ-19",
+    "status": "PASS",
+    "observations": {
+      "results": [
+        {
+          "HTTP": 200,
+          "body": {
+            "deltaGrams": -20,
+            "eventKind": "PHYSICAL_LOSS",
+            "movementId": "mov-adj-a1e92c53"
+          }
+        },
+        {
+          "HTTP": 201,
+          "body": {
+            "movementId": "mov-adj-a1e92c53",
+            "eventKind": "PHYSICAL_LOSS",
+            "deltaGrams": -20
+          }
+        }
+      ],
+      "before": {
+        "stock": 10000,
+        "revision": 0,
+        "movements": 3,
+        "audit": 0,
+        "receipts": 0
+      },
+      "after": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      }
+    }
+  },
+  {
+    "id": "ADJ-20",
+    "status": "PASS",
+    "observations": {
+      "results": [
+        {
+          "HTTP": 200,
+          "body": {
+            "deltaGrams": 10,
+            "eventKind": "REVERSAL_CORRECTION",
+            "movementId": "mov-adj-f3e4d418"
+          }
+        },
+        {
+          "HTTP": 201,
+          "body": {
+            "movementId": "mov-adj-f3e4d418",
+            "eventKind": "REVERSAL_CORRECTION",
+            "deltaGrams": 10
+          }
+        }
+      ],
+      "before": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      },
+      "after": {
+        "stock": 9990,
+        "revision": 2,
+        "movements": 5,
+        "audit": 2,
+        "receipts": 2
+      }
+    }
+  },
+  {
+    "id": "ADJ-21",
+    "status": "PASS",
+    "observations": {
+      "results": [
+        {
+          "HTTP": 201,
+          "body": {
+            "movementId": "mov-adj-7338f167",
+            "eventKind": "REVERSAL_CORRECTION",
+            "deltaGrams": 10
+          }
+        },
+        {
+          "HTTP": 409,
+          "body": {
+            "detail": {
+              "errorCode": "IDEMPOTENCY_CONFLICT",
+              "message": "Idempotency key already bound to another adjustment",
+              "localeKey": "error.idempotency_conflict",
+              "details": null
+            }
+          }
+        }
+      ],
+      "before": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      },
+      "after": {
+        "stock": 9990,
+        "revision": 2,
+        "movements": 5,
+        "audit": 2,
+        "receipts": 2
+      }
+    }
+  },
+  {
+    "id": "ADJ-22",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 200,
+      "body": {
+        "deltaGrams": 10,
+        "eventKind": "REVERSAL_CORRECTION",
+        "movementId": "mov-adj-a73bdb62"
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-23",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "QA synthetic failure",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-23-RETRY",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 201,
+      "body": {
+        "movementId": "mov-adj-571d8ff7",
+        "eventKind": "PHYSICAL_LOSS",
+        "deltaGrams": -20
+      },
+      "before": {
+        "stock": 10000,
+        "revision": 0,
+        "movements": 3,
+        "audit": 0,
+        "receipts": 0
+      },
+      "after": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      }
+    }
+  },
+  {
+    "id": "ADJ-24",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "DB_INTEGRITY_ERROR",
+          "message": "QA synthetic failure",
+          "localeKey": "error.db_integrity_error",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "ADJ-24-RETRY",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 201,
+      "body": {
+        "movementId": "mov-adj-cb049795",
+        "eventKind": "PHYSICAL_LOSS",
+        "deltaGrams": -20
+      },
+      "before": {
+        "stock": 10000,
+        "revision": 0,
+        "movements": 3,
+        "audit": 0,
+        "receipts": 0
+      },
+      "after": {
+        "stock": 9980,
+        "revision": 1,
+        "movements": 4,
+        "audit": 1,
+        "receipts": 1
+      }
+    }
+  },
+  {
+    "id": "POL-01",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "INVALID_IDEMPOTENCY_KEY",
+          "message": "Idempotency-Key must contain 1-128 visible ASCII characters",
+          "localeKey": "error.invalid_idempotency_key",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "POL-02",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "INVALID_IDEMPOTENCY_KEY",
+          "message": "Idempotency-Key must contain 1-128 visible ASCII characters",
+          "localeKey": "error.invalid_idempotency_key",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "POL-03",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 400,
+      "body": {
+        "detail": {
+          "errorCode": "INVALID_IDEMPOTENCY_KEY",
+          "message": "Idempotency-Key must contain 1-128 visible ASCII characters",
+          "localeKey": "error.invalid_idempotency_key",
+          "details": null
+        }
+      },
+      "unchanged": true
+    }
+  },
+  {
+    "id": "POL-04",
+    "status": "PASS",
+    "observations": {
+      "HTTP": 201,
+      "body": {
+        "movementId": "mov-adj-77c9ba18",
+        "eventKind": "PHYSICAL_LOSS",
+        "deltaGrams": -20
+      }
+    }
+  }
+]

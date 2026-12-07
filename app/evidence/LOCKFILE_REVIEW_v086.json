@@ -1,0 +1,11 @@
+{
+  "version": "0.8.6",
+  "reviewed_lockfile_path": "frontend/package-lock.json",
+  "reviewed_lockfile_sha256": "0b88af960c55bb05e806420882c3811caca36f5d5db9c303f18f4b5b54c4f7c2",
+  "independent_npm10_derivative_sha256": "966d779b8b8869826ef2ed6a014c76c9299718173294750189f41766896a29a9",
+  "total_pinned_packages": 148,
+  "pin_differences_version_resolved_integrity": 0,
+  "metadata_differences_count": 13,
+  "metadata_differences_summary": "npm 10 Linux-only reconciliation removed 13 `libc` (glibc/musl) fields on `@rollup/rollup-linux-*` optional dependencies while preserving all 148 package versions, registry URLs, and SRI integrity hashes.",
+  "adoption_decision": "Retained the reviewed cross-platform donor lockfile (`0b88af960c...`) intact in maintained v0.8.6 so both Linux (glibc/musl) and Apple Silicon macOS (darwin-arm64) optional dependencies remain properly constrained; owner-host `scripts/owner_host_frontend_verify.sh` enforces Node >= 20 LTS and executes `npm ci --no-audit --no-fund` without silently mutating the maintained lockfile."
+}

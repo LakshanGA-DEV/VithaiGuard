@@ -1,0 +1,9 @@
+{
+  "scope": "bounded synthetic candidate, not approved or integrated",
+  "cases": 2632,
+  "infeasible": 1136,
+  "feasible": 1496,
+  "mismatches": 0,
+  "freshScopeMatchesAstra": 144,
+  "freshScopeEvidence": "test_fresh_scope_matches_astra_m2 in final test run"
+}

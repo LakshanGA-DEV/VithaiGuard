@@ -1,0 +1,11 @@
+--- a/reference_engine/__init__.py
++++ b/reference_engine/__init__.py
+@@ -183,7 +183,7 @@
+         explain(out,'PATH_FAILED',True,failedPaths=out['numPathsFailed']);out['status']='ERROR';return out
+     n=d['numPaths'];p=hits/n;z=1.959963984540054
+     center=(p+z*z/(2*n))/(1+z*z/n);half=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n)
+-    out.update(horizonAnyShortageProb=p,horizonWilsonCi95=[max(0,center-half),min(1,center+half)])
++    out.update(horizonAnyShortageProb=p,horizonWilsonCi95=[0.0 if hits==0 else max(0,center-half), 1.0 if hits==n else min(1,center+half)])
+     if half>d['targetHalfWidth']:explain(out,'PRECISION_TARGET',True,halfWidth=half)
+     for t,(count,u,stock,ret) in enumerate(stats):
+         out['perSeasonStats'].append(dict(seasonOffset=t,shortageProbability=count/n,expectedUnfulfilledGrams=u/n,expectedClosingPhysicalGrams=stock/n,expectedActualReturnGrams=ret/n))

@@ -1,0 +1,9 @@
+# Exact offline Linux sandbox versions verified in this sprint
+fastapi==0.92.0
+uvicorn==0.17.6
+pydantic==1.10.4
+starlette==0.26.1
+PyYAML==6.0
+jsonschema==4.23.0
+httpx==0.23.3
+openpyxl==3.1.5

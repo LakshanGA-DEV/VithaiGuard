@@ -1,0 +1,31 @@
+{
+  "proposalId": "WILSON_AUTHORITY",
+  "status": "PROPOSED_PENDING_PROJECT_LEAD_APPROVAL",
+  "activeInMaintainedCandidate": false,
+  "originalAuthority": {
+    "engineVersion": "1.0.0-review",
+    "wireVersion": "astra-bridge-v0.4",
+    "targetFile": "engine/bridge_v04/upstream/astra/reference_engine/__init__.py",
+    "fileSha256": "780a8c30f320334c003ea9732cbfe1bc0e86ec7f91e35a7a7c0391c9dfdad716",
+    "bridgeFilesByteIdentical": 57,
+    "baselineWilsonChecks": { "pass": 60, "fail": 15, "total": 75 }
+  },
+  "proposedAuthority": {
+    "engineVersion": "1.0.1-review",
+    "distributionArchive": "proposals/VithaiGuard_Astra_1.0.1-review_Adoption_Proposal/Astra_1.0.1-review.zip",
+    "distributionSha256": "5e7cd731ee0022683b6e897bb83f6cd080d8b490c363c744482b37c4abbf446c",
+    "patchedFileSha256": "4e5451613c771466da073e3d85e14476d0b0779e5c48d9508d6fdb9a621087cf",
+    "patchSha256": "00322f13fe454e0a8c122e9cf59adc96c0d68562d30efcb75726330d249a2b9c",
+    "wireVersion": "astra-bridge-v0.4",
+    "adapterCompatibility": "Zero wire/schema changes; identical M2-M4 outputs; exact boundary roots at p=0 and p=1 for M1 Wilson interval",
+    "verifiedEvidence": {
+      "originalMathTests18": "evidence/original18.log (18/18 PASS)",
+      "expandedNumerical75": "evidence/expanded.json (75/75 PASS)",
+      "bridgeUnitTests64": "evidence/bridge.log (64/64 PASS)",
+      "goldenParityCheck": "evidence/parity.log (PASS)"
+    }
+  },
+  "historicalProvenanceRule": "All outputs generated prior to adoption retain engineVersion='1.0.0-review' provenance; historical outputs are never rewritten or reassigned.",
+  "reservedHoldoutSeedsTouched": false,
+  "rollbackInstructions": "Repin the complete original Astra 1.0.0-review distribution (57/57 Bridge v0.4 files, __init__.py SHA-256 780a8c30f320334c003ea9732cbfe1bc0e86ec7f91e35a7a7c0391c9dfdad716) and revert adapter metadata in a separately versioned build without modifying historical outputs."
+}

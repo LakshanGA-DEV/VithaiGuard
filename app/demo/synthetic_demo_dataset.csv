@@ -1,0 +1,4 @@
+variety_code,variety_name_en,variety_name_ta,crop_type,lot_code,mass_grams,germination_pct,eligibility
+SYN-RICE-01,Synthetic Kavuni Paddy,செயற்கை கவுனி நெல்,rice,LOT-SYN-001,10000,92,ELIGIBLE
+SYN-MILLET-02,Synthetic Kambu Millet,செயற்கை கம்பு,millet,LOT-SYN-002,6000,88,ELIGIBLE
+SYN-PULSE-03,Synthetic Black Gram,செயற்கை உளுந்து,pulse,LOT-SYN-003,4000,0,HOLD_UNTESTED

@@ -1,0 +1,96 @@
+{
+  "suite": "Workstream 5 \u2014 Security Hardening with Independent DB Before/After Proofs",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "unauth_snapshot_read",
+      "passed": true,
+      "http_status": 401,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "unauth_receipt_write",
+      "passed": true,
+      "http_status": 401,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "single_use_launcher_token_reuse",
+      "passed": true,
+      "http_status": 401,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "viewer_denied_allocation_draft",
+      "passed": true,
+      "http_status": 403,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "missing_csrf_rejected",
+      "passed": true,
+      "http_status": 403,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "invalid_csrf_rejected",
+      "passed": true,
+      "http_status": 403,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "foreign_host_header_rejected",
+      "passed": true,
+      "http_status": 403,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "foreign_origin_header_rejected",
+      "passed": true,
+      "http_status": 403,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "formula_injection_xlsx_rejected",
+      "passed": true,
+      "http_status": 415,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "no_debug_reset_route",
+      "passed": true,
+      "http_status": 404,
+      "db_fingerprint_before": "56e25f478f6e31ae",
+      "db_fingerprint_after": "56e25f478f6e31ae",
+      "db_unchanged": true
+    },
+    {
+      "check": "expired_session_rejected",
+      "passed": true,
+      "http_status": 401,
+      "db_fingerprint_before": "7c56d86c639ed071",
+      "db_fingerprint_after": "7c56d86c639ed071",
+      "db_unchanged": true
+    }
+  ]
+}

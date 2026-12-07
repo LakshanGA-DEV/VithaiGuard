@@ -1,0 +1,35 @@
+{
+  "suite": "SEC-02 Isolated Proposal (v0.8.7)",
+  "passed": 4,
+  "total": 4,
+  "results": [
+    {
+      "id": "SEC02-01_WITHIN_TTL_200",
+      "status": "PASS",
+      "http": 200,
+      "errorCode": null,
+      "dbUnchanged": true
+    },
+    {
+      "id": "SEC02-02_EXPIRED_301S_401",
+      "status": "PASS",
+      "http": 401,
+      "errorCode": "LAUNCHER_TOKEN_EXPIRED",
+      "dbUnchanged": true
+    },
+    {
+      "id": "SEC02-03_AUTH12_EXPIRED_24H_401",
+      "status": "PASS",
+      "http": 401,
+      "errorCode": "LAUNCHER_TOKEN_EXPIRED",
+      "dbUnchanged": true
+    },
+    {
+      "id": "SEC02-04_MAINTAINED_DEFAULT_UNACTIVATED",
+      "status": "PASS",
+      "http": 200,
+      "errorCode": null,
+      "dbUnchanged": true
+    }
+  ]
+}

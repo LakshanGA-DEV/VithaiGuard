@@ -1,0 +1,971 @@
+{
+  "protocol": "vg-acceptance/0.1",
+  "status": "PROVISIONAL_TEST_CONTRACT",
+  "cases": [
+    {
+      "id": "IA-01",
+      "title": "Planning must not mutate inventory; reviewed application commits once",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "snapshot",
+          "args": {},
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A02",
+        "A05",
+        "N17",
+        "INV-03",
+        "INV-04"
+      ]
+    },
+    {
+      "id": "IA-02",
+      "title": "Retry after successful commit with same payload replays prior result",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "REPLAY",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "snapshot",
+          "args": {},
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A05",
+        "N13",
+        "TC-10"
+      ]
+    },
+    {
+      "id": "IA-03",
+      "title": "Idempotency key reused with a different payload must conflict",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "OTHER",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "CONFLICT",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A05",
+        "N13"
+      ]
+    },
+    {
+      "id": "IA-04",
+      "title": "Two overlapping drafts: second stale application must not issue",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P2"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P2",
+            "expected_revision": 0,
+            "key": "K2",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "STALE",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A05",
+        "N13"
+      ]
+    },
+    {
+      "id": "IA-05",
+      "title": "Viewer cannot apply approved-looking proposal",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "viewer"
+          },
+          "expect": {
+            "outcome": "FORBIDDEN",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A08",
+        "TC-18"
+      ]
+    },
+    {
+      "id": "IA-06",
+      "title": "Injected failure between ledger and domain write rolls back",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator",
+            "inject_failure": "mid_transaction"
+          },
+          "expect": {
+            "outcome": "ROLLED_BACK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            }
+          }
+        },
+        {
+          "action": "restart",
+          "args": {},
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A07",
+        "TC-11"
+      ]
+    },
+    {
+      "id": "IA-07",
+      "title": "Return obligation is not physical stock; quarantined returns are ineligible",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "receive_return",
+          "args": {
+            "request": "A",
+            "mass_g": 3000,
+            "condition": "QUARANTINED",
+            "expected_revision": 1,
+            "key": "R1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 2,
+              "physical_g": 5000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 3000,
+              "contractual_outstanding_g": 9000
+            }
+          }
+        },
+        {
+          "action": "receive_return",
+          "args": {
+            "request": "A",
+            "mass_g": 3000,
+            "condition": "QUARANTINED",
+            "expected_revision": 1,
+            "key": "R1"
+          },
+          "expect": {
+            "outcome": "REPLAY",
+            "state": {
+              "revision": 2,
+              "physical_g": 5000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 3000,
+              "contractual_outstanding_g": 9000
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "A01",
+        "M1",
+        "N03",
+        "TC-05"
+      ]
+    },
+    {
+      "id": "IA-08",
+      "title": "Exogenous loss may create reserve deficit; no further issue",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "apply",
+          "args": {
+            "draft": "P1",
+            "expected_revision": 0,
+            "key": "K1",
+            "role": "coordinator"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 1,
+              "physical_g": 2000,
+              "eligible_g": 2000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {
+              "A": 4000,
+              "B": 2000
+            }
+          }
+        },
+        {
+          "action": "loss",
+          "args": {
+            "mass_g": 1000,
+            "expected_revision": 1,
+            "key": "L1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 2,
+              "physical_g": 1000,
+              "eligible_g": 1000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            }
+          }
+        },
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P3"
+          },
+          "expect": {
+            "outcome": "RESERVE_DEFICIT",
+            "state": {
+              "revision": 2,
+              "physical_g": 1000,
+              "eligible_g": 1000,
+              "issued_g": 6000,
+              "received_g": 0,
+              "contractual_outstanding_g": 12000
+            },
+            "allocations": {},
+            "deficit_g": 1000
+          }
+        }
+      ],
+      "traceability": [
+        "M3",
+        "A02",
+        "TC-08"
+      ]
+    },
+    {
+      "id": "IA-09",
+      "title": "Impossible minimum commitments must not be relaxed",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000,
+            "minimum_g": 5000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000,
+            "minimum_g": 2000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "INFEASIBLE",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {}
+          }
+        }
+      ],
+      "traceability": [
+        "M2",
+        "A02",
+        "TC-04"
+      ]
+    },
+    {
+      "id": "IA-10",
+      "title": "No positive demand: equity is undefined, not a perfect score",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "OK",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {},
+            "equity": null
+          }
+        }
+      ],
+      "traceability": [
+        "M2",
+        "A02",
+        "TC-02"
+      ]
+    },
+    {
+      "id": "IA-11",
+      "title": "Quarantined opening stock is not allocatable",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2,
+        "opening_condition": "QUARANTINED"
+      },
+      "steps": [
+        {
+          "action": "propose",
+          "args": {
+            "draft": "P1"
+          },
+          "expect": {
+            "outcome": "RESERVE_DEFICIT",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 0,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            },
+            "allocations": {},
+            "deficit_g": 2000
+          }
+        }
+      ],
+      "traceability": [
+        "M2",
+        "TC-05"
+      ]
+    },
+    {
+      "id": "IA-12",
+      "title": "Real workspace must reject synthetic dataset import",
+      "setup": {
+        "variety": "V1",
+        "opening_g": 8000,
+        "reserve_g": 2000,
+        "packet_g": 1000,
+        "requests": [
+          {
+            "id": "A",
+            "demand_g": 6000
+          },
+          {
+            "id": "B",
+            "demand_g": 3000
+          }
+        ],
+        "return_multiplier": 2
+      },
+      "steps": [
+        {
+          "action": "import",
+          "args": {
+            "workspace": "REAL",
+            "data_origin": "SYNTHETIC_BENCHMARK"
+          },
+          "expect": {
+            "outcome": "REJECTED",
+            "state": {
+              "revision": 0,
+              "physical_g": 8000,
+              "eligible_g": 8000,
+              "issued_g": 0,
+              "received_g": 0,
+              "contractual_outstanding_g": 0
+            }
+          }
+        }
+      ],
+      "traceability": [
+        "N06",
+        "N05",
+        "Project reconciliation requirement"
+      ]
+    }
+  ]
+}

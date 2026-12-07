@@ -1,0 +1,10 @@
+=== 0. Fail-Closed Runtime Preflight (Node.js >= 20 LTS & Python >= 3.11 Required) ===
+timestamp_utc=2026-12-05T10:24:56Z
+node_version=v18.20.4
+node_major=18
+npm_version=9.2.0
+python_version=Python 3.11.2
+python_ge_311=1
+os=Linux
+arch=x86_64
+FAIL_PREFLIGHT: Detected Node v18.20.4 (< 20). Playwright@1.65.2 requires Node.js >= 20 LTS. Aborting before npm ci.

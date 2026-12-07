@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "PASS": 10,
+    "FAIL": 0
+  },
+  "measuredTimingsMs": {
+    "m2_draft_and_atomic_approve_ms": 162.68,
+    "audit_verify_ms": 6.43,
+    "import_tpl01_preview_commit_ms": 8.85,
+    "backup_create_ms": 6.67
+  },
+  "checks": [
+    {
+      "id": "OA-G02_G03_DIRECT_ORPHAN_BLOCKED",
+      "status": "PASS",
+      "detail": "All 5 domain movement kinds rejected with 422 on /v1/adjustments; /v1/returns fail-closed 422 C05."
+    },
+    {
+      "id": "OA-G06_ATOMIC_DESTRUCTIVE_SAMPLE",
+      "status": "PASS",
+      "detail": "100 g destructive quality test atomically debited lot physical balance; 999,999 g over-debit rejected 422 with zero partial write."
+    },
+    {
+      "id": "OA-G07_REQUEST_STATUS_GUARD",
+      "status": "PASS",
+      "detail": "False FULFILLED_FULL and FULFILLED_PARTIAL on unissued request rejected with 422."
+    },
+    {
+      "id": "OA-G08_LOAN_SETTLEMENT_GUARD",
+      "status": "PASS",
+      "detail": "Settling outstanding loan rejected 422; exact zero-balance waiver succeeded while preserving immutable contractual_due_grams."
+    },
+    {
+      "id": "OA-G04_ATOMIC_SOWING_WITHDRAWAL",
+      "status": "PASS",
+      "detail": "Sowing withdrawal movement and WITHDRAWN_FOR_SOWING transition committed atomically; duplicate sow rejected 409."
+    },
+    {
+      "id": "OA-G05_G09_G10_HARVEST_INTEGRITY",
+      "status": "PASS",
+      "detail": "Unauthorized/zero/pre-sow harvests rejected 422; valid 2,500 g harvest committed atomically; duplicate harvest rejected 409."
+    },
+    {
+      "id": "OA-G01_MIGRATION_ROLLBACK_AND_POST_SOW_FAIL",
+      "status": "PASS",
+      "detail": "Unmigrated 0.2.1 blocked post-sow fail (422); interrupted migration rolled back cleanly; opt-in 0.2.2-candidate-oa-g01 migration preserved all data and allowed honest post-sow FAILED."
+    },
+    {
+      "id": "OA-G11_AUDIT_CHAIN_AND_SETTINGS",
+      "status": "PASS",
+      "detail": "GET /v1/audit/verify passed (0 errors, 9 valid chained audit events); GET /v1/settings verified."
+    },
+    {
+      "id": "IMPORT_8_TEMPLATES_CSV_XLSX_BILINGUAL",
+      "status": "PASS",
+      "detail": "TPL-01 CSV (1.025 kg->1025 g) & Tamil-header XLSX (2.5 \u0b95\u0bbf\u0bb2\u0bcb->2500 g) committed atomically; formula XLSX, fractional_gram, duplicate, mixed_origin, cumulative_loss, stale preview, and policy-blocked TPL-03 all rejected cleanly."
+    },
+    {
+      "id": "RECOVERY_ROLLBACK_AND_RESTART_PERSISTENCE",
+      "status": "PASS",
+      "detail": "Corrupt backup rejected 400; injected restore failure rolled back via pre-restore safety backup; fresh app restart preserved all committed lots, loans, regeneration records, and audit chain."
+    }
+  ]
+}

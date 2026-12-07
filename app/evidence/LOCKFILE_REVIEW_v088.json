@@ -1,0 +1,12 @@
+{
+  "version": "0.8.8",
+  "status": "RECONCILED_ROOT_METADATA_ALL_PINS_PRESERVED",
+  "package_json_version": "0.8.8",
+  "lockfile_root_version": "0.8.8",
+  "lockfile_root_package_version": "0.8.8",
+  "previous_lockfile_sha256": "0b88af960c55bb05e806420882c3811caca36f5d5db9c303f18f4b5b54c4f7c2",
+  "reconciled_lockfile_sha256": "72e96ddf8797e55c89ea3d1e3c7ba7157ee8128bd21e2e855a90dc07673ba668",
+  "resolved_dependency_pin_count": 148,
+  "optional_platform_libc_entries_preserved": 13,
+  "note": "Only root version metadata (0.8.3 -> 0.8.8) reconciled; all 148 resolved dependency pins and 13 cross-platform optional libc metadata fields preserved byte-for-byte. Actual npm ci / build verification remains an internet-enabled owner-host step."
+}

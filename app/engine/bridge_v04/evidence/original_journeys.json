@@ -1,0 +1,80 @@
+{
+  "scope": "synthetic bridge only; original expectations unchanged; not production",
+  "executedAtUtc": "2026-12-03T11:29:58.194256+00:00",
+  "summary": {
+    "PASS": 9,
+    "FAIL": 0,
+    "BLOCKED": 3
+  },
+  "results": [
+    {
+      "id": "IA-01",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 4.228
+    },
+    {
+      "id": "IA-02",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 4.007
+    },
+    {
+      "id": "IA-03",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 4.17
+    },
+    {
+      "id": "IA-04",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 5.56
+    },
+    {
+      "id": "IA-05",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 3.932
+    },
+    {
+      "id": "IA-06",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 3.827
+    },
+    {
+      "id": "IA-07",
+      "status": "BLOCKED",
+      "reason": "Original fixture credits quarantined receipt immediately; C05 remains unapproved. Separate delayed-credit candidate tested, no expectation altered."
+    },
+    {
+      "id": "IA-08",
+      "status": "BLOCKED",
+      "reason": "Original action requires full loss-posting and partial-request continuation policy. Reserve deficit preview and no-issue behavior are separately tested; no substitution for original journey."
+    },
+    {
+      "id": "IA-09",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 4.26
+    },
+    {
+      "id": "IA-10",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 4.045
+    },
+    {
+      "id": "IA-11",
+      "status": "PASS",
+      "errors": [],
+      "durationSeconds": 4.091
+    },
+    {
+      "id": "IA-12",
+      "status": "BLOCKED",
+      "reason": "No actual application import handler or real-workspace import pipeline exists in the lab. Synthetic DB mode rejection is separately tested."
+    }
+  ]
+}

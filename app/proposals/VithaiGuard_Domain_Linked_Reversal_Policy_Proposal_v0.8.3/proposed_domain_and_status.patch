@@ -1,0 +1,50 @@
+--- a/backend/app.py
++++ b/backend/app.py
+@@ -61,6 +61,7 @@
+     Actor,
+     ContractError,
+     StaleProposal,
++    AlreadyAppliedProposal,
+     append_audit,
+     apply_allocation,
+     bank_state,
+@@ -840,6 +841,12 @@
+                         raise err_resp(409, "IDEMPOTENCY_CONFLICT", "Idempotency key already bound to another adjustment")
+                     response.status_code = 200
+                     return json.loads(prior["response_body_json"])
++                # Candidate policy: restrict generic correction to physical-loss events.
++                # Domain-linked reversals require a separately reviewed atomic workflow.
++                if payload.eventKind == "REVERSAL_CORRECTION":
++                    target = db.execute("SELECT event_kind FROM stock_movements WHERE movement_id=? AND seed_bank_id=? AND lot_id=? AND season_id=?", (payload.counterEntryMovementId, state["bank_id"], payload.lotId, payload.seasonId)).fetchone()
++                    if target is not None and target["event_kind"] != "PHYSICAL_LOSS":
++                        raise err_resp(422, "REVERSAL_REQUIRES_DOMAIN_REVIEW", "Generic adjustment cannot reverse this movement type")
+                 before = db.execute("SELECT global_revision FROM seed_banks WHERE seed_bank_id=?;", (state["bank_id"],)).fetchone()[0]
+                 db.execute(
+                     "INSERT INTO stock_movements VALUES (?,?,?,?,?,?,?,1,?,?,?,?,'SYNTHETIC_FIXTURE',?);",
+@@ -976,6 +983,8 @@
+                 payload.reason,
+             )
+             return {**res, "idempotentReplay": prior is not None}
++        except AlreadyAppliedProposal as exc:
++            raise err_resp(409, "PROPOSAL_ALREADY_APPLIED", str(exc))
+         except StaleProposal as exc:
+             raise err_resp(409, "STALE_PROPOSAL", str(exc))
+         except ContractError as exc:
+--- a/engine/bridge_v04/ledger_bridge.py
++++ b/engine/bridge_v04/ledger_bridge.py
+@@ -15,6 +15,7 @@
+ VERSION='1.0.0-review'
+ BANK_TABLES=('bank_policies','seed_varieties','agricultural_seasons','seed_lots','quality_tests','stock_movements','reserve_policies','conservation_criteria','regeneration_reservations','seed_requests','loan_issues','return_receipts')
+ class StaleProposal(ContractError): pass
++class AlreadyAppliedProposal(ContractError): pass
+ @dataclass(frozen=True)
+ class Actor:
+     actor_id: str
+@@ -165,6 +166,7 @@
+         if replay:
+             require(replay['payload_sha256']==fingerprint,'idempotency key reused with different payload');return json.loads(replay['response_body_json'])
+         p=one(db.execute('SELECT * FROM proposals WHERE proposal_id=?',(proposal_id,)).fetchall(),'proposal')
++        if p['proposal_status']=='APPROVED_APPLIED' and p['proposal_mode']=='ALLOCATION':raise AlreadyAppliedProposal('allocation proposal already applied')
+         require(p['proposal_status']=='DRAFT' and p['proposal_mode']=='ALLOCATION' and p['solver_status'] in ('OPTIMAL','FEASIBLE'),'non-actionable proposal')
+         snap=one(db.execute('SELECT * FROM operational_snapshots WHERE snapshot_id=?',(p['snapshot_id'],)).fetchall(),'snapshot')
+         envelope=json.loads(snap['payload_json']);d=envelope['input'];binding=envelope['binding'];meta=json.loads(p['assumptions_json']);result=meta['result'];m=meta['manifest']

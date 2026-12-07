@@ -1,0 +1,46 @@
+{
+  "proposalId": "MATH-02-WILSON-ENDPOINT-CORRECTION",
+  "status": "PROPOSED_PENDING_MATHEMATICAL_AUTHORITY_APPROVAL",
+  "originalEngineVersion": "1.0.0-review",
+  "proposedEngineVersion": "1.0.1-wilson-proposed",
+  "targetFile": "engine/bridge_v04/upstream/astra/reference_engine/__init__.py",
+  "originalFileSha256": "780a8c30f320334c003ea9732cbfe1bc0e86ec7f91e35a7a7c0391c9dfdad716",
+  "proposedFileSha256": "4e5451613c771466da073e3d85e14476d0b0779e5c48d9508d6fdb9a621087cf",
+  "patchSha256": "00322f13fe454e0a8c122e9cf59adc96c0d68562d30efcb75726330d249a2b9c",
+  "reservedHoldoutSeedsTouched": false,
+  "pinnedEngineModifiedInMaintainedCandidate": false,
+  "verificationSummary": {
+    "baselineWilsonProbe": {
+      "pass": 60,
+      "fail": 15,
+      "total": 75,
+      "source": "evidence/baseline_1_0_0_review_wilson.json & independent v0.8.3 review"
+    },
+    "proposedWilsonProbe": {
+      "pass": 75,
+      "fail": 0,
+      "total": 75,
+      "source": "evidence/proposed_1_0_1_wilson_75.json & independent v0.8.3 review (seed 319 only, no holdout)"
+    },
+    "originalAstraEngineTests": {
+      "pass": 18,
+      "fail": 0,
+      "total": 18,
+      "command": "python3 tests/run.py (on patched original Astra handoff)",
+      "source": "evidence/proposed_1_0_1_original_engine.log (independent v0.8.3 review)"
+    },
+    "isolatedBridgePrototypeTests": {
+      "pass": 64,
+      "fail": 0,
+      "total": 64,
+      "note": "Executed on isolated disposable prototype copy; not independent fresh execution of maintained candidate",
+      "source": "evidence/proposed_1_0_1_bridge_64.log"
+    },
+    "isolatedProductClosureGate54": {
+      "pass": 54,
+      "fail": 0,
+      "blocked": 0,
+      "source": "evidence/proposed_1_0_1_closure_54.json"
+    }
+  }
+}

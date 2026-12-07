@@ -1,0 +1,43 @@
+{
+  "suite": "Workstream 7 \u2014 Advanced Recovery, Uncommitted-Write Backup & Restart Persistence",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "backup_during_active_uncommitted_write_txn",
+      "passed": true,
+      "detail": "staged_verified=True, uncommitted_rows_in_backup=0"
+    },
+    {
+      "check": "corrupted_backup_rejected",
+      "passed": true,
+      "detail": "rejected=True, err=Checksum mismatch: expected bc446fb555723680d6b20d5c74d316bd3daf361f64056a086433509e4b6616eb, observ"
+    },
+    {
+      "check": "wrong_mode_backup_rejected",
+      "passed": true,
+      "detail": "rejected=True, err=Workspace mode mismatch: backup is SYNTHETIC_ISOLATED, live DB is PRODUCTION_MISMATCH"
+    },
+    {
+      "check": "failed_restore_preserves_live_db",
+      "passed": true,
+      "detail": "rejected=True, live_db_unchanged=True"
+    },
+    {
+      "check": "valid_restore_preserves_exact_logical_state",
+      "passed": true,
+      "detail": "fingerprint_match=True"
+    },
+    {
+      "check": "interrupted_migration_rollback_and_reapply",
+      "passed": true,
+      "detail": "interrupted_rolled_back=True, clean_apply={'status': 'MIGRATED', 'fromVersion': '0.2.1-provisional', 'toVersion': '0.2.2-candidate-oa-g01', 'p"
+    },
+    {
+      "check": "restart_persistence_verified",
+      "passed": true,
+      "detail": "status=200, lots_after_restart=3"
+    }
+  ]
+}
