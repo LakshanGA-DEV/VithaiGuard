@@ -11,9 +11,9 @@
 ![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-fbbf24)
 ![Works offline](https://img.shields.io/badge/internet-not%20required-a78bfa)
 
-<img src="docs/screenshots/design_preview_dashboard_en.png" alt="VithaiGuard dashboard design preview" width="900" />
+<img src="docs/screenshots/live_dashboard.png" alt="VithaiGuard dashboard, live" width="900" />
 
-<sub>Design preview built with the app's real stylesheet and synthetic sample values. Screenshots from live test runs go in <code>docs/screenshots/app/</code>.</sub>
+<sub>The running app, captured by the automated browser tests on synthetic demo data.</sub>
 
 </div>
 
@@ -48,13 +48,17 @@ Every allocation comes with a plain-language explanation of *why* each farmer re
 
 ## Screenshots
 
-| Dashboard (English) | Dashboard (Tamil) |
-|---|---|
-| <img src="docs/screenshots/design_preview_dashboard_en.png" width="420" alt="English dashboard" /> | <img src="docs/screenshots/design_preview_dashboard_ta.png" width="420" alt="Tamil dashboard" /> |
-| **Coordinator approval** | **Phone-width layout** |
-| <img src="docs/screenshots/design_preview_approval_dialog.png" width="420" alt="Approval dialog" /> | <img src="docs/screenshots/design_preview_mobile.png" width="200" alt="Mobile layout" /> |
+**From the running app** (captured after each passing browser test; all 24 are in [`docs/screenshots/app/`](docs/screenshots/app/)):
 
-These are design previews with synthetic values. To capture screenshots of the running app, see [Capturing real screenshots](#capturing-real-screenshots).
+| Live dashboard | Live fair allocation (two-thirds of every request met, reserve protected) |
+|---|---|
+| <img src="docs/screenshots/live_dashboard.png" width="420" alt="Live dashboard" /> | <img src="docs/screenshots/live_allocation.png" width="420" alt="Live allocation" /> |
+
+**Design previews** (real stylesheet, synthetic sample values):
+
+| Tamil interface | Approval dialog | Phone width |
+|---|---|---|
+| <img src="docs/screenshots/design_preview_dashboard_ta.png" width="300" alt="Tamil dashboard preview" /> | <img src="docs/screenshots/design_preview_approval_dialog.png" width="300" alt="Approval dialog preview" /> | <img src="docs/screenshots/design_preview_mobile.png" width="140" alt="Mobile preview" /> |
 
 ## Built to be trusted
 
@@ -127,14 +131,23 @@ VithaiGuard/
 
 ## Current status
 
-**v0.9.2: research prototype, release on HOLD.** The mathematical engine and its tests pass. On the owner's Mac, the source manifest, typecheck, frontend unit tests and production build passed for v0.9.1. The browser acceptance tests, the full backend suites and the dependency audit still need to run on v0.9.2. Field validation with a real seed bank has not been done yet. Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
+**v0.9.2: research prototype, fully verified on the owner's Mac (7 December 2026); release still on HOLD for project-lead decisions and field validation.**
+
+| Check | Result |
+|---|---|
+| Backend and engine suites | 18/18 pass |
+| Browser acceptance (real Chrome, two demo profiles) | 24/24 pass |
+| Security tests (headers, SQL injection, lockout) | Pass |
+| Dependency audit (`pip-audit`, `npm audit`) | No known vulnerabilities |
+| Source manifest before and after the run | 226/226 |
+
+Not done yet: field validation with a real seed bank, Tamil agronomy review of 25 terms, and 26 policy decisions. Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
 
 ## Roadmap
 
-1. Pass the full owner-host verification on v0.9.2 and publish screenshots of the running app.
-2. Review the Tamil agronomy terms with a native speaker who works in agriculture.
-3. Pilot with one community seed bank using its own (consented) records, and change the tool based on what coordinators say.
-4. Decide credential persistence and encrypted backups before any real data is stored.
+1. Review the Tamil agronomy terms with a native speaker who works in agriculture.
+2. Pilot with one community seed bank using its own (consented) records, and change the tool based on what coordinators say.
+3. Decide credential persistence and encrypted backups before any real data is stored.
 
 ## Documentation
 

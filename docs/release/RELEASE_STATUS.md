@@ -1,4 +1,23 @@
-# Candidate status — v0.9.2 (current)
+# Candidate status — v0.9.2 (current, verified on the owner Mac)
+
+**Owner Mac (Apple Silicon, macOS, Node 24.15, Python 3.13.9), 7 Dec 2026, upgrade commit `968c144`: owner-host verdict `PASS`.**
+
+| Verification | Result |
+|---|---|
+| pip-audit (FastAPI 0.165.2, Starlette 1.10.0, Uvicorn 0.55.0, Pydantic 2.14.4, httpx 0.29.0) | No known vulnerabilities |
+| npm audit, all dependencies (Vite 8.4.1, Vitest 5.1.2, @vitejs/plugin-react 6.3.1) | 0 vulnerabilities |
+| Backend, engine, security and localisation suites | 18/18 PASS |
+| Source manifest, before and after the run | 226/226 |
+| `npm ci`, typecheck, Vitest, Vite build, live asset byte check | PASS (Vitest 8/8, 5 served assets identical) |
+| Playwright, profile `default` | 12/12 PASS, identities reconciled |
+| Playwright, profile `m1-nonpacket-demo` | 12/12 PASS, identities reconciled |
+| Sanitized evidence export | 8/8 profile files, verdict PASS |
+
+Release authorization remains on **HOLD** for project-lead items only: 26 policy decisions (including credential lifecycle S2 and backup encryption S5), Tamil agronomy review of 25 terms, and field validation. Known cosmetic item: the header still shows the old label "v0.8.8".
+
+---
+
+# Earlier v0.9.2 checks (same day)
 
 Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `135d8f2ee98cd9eaad3cc3fcdfa7e189363b1aa3c096a5de6f4a1a98f2e67fcb` (226 entries).
 
