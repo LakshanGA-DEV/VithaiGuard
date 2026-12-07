@@ -44,3 +44,8 @@ Supplied as `VithaiGuard_Claude_Opus_5.5_Execution_Pack.zip` (SHA-256 `6730fbd37
 ## Confidentiality
 
 No credentials or personal data were found in the pack. Test fixtures contain synthetic credentials only.
+
+
+## Resolution (7 Dec 2026)
+
+The conflicting `C01`–`C10` meanings across `DECISION_REGISTER.md`, `SEMANTIC_DECISION_REGISTER.md` and `SEMANTIC_DECISION_CROSSWALK.md` are resolved by the canonical, topic-keyed sheet `docs/project-lead/DECISIONS.md` (D01–D31). Each old register now carries a pointer to it and is otherwise kept unchanged as history. `app/docs/ARCHITECTURE.md` now names `frontend/dist_react/` and `frontend/static_fallback/` instead of the obsolete `frontend/dist/`.

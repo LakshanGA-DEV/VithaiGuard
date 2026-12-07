@@ -1,5 +1,7 @@
 # VithaiGuard — Project Lead Decision Register (`C01`–`C10` & Governance Blockers)
 
+> **Superseded for decisions (7 Dec 2026):** this document numbers `C01`–`C10` differently from the other two registers. Use the canonical topic-based sheet [`docs/project-lead/DECISIONS.md`](../docs/project-lead/DECISIONS.md) (IDs `D01`–`D31`), which maps every ID here. This file is kept unchanged below as a historical record.
+
 **Important:** No unapproved policy has been silently activated. All items below remain **PENDING_PROJECT_LEAD_APPROVAL**.
 
 | ID | Policy / Contract Decision | Current Candidate Behavior (Fail-Closed) | Impacted Journeys / Routes | Status |

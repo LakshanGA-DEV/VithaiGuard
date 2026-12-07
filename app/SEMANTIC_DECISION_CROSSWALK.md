@@ -1,5 +1,7 @@
 # VithaiGuard v0.8.0 — Master Semantic Decision Crosswalk
 
+> **Superseded for decisions (7 Dec 2026):** this document numbers `C01`–`C10` differently from the other two registers. Use the canonical topic-based sheet [`docs/project-lead/DECISIONS.md`](../docs/project-lead/DECISIONS.md) (IDs `D01`–`D31`), which maps every ID here. This file is kept unchanged below as a historical record.
+
 > **Governance Rule:** Decisions are tracked by **semantic scope**, NEVER approved by matching numeric IDs across documents. Every unresolved policy, migration, field, or competition decision remains explicitly `PENDING_PROJECT_LEAD_DECISION`.
 
 | Semantic Decision Topic | Neon Register ID | Independent Brief Topic | Current Implementation Behavior | Status |
