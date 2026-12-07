@@ -5,7 +5,7 @@ Offline-first, bilingual (Tamil/English) decision-support research prototype for
 **Private development repository — synthetic data only. Release authorization is on HOLD.**
 
 ## Latest maintained application
-v0.9.1, in [`app/`](app/): a test-harness hotfix on v0.9.0 (archive SHA-256 `adebf097b6fb6ccdf15be3117612d888bac6e2617320727240d27e80426e2f35`). Source manifest SHA-256 `7873ab69fc8bd9e2d9f7c5ae8274d45ae532463d6c9cc0e8127e7691c195935c` (221 entries).
+v0.9.1, in [`app/`](app/): a test-harness hotfix on v0.9.0 (archive SHA-256 `adebf097b6fb6ccdf15be3117612d888bac6e2617320727240d27e80426e2f35`). Source manifest SHA-256 `6d716fc8916d836e9a774a8929c56fa466c2e7dbca9089a61f281f98aacf617d` (221 entries).
 
 The project combines inventory and quality management, seed loans, multi-season shortage simulation, exact integer max-min allocation, reserve protection, and conservation/regeneration planning.
 

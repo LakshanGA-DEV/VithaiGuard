@@ -261,7 +261,8 @@ with tempfile.TemporaryDirectory(prefix="vg_asset_verify_") as td:
 
         live_verified = {}
         for rel, info in disk_assets.items():
-            url = f"{base_url}/" if rel == "index.html" else f"{base_url}/{rel}"
+            # Vite base is "/static/" and the backend mounts dist_react at /static; index.html is served at "/".
+            url = f"{base_url}/" if rel == "index.html" else f"{base_url}/static/{rel}"
             with urllib.request.urlopen(url, timeout=5) as resp:
                 body = resp.read()
                 live_sha = hashlib.sha256(body).hexdigest()
