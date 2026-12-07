@@ -35,7 +35,7 @@ Supplied as `VithaiGuard_Claude_Opus_5.5_Execution_Pack.zip` (SHA-256 `6730fbd37
 | Conflict | Sources | Resolution |
 |---|---|---|
 | Completion "97%" (ChatGPT) and "approximately 90%" (Astra handoff) | Chat, handoff | The 91-item gate records 57 PASS. Neither percentage is evidence. |
-| C01–C10 mean different things in the two registers | `app/DECISION_REGISTER.md` vs `app/SEMANTIC_DECISION_REGISTER.md` | Not resolved. Use topic names, not C-numbers, when deciding (also advised in the owner/freeze handoff). |
+| C01–C10 mean different things in the two registers | `app/DECISION_REGISTER.md` vs `app/SEMANTIC_DECISION_REGISTER.md` | **Resolved 7 Dec 2026:** canonical topic-keyed sheet `docs/project-lead/DECISIONS.md` (D01–D31); see "Resolution" below. |
 | Gate matrix labelled v0.8.7 | `app/GATE_V07_91_REQUIREMENT_MATRIX.md` | Still the latest matrix; statuses not re-derived for v0.9.x |
 | Evidence cited but absent from the archive (probe scripts, v0.9.0 reversal proposal folder, `approval-delta.json`, `requirements_matrix.json`) | `PROJECT_STATE.md`, registers | Treated as unverified |
 | Architecture doc describes `frontend/dist/` | `app/docs/ARCHITECTURE.md` (v0.7.0) | Actual folders are `frontend/dist_react/` (build) and `frontend/static_fallback/` |
