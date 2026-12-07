@@ -1,5 +1,7 @@
 # VithaiGuard v0.9.0 — Semantic Decision Register
 
+> **Superseded for decisions (7 Dec 2026):** this document numbers `C01`–`C10` differently from the other two registers. Use the canonical topic-based sheet [`docs/project-lead/DECISIONS.md`](../docs/project-lead/DECISIONS.md) (IDs `D01`–`D31`), which maps every ID here. This file is kept unchanged below as a historical record.
+
 > **Governance Rule:** Every decision is reconciled **1-to-1 by semantic meaning** against the 91-item release matrix (`GATE_V07_91_REQUIREMENT_MATRIX.md`) and the Astra governance delta (`governance/approval-delta.json`). No decision is auto-approved, no unapproved policy is silently activated, and production release / specification freeze remain unauthorized.
 
 ## 1. Pending Project Lead Decisions (26 Entries — Reconciled 1-to-1 with 91-Item Matrix)

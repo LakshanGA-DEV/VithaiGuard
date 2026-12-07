@@ -141,7 +141,7 @@ VithaiGuard/
 | Dependency audit (`pip-audit`, `npm audit`) | No known vulnerabilities |
 | Source manifest before and after the run | 227/227 |
 
-Not done yet: field validation with a real seed bank, Tamil agronomy review of 25 terms, and 26 policy decisions. Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
+Not done yet: field validation with a real seed bank, Tamil review (25 flagged entries and 41 new labels), and the project-lead decisions in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md). Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
 
 ## Roadmap
 
@@ -152,6 +152,7 @@ Not done yet: field validation with a real seed bank, Tamil agronomy review of 2
 ## Documentation
 
 - [docs/PROJECT_EXPLAINED.md](docs/PROJECT_EXPLAINED.md): the full explanation, from problem to maths to code
+- [docs/project-lead/](docs/project-lead/): decision sheet, organiser email, Tamil review request, interview guide and demo script
 - [docs/application/RIDE_2027_APPLICATION_DOSSIER_DRAFT.md](docs/application/RIDE_2027_APPLICATION_DOSSIER_DRAFT.md): RIDE 2027 application draft
 - [docs/engineering/SECURITY_REVIEW.md](docs/engineering/SECURITY_REVIEW.md): threat model and findings
 - [docs/engineering/EXECUTION_CHECKLIST.md](docs/engineering/EXECUTION_CHECKLIST.md): engineering checklist
