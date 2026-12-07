@@ -371,26 +371,38 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
     await sharedPage.fill("#inp-adj-reason", "Partial recount reversal");
     await sharedPage.fill("#inp-adj-target-movement", createdLossMovementId);
 
-    // TRUE committed-but-response-lost control: let request reach backend & commit 201, then drop response before browser receives it!
+    // TRUE committed-but-response-lost control, made deterministic: fail the browser's request first,
+    // so the app can never receive a reply, then deliver the identical request (same Idempotency-Key,
+    // CSRF header, session cookie and body) to the server, which commits it with HTTP 201.
+    // (Fetching the reply before aborting raced on the owner Mac: the browser sometimes got the reply.)
     let originalCommittedReceipt: Record<string, any> | null = null;
+    let committedStatus = 0;
     let intercepted = false;
     await sharedPage.route("**/v1/adjustments", async (route) => {
       if (!intercepted) {
         intercepted = true;
-        const serverResp = await route.fetch();
-        expect(serverResp.status()).toBe(201);
-        originalCommittedReceipt = (await serverResp.json()) as Record<string, any>;
-        // Drop the committed response. Playwright can report the route as already handled when the
-        // browser has given up on the request first; the response is lost either way, and the banner
-        // assertions below still prove the app treated it as ambiguous. Any other error is re-thrown.
-        await route.abort("failed").catch((err: unknown) => {
-          if (!String(err).includes("Route is already handled")) throw err;
+        const req = route.request();
+        const sent = await req.allHeaders();
+        const forward: Record<string, string> = {};
+        for (const name of ["content-type", "x-vg-csrf", "idempotency-key", "origin"]) {
+          if (sent[name]) forward[name] = sent[name];
+        }
+        await route.abort("failed");
+        const serverResp = await sharedPage.request.fetch(req.url(), {
+          method: req.method(),
+          headers: forward,
+          data: req.postData() ?? undefined,
         });
+        committedStatus = serverResp.status();
+        originalCommittedReceipt = (await serverResp.json()) as Record<string, any>;
       } else {
         await route.continue();
       }
     });
     await sharedPage.click("#btn-submit-adjustment");
+    // The banner is also shown while a request is in flight, so wait for the exact ambiguous status.
+    await expect(sharedPage.locator("#adj-op-status")).toHaveAttribute("data-adj-status", "ambiguous_pending_reconcile");
+    await expect.poll(() => committedStatus, { message: "server commit of the dropped request" }).toBe(201);
     await expect(sharedPage.locator("#adj-reconcile-banner")).toBeVisible();
     await expect(sharedPage.locator("#btn-adj-new-key")).toBeDisabled();
     await expect(sharedPage.locator("#inp-adj-grams")).toBeDisabled();
@@ -407,6 +419,7 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
     await sharedPage.reload({ waitUntil: "networkidle" });
     await expect(sharedPage.locator("#role-badge")).toContainText("administrator");
     await sharedPage.click('[data-tab="inventory"]');
+    await expect(sharedPage.locator("#adj-op-status")).toHaveAttribute("data-adj-status", "ambiguous_pending_reconcile");
     await expect(sharedPage.locator("#adj-reconcile-banner")).toBeVisible();
     expect(await sharedPage.inputValue("#inp-adj-idem-key")).toBe(ambKey);
 

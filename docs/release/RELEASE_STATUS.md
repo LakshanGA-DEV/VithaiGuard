@@ -1,6 +1,6 @@
 # Candidate status — v0.9.2 (current)
 
-Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `072ccbd99588be1ade20b1b9fb22fed07f38552f636974aef6f3c7d0067be8d8` (226 entries).
+Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `135d8f2ee98cd9eaad3cc3fcdfa7e189363b1aa3c096a5de6f4a1a98f2e67fcb` (226 entries).
 
 Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages unavailable):
 
@@ -16,6 +16,8 @@ Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages 
 | Fallback UI script | `node --check` passes |
 | Changed TypeScript files | Syntax check passes; full typecheck needs the owner Mac |
 | UI design preview | Rendered in Chrome from the real stylesheet (`docs/screenshots/design_preview_*.png`) |
+
+Owner Mac, 7 Dec 2026, **v0.9.2** (`c847f5e`, upgraded dependencies): pip-audit and npm audit clean, backend **18/18**, browser tests **default profile 12/12 PASS**; `m1-nonpacket-demo` 01–04 PASS, 05 FAIL. The failure screen showed the adjustment as `committed`: the test's "drop the server reply" step (fetch the reply, then abort) raced, so the browser sometimes received the reply, and its banner check also passed while the request was still in flight. Test 05 now aborts the browser request first, sends the identical request to the server itself, and waits for the exact `ambiguous_pending_reconcile` status.
 
 Owner Mac, 7 Dec 2026, **v0.9.2** (`2f1567c`): on the current dependencies, browser tests 01–04 PASS and test 05 hit a Playwright timing race. The audit-gated upgrade run (FastAPI 0.165.2, Starlette 1.10.0, Uvicorn 0.55.0, Pydantic 2.14.4, httpx 0.29.0, Vite 8.4.1, Vitest 5.1.2, @vitejs/plugin-react 6.3.1) gave **pip-audit clean, npm audit clean (0 vulnerabilities), backend 18/18, typecheck, Vitest 8/8, build, live asset check, browser tests 01–06 PASS**. Test 07 then failed on a wrong field path in the test (`result.totalRecommendedGrams` instead of `result.metrics.totalRecommendedGrams`; the app returned the correct 6,000 g). Both test issues are fixed; tests 08–12 and the second profile have not run yet.
 
