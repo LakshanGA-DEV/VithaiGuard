@@ -1,3 +1,10 @@
+# VithaiGuard v0.9.3 — Current State (7 December 2026)
+
+- **v0.9.3** redesigns the interface (sidebar shell and "Vithai Intelligence" dashboard on real data). **Owner-host verification of v0.9.3 is pending.**
+- **Last owner-verified build:** v0.9.2 (`38ddda3`, verdict PASS).
+
+---
+
 # VithaiGuard v0.9.2 — Current State (7 December 2026)
 
 - **Release verdict:** `HOLD`, for project-lead items only (26 policy decisions incl. S2/S5, Tamil agronomy review, field validation).

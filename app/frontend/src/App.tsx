@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { vithaiApi } from "./api/client";
 import { AuthBar } from "./components/AuthBar";
-import { DashboardWorkspace } from "./components/DashboardWorkspace";
+import { DashboardWorkspace, currentSeasonId, type SimulationRun } from "./components/DashboardWorkspace";
+import { Icon, VillageArt, type IconName } from "./components/icons";
 import { DistributionWorkspace } from "./components/DistributionWorkspace";
 import { InventoryWorkspace } from "./components/InventoryWorkspace";
 import { PlanningWorkspace } from "./components/PlanningWorkspace";
@@ -10,12 +11,12 @@ import { useLocale } from "./i18n/useLocale";
 import type { OperationalSnapshot, UserRole } from "./types/api";
 
 type TabId = "dashboard" | "inventory" | "distribution" | "planning" | "reports";
-const TABS: Array<{ id: TabId; i18nKey: string; fallback: string }> = [
-  { id: "dashboard", i18nKey: "nav.dashboard", fallback: "Dashboard" },
-  { id: "inventory", i18nKey: "nav.inventory", fallback: "Inventory & Quality" },
-  { id: "distribution", i18nKey: "nav.distribution", fallback: "Distribution & Loans" },
-  { id: "planning", i18nKey: "nav.planning", fallback: "Planning & Conservation" },
-  { id: "reports", i18nKey: "nav.reports", fallback: "Reports & System" },
+const TABS: Array<{ id: TabId; i18nKey: string; fallback: string; icon: IconName }> = [
+  { id: "dashboard", i18nKey: "nav.dashboard", fallback: "Dashboard", icon: "home" },
+  { id: "inventory", i18nKey: "nav.inventory", fallback: "Inventory & Quality", icon: "ledger" },
+  { id: "distribution", i18nKey: "nav.distribution", fallback: "Distribution & Loans", icon: "loans" },
+  { id: "planning", i18nKey: "nav.planning", fallback: "Planning & Conservation", icon: "intelligence" },
+  { id: "reports", i18nKey: "nav.reports", fallback: "Reports & System", icon: "reports" },
 ];
 
 export default function App() {
@@ -39,6 +40,11 @@ export default function App() {
     expectedLogicalHash: "",
   });
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  // Completed shortage simulations (newest first), kept in memory for the dashboard panels.
+  const [simulationRuns, setSimulationRuns] = useState<SimulationRun[]>([]);
+  const addSimulationRun = useCallback((run: SimulationRun) => {
+    setSimulationRuns((prev) => [run, ...prev].slice(0, 3));
+  }, []);
 
   const notify = useCallback((msg: string, isErr = false) => {
     setStatusMsg(msg);
@@ -77,6 +83,7 @@ export default function App() {
         refreshSnapshot().catch((e) => notify(e instanceof Error ? e.message : "Snapshot failed", true));
       } else {
         setSnapshot(null);
+        setSimulationRuns([]);
       }
     },
     [notify, refreshSnapshot]
@@ -112,49 +119,100 @@ export default function App() {
     verifiedAdjustmentScope.demoProfile === demoProfile && verifiedAdjustmentScope.workspaceEpoch === workspaceEpoch;
 
   function handleTabKeyDown(e: React.KeyboardEvent, idx: number) {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      const next = e.key === "ArrowRight" ? (idx + 1) % TABS.length : (idx - 1 + TABS.length) % TABS.length;
+      const forward = e.key === "ArrowRight" || e.key === "ArrowDown";
+      const next = forward ? (idx + 1) % TABS.length : (idx - 1 + TABS.length) % TABS.length;
       setActiveTab(TABS[next].id);
       tabRefs.current[next]?.focus();
     }
   }
 
+  const activeDef = TABS.find((tab) => tab.id === activeTab) ?? TABS[0];
+  const seasonId = snapshot ? currentSeasonId(snapshot) : null;
+  const season = snapshot && seasonId ? snapshot.seasons.find((s) => s.season_id === seasonId) : undefined;
+  const seasonLabel = season ? season.season_name_en || season.season_code || season.season_id : "";
+
   return (
-    <div>
-      <div className="synthetic-banner" role="alert">
-        {t("banner.synthetic", "SYNTHETIC CANDIDATE ONLY — Real Astra M1-M4 Engine on Isolated Synthetic Data (Not Production)")}
-      </div>
-
-      <header className="topbar">
-        <div>
-          <h1>{t("app.title", "VithaiGuard — Community Seed Bank")}</h1>
-          <small>v0.8.8 Offline Localhost · Astra 1.0.0-review + Neon v0.2.1 DDL</small>
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <span className="brand-mark"><Icon name="logo" size={30} /></span>
+          <div>
+            <div className="brand-name">VithaiGuard</div>
+            <div className="brand-sub">{t("dash.platform", "Community Seed Bank Platform")}</div>
+          </div>
         </div>
-        <div className="toolbar" style={{ marginBottom: 0 }}>
-          <span id="role-badge" className="badge">{t("auth.role_label", "Role")}: {role}</span>
-          <button id="lang-toggle" className="btn btn-secondary" type="button" onClick={toggleLang}>
-            {lang === "en" ? "தமிழ்" : "English"}
-          </button>
+        <nav className="side-nav" role="tablist" aria-orientation="vertical" aria-label={t("nav.aria_label", "Main Navigation")}>
+          {TABS.map((tab, idx) => (
+            <button
+              key={tab.id}
+              ref={(el) => { tabRefs.current[idx] = el; }}
+              role="tab"
+              type="button"
+              data-tab={tab.id}
+              aria-selected={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              onKeyDown={(e) => handleTabKeyDown(e, idx)}
+            >
+              <Icon name={tab.icon} />
+              <span>{t(tab.i18nKey, tab.fallback)}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="side-footer">
+          <VillageArt />
+          <div className="offline-pill">
+            <Icon name="check" />
+            <div>
+              <strong>{t("dash.offline_title", "Offline mode")}</strong>
+              <small>{t("dash.offline_sub", "Working locally on this computer")}</small>
+            </div>
+          </div>
         </div>
-      </header>
+      </aside>
 
-      <nav className="tabs" role="tablist" aria-label={t("nav.aria_label", "Main Navigation")}>
-        {TABS.map((tab, idx) => (
-          <button
-            key={tab.id}
-            ref={(el) => { tabRefs.current[idx] = el; }}
-            role="tab"
-            type="button"
-            data-tab={tab.id}
-            aria-selected={activeTab === tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            onKeyDown={(e) => handleTabKeyDown(e, idx)}
-          >
-            {t(tab.i18nKey, tab.fallback)}
-          </button>
-        ))}
-      </nav>
+      <div className="main-col">
+        <div className="synthetic-banner" role="alert">
+          {t("banner.synthetic", "SYNTHETIC CANDIDATE ONLY — Real Astra M1-M4 Engine on Isolated Synthetic Data (Not Production)")}
+        </div>
+
+        <header className="page-header">
+          <div className="page-title">
+            <span className="page-icon"><Icon name={activeDef.icon} size={30} /></span>
+            <div>
+              <h1>{t(activeDef.i18nKey, activeDef.fallback)}</h1>
+              <p>
+                {t("dash.subtitle", "Forecast · Allocate · Conserve · Regenerate")}
+                <span className="version-tag">v0.9.3 Offline Localhost · Astra 1.0.0-review + Neon v0.2.1 DDL</span>
+              </p>
+            </div>
+          </div>
+          <div className="header-actions">
+            {snapshot && (
+              <div className="ctx-card">
+                <Icon name="bank" />
+                <div>
+                  <small>{t("dash.seed_bank", "Community Seed Bank")}</small>
+                  <strong>{snapshot.bank.name_en || snapshot.bank.seed_bank_id}</strong>
+                </div>
+              </div>
+            )}
+            {seasonLabel && (
+              <div className="ctx-card">
+                <Icon name="calendar" />
+                <div>
+                  <small>{t("dash.season", "Season")}</small>
+                  <strong>{seasonLabel}</strong>
+                </div>
+              </div>
+            )}
+            <span id="role-badge" className="badge">{t("auth.role_label", "Role")}: {role}</span>
+            <button id="lang-toggle" className="btn btn-secondary" type="button" onClick={toggleLang}>
+              {lang === "en" ? "தமிழ்" : "English"}
+            </button>
+          </div>
+        </header>
 
       <main>
         <AuthBar role={role} csrfToken={csrfToken} t={t} onAuthChange={handleAuthChange} onNotify={notify} />
@@ -162,7 +220,7 @@ export default function App() {
           {statusMsg || t("auth.initial_prompt", "Authenticate with your single-use localhost launcher token.")}
         </div>
 
-        {activeTab === "dashboard" && <DashboardWorkspace snapshot={snapshot} t={t} />}
+        {activeTab === "dashboard" && <DashboardWorkspace snapshot={snapshot} simulationRuns={simulationRuns} t={t} />}
         {activeTab === "inventory" && (
           <InventoryWorkspace scopeReady={adjustmentScopeReady} snapshot={snapshot} role={role} actorId={actorId} csrfToken={csrfToken} demoProfile={demoProfile} workspaceEpoch={workspaceEpoch} t={t} onRefresh={refreshSnapshot} onNotify={notify} />
         )}
@@ -170,7 +228,7 @@ export default function App() {
           <DistributionWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onRefresh={refreshSnapshot} onNotify={notify} />
         )}
         {activeTab === "planning" && (
-          <PlanningWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onNotify={notify} />
+          <PlanningWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onNotify={notify} onSimulationResult={addSimulationRun} />
         )}
         {activeTab === "reports" && (
           <ReportsSystemWorkspace
@@ -183,7 +241,8 @@ export default function App() {
             onBackupIdentityChange={setBackupIdentity}
           />
         )}
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
