@@ -67,6 +67,8 @@ bash scripts/owner_host_frontend_verify.sh || fail "owner-host pipeline failed"
 
 step "8. Commit and push"
 git add backend/requirements-pydantic2.txt frontend/package.json frontend/package-lock.json SHA256SUMS.txt
+# Real screenshots from this fully passing run, if VG_DEMO_SCREENSHOTS_DIR pointed at docs/screenshots/app
+if [ -d ../docs/screenshots/app ]; then git add ../docs/screenshots/app; fi
 git commit -q -m "Upgrade audited dependencies (FastAPI/Starlette, Vite, Vitest)
 
 pip-audit and npm audit clean; all backend suites and the owner-host

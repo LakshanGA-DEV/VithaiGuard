@@ -1,6 +1,6 @@
 # Candidate status — v0.9.2 (current)
 
-Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `95aef038fe29e89d28b8106ad31e376071b9b9e59dbdd0d44876bb2bc0fe3814` (226 entries).
+Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `072ccbd99588be1ade20b1b9fb22fed07f38552f636974aef6f3c7d0067be8d8` (226 entries).
 
 Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages unavailable):
 
