@@ -1,5 +1,14 @@
 # VithaiGuard Changelog
 
+## v0.9.3 — "Vithai Intelligence" Dashboard Redesign (7 December 2026)
+Built from the owner-verified v0.9.2 (`38ddda3`). Backend, ledger, mathematics and policy state unchanged.
+- **App shell:** left sidebar with icons, brand, offline indicator and a drawn village scene; page header with the workspace title, seed bank and current season cards, role badge and language toggle. On screens narrower than 900 px the sidebar becomes a scrolling top bar. Tab buttons keep `role="tab"`, `data-tab` and arrow-key navigation (now also Up/Down).
+- **Dashboard (real data only):** KPI cards in kg (usable seed, reserve stock, open demand, shortfall at current stock); multi-season forecast and scenario comparison drawn from the last three shortage simulations (M1) run in Planning, with an explicit empty state until one is run (no invented forecasts or uncertainty bands); reserve gauge from the M3 reserve preview; regeneration outlook and key insights computed from the ledger snapshot; lot stock chart and audit table kept. Records elsewhere keep exact grams.
+- **Planning:** passes each completed M1 run to the dashboard (`onSimulationResult`).
+- **Localisation:** 41 new keys in `en.json` and `ta.json`; the Tamil drafts are listed for expert review in `docs/engineering/TAMIL_REVIEW_v0.9.2_NEW_STRINGS.md` (not marked `[VERIFY]`, so the pinned count stays 25).
+- **Tests and labels:** header label and browser test 01 expectation `v0.9.3`; frontend version `0.9.3`; evidence zip `VithaiGuard_v0.9.3_…`; `vitest.config.ts` imports `./vite.config.ts` (removes the Vite 8 config-loader warning).
+- **Checked in the review environment:** stand-in typecheck of all sources (0 errors apart from the stylesheet import that Vite handles), localisation PASS, owner-pipeline and static security tests PASS, real components bundled with esbuild and rendered in Chrome against a synthetic stand-in API (no page errors; no horizontal overflow at 375 px). The full owner-host run on v0.9.3 is still required.
+
 ## v0.9.2 — Security Hardening, Interface Redesign and Repository Presentation (7 December 2026)
 Built from v0.9.1 (commit `e07cc62`). Ledger semantics, mathematical authority (Astra `1.0.0-review`, Bridge v0.4 files unchanged) and policy state are unchanged.
 - **Security headers (S1):** `security.SECURITY_HEADERS` (Content-Security-Policy with `script-src 'self'` and `frame-ancestors 'none'`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP, CORP) is applied by the HTTP middleware to every response, including 403 Host/Origin and 415 rejections.

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import type { SimulationRun } from "./DashboardWorkspace";
 import { vithaiApi } from "../api/client";
 import type { ConservationPreviewDto, OperationalSnapshot, SimulationPreviewDto, UserRole } from "../types/api";
 
@@ -8,6 +9,8 @@ interface Props {
   csrfToken: string;
   t: (k: string, fb?: string) => string;
   onNotify: (msg: string, isError?: boolean) => void;
+  /** Receives each completed M1 simulation so the dashboard can show it. */
+  onSimulationResult?: (run: SimulationRun) => void;
 }
 
 export function buildSimulationPreviewPayload(params: {
@@ -66,7 +69,7 @@ export function buildConservationPreviewPayload(params: {
   };
 }
 
-export const PlanningWorkspace: React.FC<Props> = ({ snapshot, role, csrfToken, t, onNotify }) => {
+export const PlanningWorkspace: React.FC<Props> = ({ snapshot, role, csrfToken, t, onNotify, onSimulationResult }) => {
   const [reserveData, setReserveData] = useState<Record<string, unknown> | null>(null);
   const [simData, setSimData] = useState<Record<string, unknown> | null>(null);
   const [consData, setConsData] = useState<Record<string, unknown> | null>(null);
@@ -127,6 +130,18 @@ export const PlanningWorkspace: React.FC<Props> = ({ snapshot, role, csrfToken, 
       });
       const res = await vithaiApi.previewSimulation(csrfToken, payload);
       setSimData(res);
+      const simResult = res.result;
+      if (onSimulationResult && simResult !== null && typeof simResult === "object" && !Array.isArray(simResult)) {
+        onSimulationResult({
+          id: `${Date.now()}-${payload.scenario.randomSeed}`,
+          varietyId,
+          seasonId,
+          seed: payload.scenario.randomSeed,
+          numPaths: payload.scenario.numPaths,
+          ranAtIso: new Date().toISOString(),
+          result: simResult as Record<string, unknown>,
+        });
+      }
       onNotify(t("planning.m1_done", "Executed Astra M1 multi-season shortage simulation."));
     } catch (err) {
       onNotify(err instanceof Error ? err.message : t("planning.m1_failed", "M1 simulation failed"), true);

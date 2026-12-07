@@ -1,4 +1,10 @@
-# Candidate status — v0.9.2 (current, verified on the owner Mac)
+# Candidate status — v0.9.3 (current, owner-host run pending)
+
+v0.9.3 changes the frontend only (new app shell and dashboard; see `app/CHANGELOG.md`). Checked in the review environment: stand-in typecheck, localisation, pipeline and static security tests, and a rendered preview against a synthetic stand-in API. **Required:** `bash scripts/owner_host_frontend_verify.sh` on the owner Mac (backend 18 suites and 24 browser tests).
+
+---
+
+# Verified status — v0.9.2 (owner Mac)
 
 **Owner Mac (Apple Silicon, macOS, Node 24.15, Python 3.13.9), 7 Dec 2026, upgrade commit `968c144`: owner-host verdict `PASS`.**
 

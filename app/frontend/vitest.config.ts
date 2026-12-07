@@ -1,5 +1,5 @@
 import { defineConfig, mergeConfig } from "vitest/config";
-import viteConfig from "./vite.config";
+import viteConfig from "./vite.config.ts";
 
 // Vitest runs unit tests only. Browser acceptance specs in e2e/ run under
 // Playwright (`npm run test:e2e`); importing them into Vitest fails because

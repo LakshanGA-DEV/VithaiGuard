@@ -13,6 +13,7 @@ These locally available source archives have been CRC and manifest verified. The
 | v0.9.0 | `adebf097b6fb6ccdf15be3117612d888bac6e2617320727240d27e80426e2f35` | 218 |
 | v0.9.1 | Git source in `app/` (no archive); manifest SHA-256 `6d716fc8916d836e9a774a8929c56fa466c2e7dbca9089a61f281f98aacf617d` | 221 |
 | v0.9.2 | Git source in `app/` (no archive); manifest SHA-256 `0721083c3d91aebbe39eaae1c8b331152d5878530be3b4cc537e9f0ed1542ca1` (owner-verified run: `1d5120c9a146f65a6474ab4b0afcaf03045ee3a2691ea0ca7d6d43d78c63a79d`; later commits change only CHANGELOG.md and PROJECT_STATE.md) | 226 |
+| v0.9.3 | Git source in `app/` (no archive); manifest SHA-256 `14173fb90b7fcb649fa62a6a32d528ec2bcd3d18b845876ccdd72e05efceb8e0` (owner-host run pending) | 227 |
 
 The separately reported v0.7.1 checkpoint was not supplied as a standalone archive; no tag will be fabricated for it.
 

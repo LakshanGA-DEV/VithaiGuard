@@ -174,7 +174,7 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
 
     await sharedPage.goto(baseUrl, { waitUntil: "networkidle" });
     await expect(sharedPage.locator("#status-banner")).toHaveAttribute("role", "status");
-    await expect(sharedPage.locator("header")).toContainText("v0.8.8");
+    await expect(sharedPage.locator("header")).toContainText("v0.9.3");
   });
 
   test("02. Single-use launcher exchange, runtime credential bootstrap, and administrator unlock", async () => {
