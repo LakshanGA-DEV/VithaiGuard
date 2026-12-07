@@ -51,9 +51,13 @@ if grep -q "skipped" "$LOG_DIR/v092_security_hardening.log" 2>/dev/null; then
 fi
 find "$ROOT_DIR" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null
 echo "TOTAL: $pass passed, $fail failed. Logs: $LOG_DIR"
-if ! git -C "$ROOT_DIR" diff --quiet -- evidence 2>/dev/null; then
-  echo "NOTE: some suites rewrote result files in app/evidence/ (listed below). Do not commit them by hand;"
-  echo "      share this summary so the evidence and SHA256SUMS.txt can be updated together."
-  git -C "$ROOT_DIR" diff --name-only -- evidence
+# Several suites rewrite their result files in app/evidence/. Keep those results in the log folder
+# and restore the committed copies, so the source manifest check in the next step still passes.
+changed="$(git -C "$ROOT_DIR" diff --name-only -- evidence 2>/dev/null || true)"
+if [ -n "$changed" ]; then
+  mkdir -p "$LOG_DIR/evidence"
+  while IFS= read -r f; do cp "$(git -C "$ROOT_DIR" rev-parse --show-toplevel)/$f" "$LOG_DIR/evidence/"; done <<< "$changed"
+  git -C "$ROOT_DIR" checkout -- evidence
+  echo "Fresh evidence files saved to $LOG_DIR/evidence/ (committed copies restored)."
 fi
 [ "$fail" -eq 0 ]

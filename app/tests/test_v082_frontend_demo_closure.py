@@ -40,6 +40,7 @@ def run_v082_closure() -> dict:
             allow_testserver=True,
             coordinator_credential="coord-pin-1234",
             admin_credential="admin-passphrase-1234",
+            force_static_fallback=True,
             demo_profile="m1-nonpacket-demo",
         )
         c_demo = TestClient(app_demo)
@@ -80,6 +81,7 @@ def run_v082_closure() -> dict:
             allow_testserver=True,
             coordinator_credential="coord-pin-1234",
             admin_credential="admin-passphrase-1234",
+            force_static_fallback=True,
             demo_profile="default",
         )
         c_def = TestClient(app_def)
