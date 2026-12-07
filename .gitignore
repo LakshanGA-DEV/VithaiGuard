@@ -41,6 +41,7 @@ env/
 app/evidence/owner_host/
 app/evidence/*_Owner_Host_Evidence_Sanitized.zip
 app/frontend/playwright_artifacts/
+app/evidence/playwright_artifacts/
 # Executables and installers must never be committed
 *.exe
 *.msi

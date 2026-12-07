@@ -220,9 +220,15 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
 
   test("03. Bilingual English <-> Tamil switching, Tamil Unicode rendering, and 25 VERIFY flags", async () => {
     await sharedPage.click("#lang-toggle");
-    const bodyTextTa = await sharedPage.locator("body").innerText();
-    expect(/[\u0B80-\u0BFF]/.test(bodyTextTa), "Expected rendered Tamil Unicode glyphs").toBe(true);
     await expect(sharedPage.locator("#lang-toggle")).toHaveText("English");
+    // The Tamil dictionary arrives from /v1/locales/ta after the click, so wait for it to render
+    // (fails if Tamil text never appears within 10 s).
+    await expect
+      .poll(async () => /[\u0B80-\u0BFF]/.test(await sharedPage.locator("body").innerText()), {
+        message: "Expected rendered Tamil Unicode glyphs",
+        timeout: 10_000,
+      })
+      .toBe(true);
 
     // Verify localization dictionary serves all 25 agronomist [VERIFY] flags
     const taRes = await sharedPage.request.get(`${baseUrl}/v1/locales/ta`);

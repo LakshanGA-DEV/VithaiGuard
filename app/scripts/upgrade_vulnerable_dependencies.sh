@@ -18,7 +18,7 @@ step() { printf '\n=== %s ===\n' "$*"; }
 fail() { printf '\nUPGRADE STOPPED: %s\nNothing was committed. Send this output for review.\n' "$*" >&2; exit 1; }
 
 step "0. Preconditions"
-[ -z "$(git status --porcelain)" ] || fail "working tree is not clean (run: git checkout -- . && git status)"
+[ -z "$(git status --porcelain --untracked-files=no)" ] || fail "tracked files have local changes (run: git status)"
 git fetch -q origin
 git checkout -q -B "$BRANCH" origin/main
 

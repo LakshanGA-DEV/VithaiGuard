@@ -1,6 +1,6 @@
 # Candidate status — v0.9.2 (current)
 
-Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `d36c4c1065eaff9be003e90d8bc87e8221172a3ced69b5e4a8d94587b82321f2` (226 entries).
+Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `38f8ac8b38620fde545ef82d050778f56a79ce12db2c09c112f9356fc13ed4ab` (226 entries).
 
 Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages unavailable):
 
@@ -16,6 +16,8 @@ Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages 
 | Fallback UI script | `node --check` passes |
 | Changed TypeScript files | Syntax check passes; full typecheck needs the owner Mac |
 | UI design preview | Rendered in Chrome from the real stylesheet (`docs/screenshots/design_preview_*.png`) |
+
+Owner Mac, 7 Dec 2026, **v0.9.2** (`82d3c84`): backend suites **17/18 PASS**. Owner-host pipeline: manifest 226/226, `npm ci`, typecheck, Vitest 8/8, Vite build and the live asset byte check **PASS**; browser tests 01–02 **PASS**, test 03 **FAIL** (it read the page before the Tamil dictionary had loaded; the test now waits up to 10 s), tests 04–12 did not run. The remaining backend failure is the Selenium probe in `test_browser_acceptance.py`, which needs Linux-only binaries; it now skips with a stated reason, and the Playwright suite covers real-browser rendering.
 
 Owner Mac, 7 Dec 2026, **v0.9.2** (`78afc41`): backend suites **15/18 PASS**, including the v0.9.2 runtime security tests. The 3 failures (`v082_frontend_demo`, `integrated_application`, `browser_acceptance_harness`) check the no-build fallback UI, while the Mac had a React build in `frontend/dist_react/`. They now request the fallback explicitly (`create_app(force_static_fallback=True)`); a rerun is needed to confirm. The owner-host pipeline stopped at the manifest check because those suites had rewritten tracked evidence files; `run_backend_tests.sh` now restores them. Dependency audit: see S6 in `docs/engineering/SECURITY_REVIEW.md`.
 
