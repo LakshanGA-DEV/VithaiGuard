@@ -13,6 +13,9 @@ Built from v0.9.1 (commit `e07cc62`). Ledger semantics, mathematical authority (
 - **Owner-host pipeline:** the live asset check now requests `/static/...` paths (fix for the HTTP 404 seen on the owner Mac); the manifest verifier also accepts the v0.9.1 evidence zip left by earlier runs.
 - **Version labels:** frontend package and lockfile root `0.9.2`; scripts name `VithaiGuard_v0.9.2_Owner_Host_Evidence_Sanitized.zip` and attempt IDs `vg-v092-…`.
 - **Manifest:** `SHA256SUMS.txt` regenerated; the v0.9.1 manifest is kept at `evidence/manifests/SHA256SUMS_v0.9.1.txt`.
+- **Owner-host fixes (same day):** live asset URLs under `/static/`; `create_app(force_static_fallback=True)` for the fallback-UI suites; portable Selenium probe; evidence files restored after backend runs; browser test 03 waits for the Tamil dictionary; test 07 reads `result.metrics.totalRecommendedGrams`; test 05 simulates a lost response deterministically.
+- **Dependency upgrade (S6, commit `968c144`):** FastAPI 0.165.2, Starlette 1.10.0, Uvicorn 0.55.0, Pydantic 2.14.4, PyYAML 6.0.4, httpx 0.29.0; Vite 8.4.1, Vitest 5.1.2, @vitejs/plugin-react 6.3.1. Both audits clean.
+- **Owner Mac verification:** verdict PASS — backend 18/18, Playwright 24/24 (two profiles), manifest 226/226 before and after.
 
 ## v0.9.1 — Owner-Host Test Harness Hotfix (7 December 2026)
 Built from v0.9.0 (archive SHA-256 `adebf097b6fb6ccdf15be3117612d888bac6e2617320727240d27e80426e2f35`). No application behaviour, database semantics, mathematical authority or policy state changed.

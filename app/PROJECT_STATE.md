@@ -1,10 +1,7 @@
 # VithaiGuard v0.9.2 — Current State (7 December 2026)
 
-- **Release verdict:** `HOLD`. v0.9.2 adds security hardening, a redesigned interface and repository documentation; see `CHANGELOG.md`.
-- **Verified in the Linux review environment:** source manifest; Bridge manifest 56/56 and unit tests 64/64; engine property checks 4/4; owner-host pipeline tests 7/7; v0.9.2 static security tests 4/4; localisation validation.
-- **Verified on the owner Mac for v0.9.1 (7 Dec 2026):** source manifest 221/221, `npm ci`, typecheck, Vitest 8/8, Vite build. The run then stopped at the live asset check (HTTP 404), which v0.9.2 fixes.
-- **Not yet verified for v0.9.2:** the 24 browser cases, the backend/HTTP suites, the runtime security tests and the dependency audit.
-- **Next required runs (owner Mac):** `bash scripts/run_backend_tests.sh`, `bash scripts/owner_host_frontend_verify.sh`, `bash scripts/run_dependency_audit.sh`.
+- **Release verdict:** `HOLD`, for project-lead items only (26 policy decisions incl. S2/S5, Tamil agronomy review, field validation).
+- **Verified on the owner Mac:** owner-host verdict PASS — backend 18/18, Playwright 24/24 across both demo profiles, typecheck, Vitest 8/8, build, live asset check, manifest 226/226; pip-audit and npm audit clean after the dependency upgrade.
 
 ---
 

@@ -20,7 +20,7 @@ VithaiGuard is a research prototype that runs on one computer and serves only th
 
 - Role credentials are kept in memory and must be set again after a restart.
 - Backups are not encrypted. Store them on an encrypted disk.
-- Dependency audits (`npm audit`, `pip-audit`) are run on the owner's machine and recorded in `docs/engineering/SECURITY_REVIEW.md`.
+- Dependency audits (`npm audit`, `pip-audit`) last reported no known vulnerabilities on 7 December 2026; rerun them with `app/scripts/run_dependency_audit.sh` before each release.
 
 ## Reporting a problem
 
