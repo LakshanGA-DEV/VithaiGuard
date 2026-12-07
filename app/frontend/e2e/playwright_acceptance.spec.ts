@@ -131,6 +131,8 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
     if (demoDir && testInfo.status === "passed" && sharedPage && !sharedPage.isClosed()) {
       fs.mkdirSync(demoDir, { recursive: true });
       const demoName = `${EXPECT_PROFILE}_${testInfo.title.slice(0, 2)}_${testInfo.title.slice(4).replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 40)}.png`;
+      // Scroll to the top first so the sticky sidebar and banner are captured in place.
+      await sharedPage.evaluate(() => window.scrollTo(0, 0)).catch(() => {});
       await sharedPage.screenshot({ path: path.join(demoDir, demoName), fullPage: true }).catch(() => {});
     }
     if (testInfo.status !== "passed" && sharedPage && !sharedPage.isClosed()) {

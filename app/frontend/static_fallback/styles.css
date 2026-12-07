@@ -489,8 +489,9 @@ pre { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radi
 .scenario-risk { margin-top: 8px; font-size: 1.8rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .scenario-ci { margin-top: 6px; font-size: 0.75rem; color: var(--ink-2); }
 
-.reserve-body { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 8px 14px; }
-.reserve-body .gauge svg { width: 150px; height: auto; }
+.reserve-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.reserve-body .gauge { justify-self: center; }
+.reserve-body .gauge svg { width: 170px; height: auto; }
 .reserve-status { grid-column: 1 / -1; justify-self: start; }
 .gauge-track { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 12; stroke-linecap: round; }
 .gauge-fill { fill: none; stroke-width: 12; stroke-linecap: round; }
@@ -499,12 +500,12 @@ pre { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radi
 .gauge-value { fill: var(--ink); font-size: 22px; font-weight: 800; }
 .gauge-label { fill: var(--ink-2); font-size: 9px; }
 .kv { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 0; font-size: 0.88rem; }
-.kv dt { color: var(--ink-2); white-space: nowrap; }
+.kv dt { color: var(--ink-2); min-width: 0; }
 .kv dd { margin: 0; white-space: nowrap; font-weight: 700; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 
 .meter-list { display: grid; gap: 16px; }
 .meter-row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.86rem; color: var(--ink-2); margin-bottom: 6px; }
-.meter-row strong { color: var(--ink); }
+.meter-row strong { color: var(--ink); white-space: nowrap; }
 .meter-bar { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
 .meter-bar i { display: block; height: 100%; min-width: 4px; border-radius: 999px; }
 .fill-green { background: linear-gradient(90deg, #10b981, #6ee7b7); }
@@ -530,5 +531,4 @@ pre { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radi
   .side-nav button { width: auto; flex: none; white-space: nowrap; padding: 9px 12px; }
   .side-footer { display: none; }
   .page-header, .main-col main { padding-left: 12px; padding-right: 12px; }
-  .reserve-body { grid-template-columns: 1fr; }
 }
