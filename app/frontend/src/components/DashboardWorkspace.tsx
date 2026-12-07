@@ -77,9 +77,9 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, t }) => {
             const hElig = Math.round((lot.eligible_unreserved_grams / maxBar) * 120);
             return (
               <g key={lot.lot_id}>
-                <rect x={x} y={140 - hPhys} width={32} height={hPhys} fill="#b5651d" />
-                <rect x={x + 36} y={140 - hElig} width={32} height={hElig} fill="#2e5d34" />
-                <text x={x} y={160} fontSize="11" fill="#2c241b">{lot.lot_code}</text>
+                <rect x={x} y={140 - hPhys} width={32} height={hPhys} fill="#0891b2" />
+                <rect x={x + 36} y={140 - hElig} width={32} height={hElig} fill="#34d399" />
+                <text x={x} y={160} fontSize="11" fill="#a9c4b8">{lot.lot_code}</text>
               </g>
             );
           })}

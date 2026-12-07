@@ -33,3 +33,22 @@ credentials.json
 secrets.json
 token.json
 .DS_Store
+# Virtual environments kept outside the repo, plus common names if created inside by mistake
+.venv_vg/
+vg_venv/
+env/
+# Owner-host run outputs (regenerated on every verification run; never commit)
+app/evidence/owner_host/
+app/evidence/*_Owner_Host_Evidence_Sanitized.zip
+app/frontend/playwright_artifacts/
+# Executables and installers must never be committed
+*.exe
+*.msi
+*.dll
+*.dmg
+*.pkg
+*.app/
+*.so
+*.dylib
+build/
+dist/

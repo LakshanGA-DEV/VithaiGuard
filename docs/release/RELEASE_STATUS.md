@@ -1,4 +1,31 @@
-# Candidate status — v0.9.1 (current)
+# Candidate status — v0.9.2 (current)
+
+Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `d013a406dd0cd70adbadb70a286ce987ce7697e51fb861c38455b04b8066ca60` (225 entries).
+
+Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages unavailable):
+
+| Verification | Result |
+|---|---|
+| Source manifest | 225/225 |
+| Bridge manifest | 56/56 (Bridge files unchanged) |
+| Bridge unit tests | 64/64 |
+| Engine property checks | 4/4 |
+| Owner-host pipeline tests | 7/7 |
+| Security static checks (new) | 4/4: SQL-injection guard, 64-bit IDs, identifier validation, crafted-backup rejection |
+| Localization validation | Pass, 25 terms flagged `[VERIFY]` |
+| Fallback UI script | `node --check` passes |
+| Changed TypeScript files | Syntax check passes; full typecheck needs the owner Mac |
+| UI design preview | Rendered in Chrome from the real stylesheet (`docs/screenshots/design_preview_*.png`) |
+
+Owner Mac, 7 Dec 2026, **v0.9.1**: source manifest 221/221, `npm ci`, typecheck, Vitest 8/8 and Vite build passed; the run stopped at the live asset check (HTTP 404, fixed in `e07cc62`).
+
+**Still required for v0.9.2 on the owner Mac:** backend suites and runtime security tests (`scripts/run_backend_tests.sh`), the full owner-host pipeline with 24 browser cases (`scripts/owner_host_frontend_verify.sh`), and the dependency audit (`scripts/run_dependency_audit.sh`).
+
+**Project-lead items that keep the release on HOLD:** 26 policy decisions (including credential lifecycle S2 and backup encryption S5), the Tamil agronomy review of 25 terms, and field validation.
+
+---
+
+# Historical status — v0.9.1
 
 Release authorization remains on **HOLD**. v0.9.1 changes only the test harness, adds engine property tests and updates version labels; see `app/CHANGELOG.md`.
 

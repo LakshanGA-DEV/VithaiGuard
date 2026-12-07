@@ -116,9 +116,9 @@ def c05_record_physical_intake(
         raise DomainIntegrityError("RECEIPT_PRECEDES_ISSUE", "Physical intake cannot precede loan issue date")
 
     src_var = db.execute("SELECT variety_id FROM seed_lots WHERE lot_id=?;", (loan[1],)).fetchone()[0]
-    intake_id = f"c05-in-{secrets.token_hex(4)}"
-    lot_id = f"lot-ret-{secrets.token_hex(4)}"
-    mov_id = f"mov-ret-{secrets.token_hex(4)}"
+    intake_id = f"c05-in-{secrets.token_hex(8)}"
+    lot_id = f"lot-ret-{secrets.token_hex(8)}"
+    mov_id = f"mov-ret-{secrets.token_hex(8)}"
     now = utc_now_iso()
 
     db.execute("BEGIN IMMEDIATE;")
@@ -303,9 +303,9 @@ def c05_resolve_quality_settlement(
         canon_receipt_id = None
         canon_mov_id = None
         if accepted_grams > 0:
-            rev_mov_id = f"mov-rev-{secrets.token_hex(4)}"
+            rev_mov_id = f"mov-rev-{secrets.token_hex(8)}"
             canon_receipt_id = f"ret-{intake_id}"
-            canon_mov_id = f"mov-lrr-{secrets.token_hex(4)}"
+            canon_mov_id = f"mov-lrr-{secrets.token_hex(8)}"
             db.execute(
                 """INSERT INTO stock_movements
                    (movement_id, seed_bank_id, lot_id, season_id, event_kind, delta_grams,
@@ -331,7 +331,7 @@ def c05_resolve_quality_settlement(
                 (canon_receipt_id, seed_bank_id, loan_id, lot_id, canon_mov_id, intake_date_local, accepted_grams, credited, excess, f"C05 linked quality test {linked_test_id}: {reason}", now),
             )
         elif rejected_grams > 0:
-            rej_mov_id = f"mov-rej-{secrets.token_hex(4)}"
+            rej_mov_id = f"mov-rej-{secrets.token_hex(8)}"
             db.execute(
                 """INSERT INTO stock_movements
                    (movement_id, seed_bank_id, lot_id, season_id, event_kind, delta_grams,
@@ -519,8 +519,8 @@ def bpart_cumulative_preview_or_apply(
             g = int(asgn["assignedGrams"])
             if g <= 0:
                 continue
-            lid = f"loan-bp-{secrets.token_hex(4)}"
-            mid = f"mov-bp-{secrets.token_hex(4)}"
+            lid = f"loan-bp-{secrets.token_hex(8)}"
+            mid = f"mov-bp-{secrets.token_hex(8)}"
             due_g = (g * m_num) // m_den
             db.execute(
                 """INSERT INTO stock_movements
@@ -556,7 +556,7 @@ def bpart_cumulative_preview_or_apply(
         }
         append_verified_audit(
             db,
-            audit_id=f"aud-bpart-{secrets.token_hex(4)}",
+            audit_id=f"aud-bpart-{secrets.token_hex(8)}",
             seed_bank_id=seed_bank_id,
             actor_id=actor_id,
             actor_role=actor_role,

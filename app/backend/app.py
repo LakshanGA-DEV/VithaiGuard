@@ -77,7 +77,7 @@ from recovery import (  # noqa: E402
     verify_backup_staged,
 )
 from demo_fixtures import seed_nonpacket_m1_demo_fixture
-from security import SecurityManager  # noqa: E402
+from security import SECURITY_HEADERS, SecurityManager, apply_security_headers  # noqa: E402
 
 PYDANTIC_V2 = pydantic.VERSION.startswith("2.")
 if PYDANTIC_V2:
@@ -491,7 +491,9 @@ def create_app(
     async def loopback_security_middleware(request: Request, call_next: Any) -> Response:
         err = sec.check_host_and_origin(request)
         if err is not None:
-            return JSONResponse(status_code=403, content={"detail": err})
+            rejected = JSONResponse(status_code=403, content={"detail": err})
+            apply_security_headers(rejected.headers)
+            return rejected
         ctype = (request.headers.get("content-type") or "").lower()
         if request.method in ("POST", "PUT", "PATCH") and "multipart/form-data" in ctype:
             return JSONResponse(
@@ -502,8 +504,11 @@ def create_app(
                         "message": "Multipart uploads are not supported on JSON endpoints; submit JSON with csvText or xlsxBase64.",
                     }
                 },
+                headers=dict(SECURITY_HEADERS),
             )
-        return await call_next(request)
+        response = await call_next(request)
+        apply_security_headers(response.headers)
+        return response
 
     @app.get("/v1/health")
     def health(response: Response, vg_session: Optional[str] = Cookie(default=None)) -> Dict[str, Any]:
@@ -704,8 +709,8 @@ def create_app(
     ) -> Dict[str, Any]:
         sess = sec.require_session(vg_session, x_vg_csrf, ["coordinator", "administrator"])
         db = connect()
-        lot_id = f"lot-{secrets.token_hex(4)}"
-        mov_id = f"mov-{secrets.token_hex(4)}"
+        lot_id = f"lot-{secrets.token_hex(8)}"
+        mov_id = f"mov-{secrets.token_hex(8)}"
         now = utc_now_iso()
         try:
             with transaction(db, True):
@@ -735,7 +740,7 @@ def create_app(
         sess = sec.require_session(vg_session, x_vg_csrf, ["coordinator", "administrator"])
         db = connect()
         try:
-            test_id = f"qt-{secrets.token_hex(4)}"
+            test_id = f"qt-{secrets.token_hex(8)}"
             return post_quality_test_atomic(
                 db,
                 test_id=test_id,
@@ -794,7 +799,7 @@ def create_app(
         if req_dt > date.fromisoformat(state["decision_date"]):
             raise err_resp(422, "FUTURE_DATE_REJECTED", f"requestDateLocal '{payload.requestDateLocal}' exceeds trusted server date '{state['decision_date']}'")
         db = connect()
-        req_id = f"req-{secrets.token_hex(4)}"
+        req_id = f"req-{secrets.token_hex(8)}"
         now = utc_now_iso()
         try:
             with transaction(db, True):
@@ -830,7 +835,7 @@ def create_app(
     ) -> Dict[str, Any]:
         sess = sec.require_session(vg_session, x_vg_csrf, ["administrator"])
         db = connect()
-        pol_id = f"floor-{secrets.token_hex(4)}"
+        pol_id = f"floor-{secrets.token_hex(8)}"
         now = utc_now_iso()
         try:
             with transaction(db, True):
@@ -874,7 +879,7 @@ def create_app(
             ).encode("utf-8")
         ).hexdigest()
         db = connect()
-        mov_id = f"mov-adj-{secrets.token_hex(4)}"
+        mov_id = f"mov-adj-{secrets.token_hex(8)}"
         now = utc_now_iso()
         try:
             with transaction(db, True):
@@ -1223,8 +1228,8 @@ def create_app(
                         )
                     imported_count += 1
                     if tpl in ("LEGACY_LOT_CSV", "TPL-01"):
-                        lid = r.get("lotId") or f"lot-imp-{secrets.token_hex(4)}"
-                        mov_id = f"mov-imp-{secrets.token_hex(4)}"
+                        lid = r.get("lotId") or f"lot-imp-{secrets.token_hex(8)}"
+                        mov_id = f"mov-imp-{secrets.token_hex(8)}"
                         db.execute(
                             "INSERT INTO seed_lots VALUES (?,?,?,?,?,NULL,?,'UNTESTED',?,?,0,?);",
                             (
@@ -1244,7 +1249,7 @@ def create_app(
                             (mov_id, state["bank_id"], lid, payload.seasonId, r["grams"], mov_id, sess["actor_id"], r["receivedDate"], r["provenance"], now),
                         )
                     elif tpl == "TPL-04":
-                        tid = f"qt-imp-{secrets.token_hex(4)}"
+                        tid = f"qt-imp-{secrets.token_hex(8)}"
                         verdict = "PASSED" if (r["germinated"] / r["sampleSize"]) >= 0.75 else "FAILED"
                         db.execute(
                             "INSERT INTO quality_tests VALUES (?,?,?,?,?,?,?,NULL,NULL,0,0,?,?,NULL,?);",
@@ -1258,7 +1263,7 @@ def create_app(
                             (qid, state["bank_id"], r["seasonId"], r["varietyId"], r["farmerCode"], max_ord + 1, r["requestedGrams"], r["requestedDate"], now),
                         )
                     elif tpl == "TPL-06":
-                        mov_id = f"mov-loss-{secrets.token_hex(4)}"
+                        mov_id = f"mov-loss-{secrets.token_hex(8)}"
                         db.execute(
                             "INSERT INTO stock_movements VALUES (?,?,?,?,?,?,?,1,NULL,?,?,?,?,?);",
                             (mov_id, state["bank_id"], r["lotId"], payload.seasonId, "PHYSICAL_LOSS", -r["lossGrams"], mov_id, sess["actor_id"], r["adjustmentDate"], r["reasonText"], r["provenance"], now),

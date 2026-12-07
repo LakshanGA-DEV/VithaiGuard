@@ -1,6 +1,8 @@
 # VithaiGuard — Engineering Execution Checklist
 
-**Last updated:** 7 December 2026 · **Candidate:** v0.9.1 (`app/`) · **Release status:** HOLD
+**Last updated:** 7 December 2026 · **Candidate:** v0.9.2 (`app/`) · **Release status:** HOLD
+
+> **v0.9.2 update:** S1, S3, S4 and a new S7 are fixed (runtime tests pending on the owner Mac); SQL-injection guard test added; UI redesigned; README, LICENSE (MIT), SECURITY.md and `docs/PROJECT_EXPLAINED.md` added; `RELEASE_STATUS.md` and `ARTIFACTS.md` moved to `docs/release/`. Current verification: `docs/release/RELEASE_STATUS.md`. The rows below record the v0.9.1 audit.
 Update this file whenever work completes, so the next session can resume without re-reading the repository.
 
 Status words: **PASS** verified with evidence · **FAIL** · **BLOCKED** external dependency missing · **HOLD** needs a decision or further verification · **NOT RUN** no execution evidence.
@@ -21,7 +23,7 @@ Linux, Python 3.13.18, Node 22.23.5, global Playwright 1.63.0 (no browsers), glo
 | Frontend build and UI | Owner Mac: typecheck, 8/8 unit tests, build passed | No UI changes (cannot verify visually here) | High | Reported, not rerun |
 | Browser acceptance | Never executed against the compiled app | Harness fixed | Critical | **NOT RUN** |
 | Offline operation | Loopback-only, zero external URLs (historical audit) | None | High | Historical only |
-| Security | Static review | Findings S1–S6 recorded | High | See `SECURITY_REVIEW_v0.9.1.md` |
+| Security | Static review | Findings S1–S6 recorded | High | See `SECURITY_REVIEW.md` |
 | Tamil localisation | 244/244 keys; 25 terms flagged | None | Medium | Validator **PASS**; expert review **HOLD** |
 | Documentation | Registers conflict on C-numbers; some evidence missing | Reference inventory and conflicts recorded | Medium | Review |
 | Policy decisions | 26 pending | None (project lead's authority) | High | **HOLD** |
