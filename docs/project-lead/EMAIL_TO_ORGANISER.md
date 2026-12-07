@@ -7,7 +7,7 @@
 
 Dear RIDE 2027 Organising Team,
 
-I am Lakshan G A, a student of Artificial Intelligence and Machine Learning at [your college name]. I plan to submit an entry to RIDE 2027 and would be grateful if you could confirm a few details before I finalise it.
+I am Lakshan G A, a second-year student of Artificial Intelligence and Machine Learning at PSNA College of Engineering and Technology (PSNACET), Dindigul. I plan to submit an entry to RIDE 2027 and would be grateful if you could confirm a few details before I finalise it.
 
 **About the entry:** VithaiGuard is a free, offline, Tamil-first software tool for community seed banks. It keeps an exact seed ledger, estimates the risk of seed shortages over coming seasons, and proposes a fair, reserve-protecting way to share scarce seed, which a coordinator approves. It runs on one ordinary laptop without internet. It is currently a working prototype tested on synthetic data.
 
@@ -24,10 +24,10 @@ Thank you for your time. I look forward to your reply.
 
 Yours sincerely,
 Lakshan G A
-[College name, department, year]
-[Phone number]
-[Email address]
+B.E./B.Tech Artificial Intelligence and Machine Learning, 2nd year
+PSNA College of Engineering and Technology (PSNACET), Dindigul
+[Phone number — optional]
 
 ---
 
-**Before sending:** fill in the bracketed parts, check the address on the organiser's website, and send it from your own email account. Record the reply in `DECISIONS.md` (D01).
+**Before sending:** check your degree name (B.E. or B.Tech), add a phone number if you want to, confirm the address on the organiser's website, and send it from your own email account. Record the reply in `DECISIONS.md` (D01).

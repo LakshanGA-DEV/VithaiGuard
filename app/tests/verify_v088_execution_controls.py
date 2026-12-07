@@ -142,7 +142,7 @@ def test_sec02_hardening() -> None:
     assert codes == [200, 401], f"Expected [200, 401], got {codes}"
     assert len(sec3.sessions) == 1
 
-    # Default remains None (unactivated pending Project Lead approval)
+    # Library default stays None; the launcher CLI applies the approved 300 s default (D15).
     sec_def = SecurityManager()
     assert sec_def.launcher_token_ttl_seconds is None
 
@@ -154,6 +154,8 @@ def test_launcher_port_zero_and_cli() -> None:
     assert args.port == 0
     assert args.demo_profile == "m1-nonpacket-demo"
     assert args.launcher_token_ttl_seconds == 300.0
+    # D15 (7 Dec 2026): the launcher expires the single-use token after 300 s unless told otherwise.
+    assert parse_args([]).launcher_token_ttl_seconds == 300.0
 
 
 def test_c05_provenance_strict_verification() -> None:

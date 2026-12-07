@@ -7,7 +7,7 @@ VithaiGuard is a research prototype that runs on one computer and serves only th
 | Area | What the app does |
 |---|---|
 | Network exposure | Binds to loopback only and rejects requests whose `Host` or `Origin` is not `127.0.0.1` or `localhost` |
-| Sign-in | A single-use launcher token starts each session; there are no default passwords |
+| Sign-in | A single-use launcher token starts each session and expires after 5 minutes; there are no default passwords |
 | Credentials | PBKDF2-SHA256 with 100,000 iterations and a random salt, compared in constant time |
 | Sessions | `HttpOnly`, `SameSite=Strict` cookie plus an `X-VG-CSRF` header on every change |
 | Brute force | Unlocking a role is refused for 5 minutes after 10 wrong attempts |

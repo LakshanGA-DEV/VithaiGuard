@@ -1,3 +1,9 @@
+# Release decision — 7 December 2026
+
+The project lead accepted every recommendation in `docs/project-lead/DECISIONS.md`. Under **D31**, v0.9.3 is **authorized as a competition demo release on synthetic data only**; production use and real farmer data remain unauthorized (D26). Open items: the faculty review of the Wilson correction (D22/D23), the Tamil review (D28) and one seed-bank interview (D27). D15 (launcher token expires after 300 s) is implemented after the verified run below and needs one more owner-host run.
+
+---
+
 # Candidate status — v0.9.3 (current, verified on the owner Mac)
 
 **Owner Mac, 7 Dec 2026, commit `bd7ce2d` (manifest `14173fb90b7fcb649fa62a6a32d528ec2bcd3d18b845876ccdd72e05efceb8e0`, 227 entries): owner-host verdict `PASS`.**

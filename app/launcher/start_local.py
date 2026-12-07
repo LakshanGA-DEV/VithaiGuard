@@ -64,8 +64,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--launcher-token-ttl-seconds",
         type=float,
-        default=None,
-        help="Optional finite positive single-use launcher token lifetime in seconds (SEC-02 opt-in; default: None pending approval)",
+        default=300.0,
+        help="Lifetime of the single-use launcher token in seconds (SEC-02; default 300, approved by the project lead as D15 on 7 Dec 2026)",
     )
     return parser.parse_args(argv)
 
@@ -98,14 +98,16 @@ def main(argv: list[str] | None = None) -> int:
     eff_profile = app.state.vg["demo_profile"]
 
     print("=" * 72)
-    print("VithaiGuard v0.8.8 — Offline Localhost Synthetic Candidate")
+    print("VithaiGuard v0.9.3 — Offline Localhost Synthetic Candidate")
     print(f"  URL            : http://127.0.0.1:{port}")
     print(f"  Demo Profile   : {eff_profile}")
     print(f"  UI Mode        : {ui_mode}")
     print(f"  Data Directory : {data_dir}")
     print(f"  Backup Dir     : {backup_dir}")
     print(f"  Database       : {db_path}")
-    print(f"  Launcher Token : {token}  (single-use)")
+    ttl = app.state.vg["security"].launcher_token_ttl_seconds
+    expiry = f"expires in {int(ttl)} s; restart to get a new one" if ttl else "no expiry"
+    print(f"  Launcher Token : {token}  (single-use, {expiry})")
     print("  Press Ctrl+C for graceful shutdown.")
     print("=" * 72, flush=True)
 

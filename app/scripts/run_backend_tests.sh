@@ -32,6 +32,7 @@ SUITES=(
   "v090_owner_pipeline|python3 -m unittest tests/test_v090_owner_host_pipeline.py"
   "v091_math_properties|python3 -m unittest tests/test_v091_math_properties.py"
   "v092_security_hardening|python3 -m unittest -v tests/test_v092_security_hardening.py"
+  "v088_execution_controls|python3 tests/verify_v088_execution_controls.py"
   "localization|python3 localization/validate_translations.py"
 )
 

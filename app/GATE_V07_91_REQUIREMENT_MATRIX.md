@@ -38,16 +38,16 @@ Candidate identity: **VithaiGuard `0.8.7-synthetic-candidate`** (continuing from
 | 31 | `IA-L03` | product | Host and Origin | **PASS** | `evidence/SECURITY_HARDENING_PROOF.json` (11/11), `evidence/V071_AUDIT_CLOSURE_RESULTS.json` (P05) |
 | 32 | `IA-L04` | product | Sample validation | **PASS** | `evidence/INTEGRATED_APP_VERIFICATION.json`, `evidence/INDEPENDENT_PRODUCT_CLOSURE_GATE_v1_0.json` |
 | 33 | `IA-L05` | product | Loan immutability | **PASS** | `evidence/OA_G01_G11_INDIVIDUAL_REPORT.json` (11/11), `evidence/INTEGRATED_APP_VERIFICATION.json` |
-| 34 | `C01` | product | API routes | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 35 | `C02` | product | Reserve policy | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 36 | `C03` | product | Eligibility | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 37 | `C04` | product | Local authentication | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 38 | `C05` | product | Quality-accepted repayment | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md`; ordinary `/v1/returns` fail-closed 422; isolated proof in `tests/test_experimental_ia07_ia08.py` |
-| 39 | `C06` | product | Approve-and-apply | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 40 | `C07` | product | Synthetic isolation | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 41 | `C08` | product | Explanations | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 42 | `C09` | product | Exact allocation | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
-| 43 | `C10` | product | Versioned snapshot | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 34 | `C01` | product | API routes | **DECIDED_2026-12-07** (`D01/D13`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 35 | `C02` | product | Reserve policy | **DECIDED_2026-12-07** (`D03`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 36 | `C03` | product | Eligibility | **DECIDED_2026-12-07** (`D06`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 37 | `C04` | product | Local authentication | **DECIDED_2026-12-07** (`D07/D16`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 38 | `C05` | product | Quality-accepted repayment | **DECIDED_2026-12-07** (`D04`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md`; ordinary `/v1/returns` fail-closed 422; isolated proof in `tests/test_experimental_ia07_ia08.py` |
+| 39 | `C06` | product | Approve-and-apply | **DECIDED_2026-12-07** (`D09/D12`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 40 | `C07` | product | Synthetic isolation | **DECIDED_2026-12-07** (`D14/D26`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 41 | `C08` | product | Explanations | **DECIDED_2026-12-07** (`D08/D11`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 42 | `C09` | product | Exact allocation | **DECIDED_2026-12-07** (`D10/D16`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
+| 43 | `C10` | product | Versioned snapshot | **DECIDED_2026-12-07** (`D28/D29`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` & `DECISION_REGISTER.md` |
 | 44 | `MATH-01` | product | Engine lineage | **PASS** | `engine/bridge_v04/` (`56/56` manifest, `57/57` byte-identical files, `64/64` unittest) |
 | 45 | `MATH-02` | product | M1 simulation | **PARTIAL_WILSON_PROPOSAL_PENDING_APPROVAL** | Pinned Astra `1.0.0-review` untouched (`60/75` Wilson boundary baseline; non-packet demo M1 `200` & default `422` in `evidence/V082_FRONTEND_DEMO_CLOSURE.json` & `evidence/V083_CLI_LAUNCHER_DELIVERY.json`); separately versioned `proposals/VithaiGuard_Astra_Wilson_Correction_Proposal_v1.0.1-proposed/` verified `75/75` Wilson + `18/18` actual original Astra `tests/run.py` (independent review) + isolated prototype checks pending Astra/Project Lead approval |
 | 46 | `MATH-03` | product | M2 allocation | **PASS** | `engine/bridge_v04/` (`56/56` manifest, `64/64` unittest) & `evidence/HTTP_ACCEPTANCE_RESULTS.json` |
@@ -68,11 +68,11 @@ Candidate identity: **VithaiGuard `0.8.7-synthetic-candidate`** (continuing from
 | 61 | `IMP-02` | product | Exact normalization | **PASS** | `evidence/V081_INTEGRATION_CLOSURE.json` (IMP-08, DATE-01/DATE-02) |
 | 62 | `IMP-03` | product | Import transaction | **PASS** | `evidence/V071_AUDIT_CLOSURE_RESULTS.json` (P01), `evidence/INDEPENDENT_PRODUCT_CLOSURE_GATE_v1_0.json` |
 | 63 | `IMP-04` | product | Archive and export safety | **PASS** | `evidence/INTEGRATED_APP_VERIFICATION.json`, `evidence/V071_AUDIT_CLOSURE_RESULTS.json` (P03) |
-| 64 | `DB-01` | product | Backup snapshot | **PENDING_PROJECT_LEAD_DECISION** | Technical verification PASS (`evidence/V081_INTEGRATION_CLOSURE.json` REC-03, `evidence/ADVANCED_RECOVERY_RESULTS.json` 7/7); encryption/key policy pending Project Lead |
-| 65 | `DB-02` | product | Actual restore | **PENDING_PROJECT_LEAD_DECISION** | Technical verification PASS (`evidence/ADVANCED_RECOVERY_RESULTS.json` 7/7); production policy pending Project Lead |
-| 66 | `DB-03` | product | Restore failures | **PENDING_PROJECT_LEAD_DECISION** | Technical verification PASS (`evidence/ADVANCED_RECOVERY_RESULTS.json` 7/7); production policy pending Project Lead |
-| 67 | `DB-04` | product | Migration | **PENDING_PROJECT_LEAD_DECISION** | Technical verification PASS (`evidence/OA_V06_COMPLETION_VERIFICATION.json`); `0.2.2-candidate-oa-g01` adoption pending Project Lead |
-| 68 | `DB-05` | product | Encryption | **PENDING_PROJECT_LEAD_DECISION** | Unencrypted synthetic backups explicitly labeled; key management pending Project Lead (`SEMANTIC_DECISION_REGISTER.md`) |
+| 64 | `DB-01` | product | Backup snapshot | **DECIDED_2026-12-07** (`D18`, `docs/project-lead/DECISIONS.md`) | Technical verification PASS (`evidence/V081_INTEGRATION_CLOSURE.json` REC-03, `evidence/ADVANCED_RECOVERY_RESULTS.json` 7/7); encryption/key policy pending Project Lead |
+| 65 | `DB-02` | product | Actual restore | **DECIDED_2026-12-07** (`D19`, `docs/project-lead/DECISIONS.md`) | Technical verification PASS (`evidence/ADVANCED_RECOVERY_RESULTS.json` 7/7); production policy pending Project Lead |
+| 66 | `DB-03` | product | Restore failures | **DECIDED_2026-12-07** (`D20`, `docs/project-lead/DECISIONS.md`) | Technical verification PASS (`evidence/ADVANCED_RECOVERY_RESULTS.json` 7/7); production policy pending Project Lead |
+| 67 | `DB-04` | product | Migration | **DECIDED_2026-12-07** (`D21`, `docs/project-lead/DECISIONS.md`) | Technical verification PASS (`evidence/OA_V06_COMPLETION_VERIFICATION.json`); `0.2.2-candidate-oa-g01` adoption pending Project Lead |
+| 68 | `DB-05` | product | Encryption | **DECIDED_2026-12-07** (`D17`, `docs/project-lead/DECISIONS.md`) | Unencrypted synthetic backups explicitly labeled; key management pending Project Lead (`SEMANTIC_DECISION_REGISTER.md`) |
 | 69 | `UI-01` | product | React build | **BLOCKED_OFFLINE_SANDBOX_READY_FOR_HOST** | `evidence/FRONTEND_BUILD_STATUS.json`, `evidence/SANDBOX_FRONTEND_BUILD_BLOCKER.log`; `dist_react` vs `static_fallback` cleanly separated; zero fabricated lockfile or dist |
 | 70 | `UI-02` | product | Five workspaces | **PASS** | `frontend/src/App.tsx`, `evidence/BROWSER_ACCEPTANCE_RESULTS.json` (10 PASS / 1 SKIP) |
 | 71 | `UI-03` | product | Browser transaction | **BLOCKED_SANDBOX_POLICY_READY_FOR_HOST** | `frontend/e2e/playwright_acceptance.spec.ts` (16 independent compiled-React cases with committed-state & restart assertions + `scripts/owner_host_frontend_verify.sh`); `evidence/BROWSER_ACCEPTANCE_RESULTS.json` (10 live TCP PASS, 1 Chromium URLBlocklist SKIP) |
@@ -85,17 +85,17 @@ Candidate identity: **VithaiGuard `0.8.7-synthetic-candidate`** (continuing from
 | 78 | `REL-04` | product | Dependency and license | **PASS** | `THIRD_PARTY_LICENSES.md` (`openpyxl`, exact Noto Sans Tamil OFL paths, direct/transitive Python & npm inventory guidance) |
 | 79 | `REL-05` | product | Performance | **PASS** | `evidence/PERFORMANCE_BENCHMARKS.json` (peak 1.3 MiB, startup 105.69 ms, M2 draft 104.46 ms, audit verify 10.53 ms) |
 | 80 | `REL-06` | product | Acceptance review | **PASS** | All independent probes (`54/54` Closure, `30/30` Adjustments, `5/5` Restart, `6/6` Approval Race) and 14 maintained suites passing with honest remaining host/policy blockers |
-| 81 | `P-FAIR` | product | Cumulative fairness | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md`; fail-closed in production routes; isolated proof in `tests/test_experimental_ia07_ia08.py` |
-| 82 | `P-TERMS` | product | Fractional repayment | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` |
-| 83 | `P-WINDOW` | product | Planting window | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` |
-| 84 | `P-KEY` | product | Backup key management | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` |
-| 85 | `P-MIGRATION` | product | Failed-harvest schema adoption | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` |
-| 86 | `P-FREEZE` | product | Master freeze | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` |
-| 87 | `EXT-01` | product | Scientific holdout | **PENDING_PROJECT_LEAD_DECISION** | Reserved holdout seeds `1000`–`1099` strictly untouched (`SEMANTIC_DECISION_REGISTER.md`) |
-| 88 | `EXT-02` | product | Coordinator validation | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` (zero external outreach) |
-| 89 | `EXT-03` | product | Competition eligibility | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` |
-| 90 | `EXT-04` | product | Field data and claims | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` (isolated synthetic candidate only) |
-| 91 | `EXT-05` | product | Release authorization | **PENDING_PROJECT_LEAD_DECISION** | `SEMANTIC_DECISION_REGISTER.md` (Project Lead retains sole authority) |
+| 81 | `P-FAIR` | product | Cumulative fairness | **DECIDED_2026-12-07** (`D09`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md`; fail-closed in production routes; isolated proof in `tests/test_experimental_ia07_ia08.py` |
+| 82 | `P-TERMS` | product | Fractional repayment | **DECIDED_2026-12-07** (`D05`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` |
+| 83 | `P-WINDOW` | product | Planting window | **DECIDED_2026-12-07** (`D14`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` |
+| 84 | `P-KEY` | product | Backup key management | **DECIDED_2026-12-07** (`D17`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` |
+| 85 | `P-MIGRATION` | product | Failed-harvest schema adoption | **DECIDED_2026-12-07** (`D21`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` |
+| 86 | `P-FREEZE` | product | Master freeze | **DECIDED_2026-12-07** (`D30`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` |
+| 87 | `EXT-01` | product | Scientific holdout | **DECIDED_2026-12-07** (`D25`, `docs/project-lead/DECISIONS.md`) | Reserved holdout seeds `1000`–`1099` strictly untouched (`SEMANTIC_DECISION_REGISTER.md`) |
+| 88 | `EXT-02` | product | Coordinator validation | **DECIDED_2026-12-07** (`D27`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` (zero external outreach) |
+| 89 | `EXT-03` | product | Competition eligibility | **DECIDED_2026-12-07** (`D02`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` |
+| 90 | `EXT-04` | product | Field data and claims | **DECIDED_2026-12-07** (`D26`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` (isolated synthetic candidate only) |
+| 91 | `EXT-05` | product | Release authorization | **DECIDED_2026-12-07** (`D31`, `docs/project-lead/DECISIONS.md`) | `SEMANTIC_DECISION_REGISTER.md` (Project Lead retains sole authority) |
 
 ## Summary Counts (91 Total)
 
@@ -106,4 +106,5 @@ Candidate identity: **VithaiGuard `0.8.7-synthetic-candidate`** (continuing from
 - **BLOCKED_SANDBOX_POLICY_READY_FOR_HOST**: 1 (`UI-03`)
 - **EXTERNAL_PLATFORM_VERIFICATION_REQUIRED**: 1 (`REL-03`)
 - **ISOLATED_SYNTHETIC_PASS_PROD_BLOCKED**: 3 (`IA-07`, `IA-08`, `OA-G07`)
-- **PENDING_PROJECT_LEAD_DECISION**: 26 (`C01–C10`, `DB-01–DB-05`, `P-FAIR`, `P-TERMS`, `P-WINDOW`, `P-KEY`, `P-MIGRATION`, `P-FREEZE`, `EXT-01–EXT-05`)
+- **DECIDED_2026-12-07**: 26 (`C01–C10`, `DB-01–DB-05`, `P-FAIR`, `P-TERMS`, `P-WINDOW`, `P-KEY`, `P-MIGRATION`, `P-FREEZE`, `EXT-01–EXT-05`) — project lead accepted every recommendation in `docs/project-lead/DECISIONS.md`. Several decisions keep a feature off until a named condition is met (for example D04, D09, D16, D17, D21).
+- **PENDING_PROJECT_LEAD_DECISION**: 0
