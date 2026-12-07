@@ -380,7 +380,12 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
         const serverResp = await route.fetch();
         expect(serverResp.status()).toBe(201);
         originalCommittedReceipt = (await serverResp.json()) as Record<string, any>;
-        await route.abort("failed");
+        // Drop the committed response. Playwright can report the route as already handled when the
+        // browser has given up on the request first; the response is lost either way, and the banner
+        // assertions below still prove the app treated it as ambiguous. Any other error is re-thrown.
+        await route.abort("failed").catch((err: unknown) => {
+          if (!String(err).includes("Route is already handled")) throw err;
+        });
       } else {
         await route.continue();
       }
@@ -571,7 +576,8 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
       0
     );
     expect(expectedIssuedTotal).toBeGreaterThan(0);
-    expect(Number(draft.result.totalRecommendedGrams)).toBe(expectedIssuedTotal);
+    // The allocation output schema keeps aggregate totals under result.metrics.
+    expect(Number(draft.result.metrics.totalRecommendedGrams)).toBe(expectedIssuedTotal);
     const eligibleBefore = beforeSnap.lots
       .filter((l: any) => l.variety_id === "var-1" && l.distribution_eligibility === "ELIGIBLE")
       .reduce((s: number, l: any) => s + Number(l.eligible_unreserved_grams ?? 0), 0);

@@ -1,6 +1,6 @@
 # Candidate status — v0.9.2 (current)
 
-Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `38f8ac8b38620fde545ef82d050778f56a79ce12db2c09c112f9356fc13ed4ab` (226 entries).
+Release authorization remains on **HOLD**. v0.9.2 adds security hardening, a redesigned interface, demo-screenshot capture, helper scripts and repository documentation; see `app/CHANGELOG.md`. Source manifest SHA-256 `95aef038fe29e89d28b8106ad31e376071b9b9e59dbdd0d44876bb2bc0fe3814` (226 entries).
 
 Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages unavailable):
 
@@ -16,6 +16,8 @@ Checked on 2026-12-07 in the Linux review environment (FastAPI and npm packages 
 | Fallback UI script | `node --check` passes |
 | Changed TypeScript files | Syntax check passes; full typecheck needs the owner Mac |
 | UI design preview | Rendered in Chrome from the real stylesheet (`docs/screenshots/design_preview_*.png`) |
+
+Owner Mac, 7 Dec 2026, **v0.9.2** (`2f1567c`): on the current dependencies, browser tests 01–04 PASS and test 05 hit a Playwright timing race. The audit-gated upgrade run (FastAPI 0.165.2, Starlette 1.10.0, Uvicorn 0.55.0, Pydantic 2.14.4, httpx 0.29.0, Vite 8.4.1, Vitest 5.1.2, @vitejs/plugin-react 6.3.1) gave **pip-audit clean, npm audit clean (0 vulnerabilities), backend 18/18, typecheck, Vitest 8/8, build, live asset check, browser tests 01–06 PASS**. Test 07 then failed on a wrong field path in the test (`result.totalRecommendedGrams` instead of `result.metrics.totalRecommendedGrams`; the app returned the correct 6,000 g). Both test issues are fixed; tests 08–12 and the second profile have not run yet.
 
 Owner Mac, 7 Dec 2026, **v0.9.2** (`82d3c84`): backend suites **17/18 PASS**. Owner-host pipeline: manifest 226/226, `npm ci`, typecheck, Vitest 8/8, Vite build and the live asset byte check **PASS**; browser tests 01–02 **PASS**, test 03 **FAIL** (it read the page before the Tamil dictionary had loaded; the test now waits up to 10 s), tests 04–12 did not run. The remaining backend failure is the Selenium probe in `test_browser_acceptance.py`, which needs Linux-only binaries; it now skips with a stated reason, and the Playwright suite covers real-browser rendering.
 
