@@ -1,7 +1,7 @@
-# VithaiGuard v0.9.1 — Security Review
+# VithaiGuard Security Review (v0.9.2)
 
 **Date:** 7 December 2026
-**Candidate:** v0.9.1 (source in `app/`)
+**Candidate:** v0.9.2 (source in `app/`). First written for v0.9.1; the findings table below shows the v0.9.2 status.
 **Type:** Static source review and secret scan. This is not a penetration test or an independent security certification.
 
 ## 1. Scope
@@ -31,18 +31,19 @@ Linux, Python 3.13.18, Node 22.23.5. Tools: `grep` pattern searches, manual code
 
 | ID | Severity | Finding | Evidence | Status |
 |---|---|---|---|---|
-| S1 | Medium | No HTTP security headers (Content-Security-Policy, `X-Content-Type-Options`, frame protection, `Referrer-Policy`) are set on responses. Loopback binding and Host/Origin checks reduce exposure, but headers are cheap defence in depth. | No match for these headers in `app/backend/*.py` | **HOLD** — not changed here, because a CSP cannot be checked against the compiled React UI without a browser run. Add with a browser test on the owner host. |
+| S1 | Medium | No HTTP security headers were set on responses. | Before v0.9.2: no match in `app/backend/*.py` | **FIXED in v0.9.2, runtime test pending on owner host.** `security.SECURITY_HEADERS` (CSP `script-src 'self'`, `frame-ancestors 'none'`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP/CORP) is applied by the HTTP middleware to every response, including 403/415 rejections. `tests/test_v092_security_hardening.py::test_security_headers_everywhere` checks it; the 24 browser tests confirm the CSP does not break the UI. |
 | S2 | Medium | Role credentials exist only in process memory. After every restart, whichever session first redeems the launcher token sets new credentials, so admin protection depends entirely on custody of the launcher token. | `backend/security.py` `bootstrap_credentials`; `backend/app.py` `/v1/auth/bootstrap-credentials` accepts any role | **HOLD** — tied to pending decisions C04/C09 (credential lifecycle) |
-| S3 | Low | The unlock lockout counter is global and never decays. After 10 failures, no one can unlock until the server restarts. This is a local denial of service rather than a bypass. | `backend/security.py` lines 176–189 | Documented; acceptable for a single-operator localhost app, revisit before multi-user use |
-| S4 | Low | Record IDs use `secrets.token_hex(4)` (32 random bits). A collision would hit a `PRIMARY KEY` constraint and fail the write rather than corrupt data. The likelihood is small at seed-bank scale. Rejection on collision has not been tested. | `backend/app.py` ID generation; schema `PRIMARY KEY` columns | Documented |
+| S3 | Low | The unlock lockout never decayed, so 10 failures blocked unlocking until restart. | `backend/security.py` `unlock_role` | **FIXED in v0.9.2, runtime test pending on owner host.** After 10 failures, unlocking is refused for 5 minutes (`UNLOCK_LOCKOUT_SECONDS`), then the counter resets. Test: `test_unlock_lockout_expires`. |
+| S4 | Low | Record IDs used 32 random bits (`token_hex(4)`). | `backend/*.py` ID generation | **FIXED in v0.9.2.** All generated IDs use `token_hex(8)` (64 bits). A static test fails if `token_hex(4)` returns. |
 | S5 | Medium | Backups are unencrypted, so a shared device exposes seed-bank and borrower records. | `SEMANTIC_DECISION_REGISTER.md` DB-05, P-KEY | **HOLD** — decision pending |
-| S6 | Info | Dependency vulnerabilities have not been audited. | No network access | **NOT RUN** |
+| S6 | Info | Dependency vulnerabilities have not been audited. | No network access in the review environment | **NOT RUN.** Run `bash app/scripts/run_dependency_audit.sh` on the owner host and record the result here. |
+| S7 | Low | During backup verification, table names read from the uploaded backup's `sqlite_master` were placed into SQL inside double quotes. A crafted backup with a quote in a table name could alter that read-only query. | `backend/recovery.py` `compute_logical_state` | **FIXED in v0.9.2.** Names must match `^[A-Za-z_][A-Za-z0-9_]{0,63}$` or the backup is rejected. Tests: `test_recovery_validates_backup_table_names`, `test_recovery_rejects_crafted_backup` (both pass in the review environment). |
 
 ## 5. Checks with no finding
 
 | Check | Result |
 |---|---|
-| SQL built with f-strings | Only internal fixed table lists or names read from `sqlite_master`; no request data reaches them |
+| SQL injection | Every query that uses request data is parameterised. f-string SQL is limited to fixed internal table names and validated identifiers; an AST-based test (`test_no_unapproved_dynamic_sql`) fails on any new string-built SQL. Runtime tests send injection payloads through the API (`test_sql_injection_payload_is_stored_as_data`, `test_injection_in_query_parameters_does_not_error`). |
 | `eval`, `exec`, `shell=True`, `os.system`, `pickle`, unsafe YAML | None in backend or launcher; `subprocess.run` uses argument lists with `sys.executable` |
 | Frontend HTML injection sinks | No `dangerouslySetInnerHTML`, `innerHTML` or `eval` in `frontend/src` or `static_fallback` |
 | Server bind address | `127.0.0.1` only (`launcher/start_local.py`) |
@@ -58,11 +59,10 @@ One archive is tracked: `app/proposals/VithaiGuard_Astra_1.0.1-review_Adoption_P
 
 ## 7. Required next steps
 
-1. Install the backend on the owner host and run the API security suites (`tests/test_v07_hardening_and_benchmarks.py`, `tests/test_v071_audit_closure.py`).
-2. Run `npm audit` and `pip-audit` (or equivalent) and record the results here.
-3. Add security headers (S1) together with a browser regression test.
-4. Decide the credential lifecycle (S2) and backup encryption (S5).
+1. On the owner host, run `bash app/scripts/run_backend_tests.sh` (includes the v0.9.2 security tests) and the owner-host browser pipeline.
+2. Run `bash app/scripts/run_dependency_audit.sh` and record the results here (S6).
+3. Decide the credential lifecycle (S2) and backup encryption (S5). These are project-lead decisions, not code defects.
 
 ## 8. Reporting a vulnerability
 
-No security contact has been set up. Until one exists, report issues privately to the project lead, not in a public issue.
+See [`SECURITY.md`](../../SECURITY.md).

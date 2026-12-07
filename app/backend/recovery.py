@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import secrets
 import shutil
 import sqlite3
@@ -38,6 +39,16 @@ def _typed_cell(val: Any) -> Any:
     return ["text", str(val)]
 
 
+_SAFE_IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
+
+
+def _safe_identifier(name: str) -> str:
+    """Table names come from an uploaded backup's sqlite_master, so treat them as untrusted."""
+    if not isinstance(name, str) or not _SAFE_IDENTIFIER.match(name):
+        raise ValueError("Backup contains a table name that is not a plain SQL identifier")
+    return name
+
+
 def compute_logical_state(db_path: Path) -> Dict[str, Any]:
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
@@ -68,6 +79,7 @@ def compute_logical_state(db_path: Path) -> Dict[str, Any]:
         h_rows.update(f"SCHEMA:{schema_hash}\n".encode("utf-8"))
         table_row_counts: Dict[str, int] = {}
         for tbl in tables:
+            tbl = _safe_identifier(tbl)
             cols = [r[1] for r in conn.execute(f'PRAGMA table_info("{tbl}");').fetchall()]
             rows = conn.execute(f'SELECT * FROM "{tbl}";').fetchall()
             table_row_counts[tbl] = len(rows)

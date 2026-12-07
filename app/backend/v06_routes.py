@@ -120,7 +120,7 @@ def register_v06_routes(
         sess = sec.require_session(vg_session, x_vg_csrf, ["coordinator", "administrator"])
         db = connect()
         try:
-            res_id = f"res-{secrets.token_hex(4)}"
+            res_id = f"res-{secrets.token_hex(8)}"
             return _wrap_domain(
                 lambda: create_regeneration_reservation_atomic(
                     db,

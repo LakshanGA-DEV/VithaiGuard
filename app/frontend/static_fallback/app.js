@@ -125,10 +125,10 @@
       const wp = Math.round((Number(l.physical_mass_grams || 0) / maxV) * 320);
       const we = Math.round((Number(l.eligible_unreserved_grams || 0) / maxV) * 320);
       svg.append(
-        svgEl("text", { x: 0, y: y + 12, "font-size": 12, fill: "#1C2620" }, l.lot_code),
-        svgEl("rect", { x: 110, y, width: wp, height: 14, rx: 3, fill: "#C9D8CC" }),
-        svgEl("rect", { x: 110, y, width: we, height: 14, rx: 3, fill: "#245433" }),
-        svgEl("text", { x: 118 + wp, y: y + 12, "font-size": 11, fill: "#4A5950" }, `${fmtG(l.eligible_unreserved_grams)} / ${fmtG(l.physical_mass_grams)}`)
+        svgEl("text", { x: 0, y: y + 12, "font-size": 12, fill: "#eaf6f0" }, l.lot_code),
+        svgEl("rect", { x: 110, y, width: wp, height: 14, rx: 3, fill: "#1f3a30" }),
+        svgEl("rect", { x: 110, y, width: we, height: 14, rx: 3, fill: "#34d399" }),
+        svgEl("text", { x: 118 + wp, y: y + 12, "font-size": 11, fill: "#a9c4b8" }, `${fmtG(l.eligible_unreserved_grams)} / ${fmtG(l.physical_mass_grams)}`)
       );
     });
     chartWrap.replaceChildren(svg);

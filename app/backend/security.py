@@ -20,6 +20,35 @@ from urllib.parse import urlparse
 from fastapi import HTTPException, Request
 
 
+# Defence-in-depth response headers (S1). Every frontend request is same-origin,
+# so scripts, fonts and API calls are limited to 'self'. Inline style attributes
+# stay allowed because the UI sets a few layout styles inline.
+SECURITY_HEADERS: Dict[str, str] = {
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+        "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    ),
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+}
+
+# Unlock brute-force protection (S3): after this many failures, unlocking is
+# refused for UNLOCK_LOCKOUT_SECONDS, then the counter resets.
+UNLOCK_MAX_FAILURES = 10
+UNLOCK_LOCKOUT_SECONDS = 300.0
+
+
+def apply_security_headers(headers: Any) -> None:
+    for name, value in SECURITY_HEADERS.items():
+        if name not in headers:
+            headers[name] = value
+
+
 def hash_credential(secret_text: str, salt_hex: str) -> str:
     dk = hashlib.pbkdf2_hmac("sha256", secret_text.encode("utf-8"), bytes.fromhex(salt_hex), 100_000)
     return dk.hex()
@@ -58,6 +87,7 @@ class SecurityManager:
         )
         self.sessions: Dict[str, Dict[str, Any]] = {}
         self.failed_attempts: int = 0
+        self._lockout_until_mono: float = 0.0
 
     def has_credentials_configured(self) -> bool:
         return self._coord_hash is not None and self._admin_hash is not None
@@ -173,7 +203,11 @@ class SecurityManager:
                 status_code=412,
                 detail={"errorCode": "CREDENTIALS_NOT_INITIALIZED", "message": "Local role credentials have not been bootstrapped"},
             )
-        if self.failed_attempts >= 10:
+        now = time.monotonic()
+        if self.failed_attempts >= UNLOCK_MAX_FAILURES and now >= self._lockout_until_mono:
+            # Lockout window has expired: allow a fresh set of attempts.
+            self.failed_attempts = 0
+        if self.failed_attempts >= UNLOCK_MAX_FAILURES:
             raise HTTPException(
                 status_code=429,
                 detail={"errorCode": "UNLOCK_LOCKED_OUT", "message": "Too many failed unlock attempts"},
@@ -182,6 +216,8 @@ class SecurityManager:
         cand = hash_credential(credential, self.salt)
         if not expected or not hmac.compare_digest(cand, expected):
             self.failed_attempts += 1
+            if self.failed_attempts >= UNLOCK_MAX_FAILURES:
+                self._lockout_until_mono = now + UNLOCK_LOCKOUT_SECONDS
             raise HTTPException(
                 status_code=403,
                 detail={"errorCode": "INVALID_CREDENTIAL", "message": "Invalid role credential"},

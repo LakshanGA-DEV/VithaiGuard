@@ -125,6 +125,14 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
 
   test.afterEach(async ({}, testInfo) => {
     expect(externalUrls, `Forbidden external network traffic detected: ${externalUrls.join(", ")}`).toEqual([]);
+    // Opt-in demo screenshots for the README: set VG_DEMO_SCREENSHOTS_DIR to a folder.
+    // Taken only after a test passes, so every image shows a verified state on synthetic demo data.
+    const demoDir = process.env.VG_DEMO_SCREENSHOTS_DIR;
+    if (demoDir && testInfo.status === "passed" && sharedPage && !sharedPage.isClosed()) {
+      fs.mkdirSync(demoDir, { recursive: true });
+      const demoName = `${EXPECT_PROFILE}_${testInfo.title.slice(0, 2)}_${testInfo.title.slice(4).replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 40)}.png`;
+      await sharedPage.screenshot({ path: path.join(demoDir, demoName), fullPage: true }).catch(() => {});
+    }
     if (testInfo.status !== "passed" && sharedPage && !sharedPage.isClosed()) {
       const shotPath = path.join(ARTIFACT_DIR, `fail_${testInfo.title.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 60)}.png`);
       await sharedPage.screenshot({ path: shotPath, fullPage: true }).catch(() => {});

@@ -1,5 +1,19 @@
 # VithaiGuard Changelog
 
+## v0.9.2 — Security Hardening, Interface Redesign and Repository Presentation (7 December 2026)
+Built from v0.9.1 (commit `e07cc62`). Ledger semantics, mathematical authority (Astra `1.0.0-review`, Bridge v0.4 files unchanged) and policy state are unchanged.
+- **Security headers (S1):** `security.SECURITY_HEADERS` (Content-Security-Policy with `script-src 'self'` and `frame-ancestors 'none'`, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, COOP, CORP) is applied by the HTTP middleware to every response, including 403 Host/Origin and 415 rejections.
+- **Unlock lockout window (S3):** after 10 failed unlocks, unlocking is refused for 300 s and the counter then resets, instead of blocking until restart.
+- **64-bit record IDs (S4):** every `secrets.token_hex(4)` ID in `backend/` is now `token_hex(8)`.
+- **Backup identifier validation (S7):** `recovery.compute_logical_state` rejects backups whose table names are not plain SQL identifiers before they reach SQL.
+- **Security tests (`tests/test_v092_security_hardening.py`, new):** AST-based guard against string-built SQL, 64-bit ID check, identifier validation and crafted-backup rejection (4/4 PASS in the review environment); runtime tests for headers, SQL-injection payloads through the API, query-parameter injection and lockout expiry (skip without FastAPI; run on the owner host).
+- **Interface redesign:** new "Aurora Seed" theme (`frontend/src/styles/theme.css`, copied to `static_fallback/styles.css`). Fixes previously unstyled classes (`dialog-backdrop`, `dialog-box`, `explanation-box`, `kpi-value`, `badge-*`), so the approval dialog is now a real modal. Dashboard chart colours updated for the dark theme in both UIs. No markup, selectors or test identities changed.
+- **Demo screenshots:** the Playwright spec (both mirrored copies) saves a full-page screenshot after each passing test when `VG_DEMO_SCREENSHOTS_DIR` is set; off by default.
+- **Scripts:** `scripts/run_backend_tests.sh` (all Python suites, one PASS/FAIL line each, logs outside the repo) and `scripts/run_dependency_audit.sh` (npm audit and pip-audit inside the active virtual environment).
+- **Owner-host pipeline:** the live asset check now requests `/static/...` paths (fix for the HTTP 404 seen on the owner Mac); the manifest verifier also accepts the v0.9.1 evidence zip left by earlier runs.
+- **Version labels:** frontend package and lockfile root `0.9.2`; scripts name `VithaiGuard_v0.9.2_Owner_Host_Evidence_Sanitized.zip` and attempt IDs `vg-v092-…`.
+- **Manifest:** `SHA256SUMS.txt` regenerated; the v0.9.1 manifest is kept at `evidence/manifests/SHA256SUMS_v0.9.1.txt`.
+
 ## v0.9.1 — Owner-Host Test Harness Hotfix (7 December 2026)
 Built from v0.9.0 (archive SHA-256 `adebf097b6fb6ccdf15be3117612d888bac6e2617320727240d27e80426e2f35`). No application behaviour, database semantics, mathematical authority or policy state changed.
 - **Playwright ESM path fix (`frontend/e2e/playwright_acceptance.spec.ts`, mirrored in `tests/playwright_acceptance.spec.ts`):** `frontend/package.json` declares `"type": "module"`, so CommonJS `__dirname` is undefined and the spec failed to load (owner Mac, 7 Dec 2026). The directory is now derived from `import.meta.url` with `fileURLToPath`. Test identities, order, assertions and fixtures are unchanged. Discovery verified: 12/12 tests in each of the `default` and `m1-nonpacket-demo` profiles, matching all 12 mandatory titles in `scripts/owner_host_frontend_verify.sh`.
