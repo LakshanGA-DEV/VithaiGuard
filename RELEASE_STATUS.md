@@ -1,6 +1,25 @@
-# Candidate status — v0.9.0 (current)
+# Candidate status — v0.9.1 (current)
 
-Release authorization remains on **HOLD**.
+Release authorization remains on **HOLD**. v0.9.1 changes only the test harness, adds engine property tests and updates version labels; see `app/CHANGELOG.md`.
+
+Checked on 2026-12-07 (Linux; FastAPI and npm packages unavailable):
+
+| Verification | Result |
+|---|---|
+| Source manifest | 221/221 |
+| Bridge manifest | 56/56 |
+| Bridge unit tests | 64/64 |
+| Engine property checks (new) | 4/4, 650 optimality comparisons |
+| Owner-host pipeline tests | 7/7 |
+| Localization validation | Pass, 25 terms flagged `[VERIFY]` |
+| Playwright discovery | 12/12 per profile (24 total); not executed |
+| Vitest, Vite build, 14 backend suites, browser tests | NOT RUN |
+
+Full matrix: `docs/engineering/EXECUTION_CHECKLIST.md`.
+
+---
+
+# Historical status — v0.9.0
 
 Checked on 2026-12-07 (Linux, FastAPI not installed):
 
