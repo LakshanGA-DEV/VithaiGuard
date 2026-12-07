@@ -22,14 +22,17 @@ import { execFileSync, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   startManagedServer as launchManagedServer,
   stopManagedServer,
   sanitizeLogs as sanitizeLauncherLogs,
 } from "./managedLauncher.mjs";
 
-const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const FIXTURE_DIR = path.resolve(__dirname, "fixtures");
+// frontend/package.json declares "type": "module", so CommonJS __dirname is undefined here.
+const E2E_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(E2E_DIR, "..", "..");
+const FIXTURE_DIR = path.resolve(E2E_DIR, "fixtures");
 const EXPECT_PROFILE = process.env.VG_EXPECT_PROFILE ?? "default";
 const MANAGED = process.env.VG_MANAGED_LAUNCHER === "1";
 const ARTIFACT_DIR = path.resolve(
