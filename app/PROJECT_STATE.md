@@ -1,3 +1,12 @@
+# VithaiGuard v0.9.1 — Current State (7 December 2026)
+
+- **Release verdict:** `HOLD` — unchanged from v0.9.0. v0.9.1 only repairs the owner-host test harness and adds engine property checks; see `CHANGELOG.md`.
+- **Verified in the Linux review environment (7 Dec 2026):** source manifest; Bridge manifest 56/56; Bridge unit tests 64/64; owner-host pipeline tests 7/7; localisation validation (25 `[VERIFY]` flags); engine property checks 4/4; Playwright discovery 12/12 per profile.
+- **Not verified there:** the 14 backend/HTTP suites need FastAPI, which could not be installed; Vitest, Vite build and browser execution need npm packages and Chromium.
+- **Next required run:** `bash scripts/owner_host_frontend_verify.sh` on the owner Mac.
+
+---
+
 # VithaiGuard v0.9.0 — Project State & Readiness Verdict
 
 - **Release Verdict:** `HOLD_PENDING_OWNER_HOST_BUILD_BROWSER_AND_PROJECT_LEAD_APPROVAL` (`FUNCTIONAL_CANDIDATE_WITH_EXPLICIT_PLATFORM_OR_POLICY_BLOCKERS`)
