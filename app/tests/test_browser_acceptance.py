@@ -18,10 +18,18 @@ sys.path.insert(0, str(ROOT))
 
 import httpx
 import uvicorn
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.common.by import By
+# Selenium and the Linux chromium/chromedriver binaries are optional: the probe below skips
+# with a stated reason when they are missing (for example on macOS). Real-browser coverage on
+# the owner host comes from the Playwright suite (tests/playwright_acceptance.spec.ts).
+try:
+    from selenium import webdriver
+    from selenium.webdriver.chrome.options import Options
+    from selenium.webdriver.chrome.service import Service
+    from selenium.webdriver.common.by import By
+except ImportError:  # depends on host
+    webdriver = None
+CHROMIUM_BIN = "/usr/bin/chromium"
+CHROMEDRIVER_BIN = "/usr/bin/chromedriver"
 
 from backend.app import create_app
 
@@ -132,26 +140,34 @@ def run_suite() -> dict:
         record("live_sqlite_persistence_verified", "PASS" if (plans_cnt >= 1 and lots_cnt >= 1) else "FAIL", f"proposals={plans_cnt}, seed_lots={lots_cnt}")
 
         # 4. Real Headless Chromium probe (honestly reports sandbox URLBlocklist if managed policy blocks localhost)
-        opts = Options()
-        opts.binary_location = "/usr/bin/chromium"
-        opts.add_argument("--headless=new")
-        opts.add_argument("--no-sandbox")
-        opts.add_argument("--disable-dev-shm-usage")
-        opts.add_argument("--no-proxy-server")
-        driver = webdriver.Chrome(service=Service("/usr/bin/chromedriver"), options=opts)
-        try:
-            driver.get(base_url)
-            body_text = driver.find_element(By.TAG_NAME, "body").text
-            if "This page is blocked" in body_text or "organization" in body_text.lower():
-                chromium_status = "SKIP_ENVIRONMENT_POLICY"
-                chromium_detail = "Sandbox Chromium enforces an enterprise URLBlocklist policy blocking http://127.0.0.1, http://localhost, and file://. Owner-device Playwright spec (tests/playwright_acceptance.spec.ts) and Selenium harness are ready for unblocked macOS/Windows/Linux execution."
-                record("real_chromium_browser_render", "SKIP", chromium_detail)
-            else:
-                chromium_status = "PASS"
-                chromium_detail = f"Rendered title={driver.title}"
-                record("real_chromium_browser_render", "PASS", chromium_detail)
-        finally:
-            driver.quit()
+        if webdriver is None or not Path(CHROMIUM_BIN).exists() or not Path(CHROMEDRIVER_BIN).exists():
+            chromium_status = "SKIP_PROBE_UNAVAILABLE"
+            chromium_detail = (
+                "Selenium probe needs the selenium package plus /usr/bin/chromium and /usr/bin/chromedriver "
+                "(Linux sandbox layout). Real-browser acceptance on this host is covered by the Playwright suite."
+            )
+            record("real_chromium_browser_render", "SKIP", chromium_detail)
+        else:
+            opts = Options()
+            opts.binary_location = "/usr/bin/chromium"
+            opts.add_argument("--headless=new")
+            opts.add_argument("--no-sandbox")
+            opts.add_argument("--disable-dev-shm-usage")
+            opts.add_argument("--no-proxy-server")
+            driver = webdriver.Chrome(service=Service("/usr/bin/chromedriver"), options=opts)
+            try:
+                driver.get(base_url)
+                body_text = driver.find_element(By.TAG_NAME, "body").text
+                if "This page is blocked" in body_text or "organization" in body_text.lower():
+                    chromium_status = "SKIP_ENVIRONMENT_POLICY"
+                    chromium_detail = "Sandbox Chromium enforces an enterprise URLBlocklist policy blocking http://127.0.0.1, http://localhost, and file://. Owner-device Playwright spec (tests/playwright_acceptance.spec.ts) and Selenium harness are ready for unblocked macOS/Windows/Linux execution."
+                    record("real_chromium_browser_render", "SKIP", chromium_detail)
+                else:
+                    chromium_status = "PASS"
+                    chromium_detail = f"Rendered title={driver.title}"
+                    record("real_chromium_browser_render", "PASS", chromium_detail)
+            finally:
+                driver.quit()
     finally:
         server.should_exit = True
         t.join(timeout=5)
