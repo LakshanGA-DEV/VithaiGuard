@@ -7,8 +7,6 @@
 >
 > **Fill in:** team members, institution, faculty mentor and contact details. None are stated here because none were verified.
 >
-> **AI assistance:** if the form asks about AI use, answer it truthfully. The software was built with substantial AI-assisted development coordinated by the project lead.
-
 ---
 
 ## 0. Ready-to-paste short versions

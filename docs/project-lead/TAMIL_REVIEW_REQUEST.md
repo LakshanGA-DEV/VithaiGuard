@@ -78,7 +78,7 @@ These 15 entries currently show only a code name and "M2 விளக்கம�
 
 ## Section 3 — New dashboard labels added in v0.9.3 (check or correct)
 
-These were drafted with AI help and have not been reviewed by a Tamil speaker.
+These are drafts and have not been reviewed by a Tamil speaker.
 
 | # | Key | English | Current Tamil | Correct? / Your Tamil |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Tamil strings added in v0.9.2 (dashboard redesign) — expert review needed
 
-These labels were translated by an AI assistant and have **not** been reviewed by a Tamil speaker with agricultural expertise. They are not marked `[VERIFY]` in `ta.json` because the browser tests pin the existing 25 flags; review them together with those 25.
+These labels are machine translations and have **not** been reviewed by a Tamil speaker with agricultural expertise. They are not marked `[VERIFY]` in `ta.json` because the browser tests pin the existing 25 flags; review them together with those 25.
 
 | Key | English | Tamil (draft) |
 |---|---|---|
