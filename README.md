@@ -11,6 +11,8 @@
 ![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-fbbf24)
 ![Works offline](https://img.shields.io/badge/internet-not%20required-a78bfa)
 
+**[See it in action](#screenshots)**: screenshots of the app.
+
 <img src="docs/screenshots/live_dashboard.png" alt="VithaiGuard dashboard, live" width="900" />
 
 <sub>The running app, captured by the automated browser tests on synthetic demo data.</sub>
