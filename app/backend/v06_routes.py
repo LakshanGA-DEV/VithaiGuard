@@ -91,8 +91,10 @@ def register_v06_routes(
             return fn()
         except DomainIntegrityError as exc:
             raise err_resp(exc.status_code, exc.code, exc.message, details=exc.details)
+        except sqlite3.OperationalError:
+            raise  # a busy database is reported as "try again", not as a broken rule
         except sqlite3.DatabaseError as exc:
-            raise err_resp(422, "DB_CONSTRAINT_VIOLATION", str(exc))
+            raise err_resp(422, "DB_CONSTRAINT_VIOLATION", "This entry breaks a ledger rule and was not saved.", locale_key="error.ledger_rule", details=str(exc))
 
     # --- Regeneration Lifecycle (OA-G01, OA-G04, OA-G05, OA-G09, OA-G10) ---
     @app.get("/v1/regeneration/reservations")
@@ -289,7 +291,7 @@ def register_v06_routes(
             bank = dict(db.execute("SELECT * FROM seed_banks WHERE seed_bank_id=?;", (state["bank_id"],)).fetchone())
             policies = [dict(r) for r in db.execute("SELECT * FROM bank_policies WHERE seed_bank_id=?;", (state["bank_id"],)).fetchall()]
             return {
-                "applicationVersion": "0.8.2-synthetic-candidate",
+                "applicationVersion": state["app_version"],
                 "engineVersion": "1.0.0-review",
                 "schemaVersion": meta[0],
                 "dbMode": meta[1],

@@ -2,7 +2,7 @@
 
 This document explains the whole project in plain language: the problem, the idea, how the software is built, the mathematics behind each decision, how it is kept safe, how it is tested, and what is still unfinished. It follows one order throughout: **intuition first, then why it exists, then how it works inside, then a worked example, then the maths, then where it lives in the code.**
 
-Version described: **v0.9.2** (7 December 2026). Status: research prototype on synthetic data, release on HOLD.
+Version described: **v0.9.4** (26 December 2026). Status: research prototype on synthetic data, for demonstration only.
 
 ---
 
@@ -68,7 +68,7 @@ FastAPI backend (app/backend)          ← security, validation, transactions
 | `app/frontend/static_fallback/` | Plain HTML/JS interface used when the React build is missing |
 | `app/launcher/start_local.py` | One command to start everything with a demo profile |
 | `app/localization/` | `en.json` and `ta.json`, plus a validator that checks both have the same keys |
-| `app/tests/` | Python suites and the Playwright browser acceptance suite (12 tests × 2 demo profiles) |
+| `app/tests/` | Python suites and the Playwright browser acceptance suite (13 tests × 2 demo profiles) |
 
 ### 3.2 The data model in brief
 
@@ -163,10 +163,10 @@ surplus   = max(0, free − R)      ← the most that can be given out by choice
 
 1. A coordinator records requests (Distribution tab).
 2. They open Planning, preview the reserve (M3) and generate an allocation proposal (M2). The UI shows why each farmer got what they got.
-3. The approval dialog asks the coordinator to confirm. Nothing changes until they do.
+3. The coordinator checks the table and presses "Approve and issue". Nothing changes until they do. If a request was only partly filled, it is closed before that variety is shared again.
 4. On approval, one database transaction writes loan issues, stock movements and audit events together. If anything fails, nothing is written.
 5. If the same approval is sent twice (for example, a network retry), the idempotency records return the original result instead of issuing seed twice.
-6. When seed comes back, a return receipt credits only the accepted quantity.
+6. When seed comes back, a return receipt will credit only the accepted quantity. This step is built and tested separately, and stays locked until the repayment rule (C05) is approved.
 
 ## 6. Security, and why each control exists
 
@@ -184,38 +184,39 @@ Open items: role credentials are reset on every restart (S2), and backups are no
 
 ## 7. How correctness is checked
 
-| Layer | What is checked | Where it runs |
+| Layer | What is checked | Latest result |
 |---|---|---|
-| Source manifest | 221 files match their SHA-256 hashes; no stray files | Here and on the owner Mac |
-| Engine | 56/56 manifest files, 64/64 unit tests | Here |
-| Maths properties | Max-min optimality and reserve identities vs. brute force | Here (4/4) |
-| Backend suites | Ledger rules, HTTP journeys, OpenAPI parity, recovery, hardening | Owner Mac (`scripts/run_backend_tests.sh`) |
-| Security (v0.9.2) | SQL-injection guard, backup identifier validation (here); headers, injection payloads, lockout expiry (owner Mac) | Both |
-| Frontend | TypeScript typecheck, 8 Vitest unit tests, production build | Owner Mac (passed for v0.9.1) |
-| Browser acceptance | 12 end-to-end scenarios × 2 demo profiles, including Tamil switching, upload, backup/restore and restart | Owner Mac (`scripts/owner_host_frontend_verify.sh`) |
-| Localization | English and Tamil have identical keys; 25 terms flagged for expert review | Here |
+| Source manifest | Every source file matches its SHA-256 hash; no stray files | Pass |
+| Engine | 56 manifest files and 64 unit tests, unchanged since the engine was pinned | Pass |
+| Maths properties | Max-min optimality and reserve identities against brute force (about 650 comparisons) | Pass |
+| Backend suites | Ledger rules, HTTP journeys, API contract, recovery, security, and one test per bug found in the v0.9.4 audit | 20/20 |
+| Interface | TypeScript typecheck, unit tests, production build | 11/11 |
+| Browser | 13 end-to-end scenarios × 2 demo profiles, including Tamil, file import, backup, restart, and a new variety from first receipt to sharing | 26/26 |
+| Localization | English and Tamil have identical keys; 25 terms flagged for expert review | Pass |
 
-## 8. The interface (v0.9.2 "Aurora Seed" design)
+These results are from Linux on 26 December 2026. The full run on macOS was last done for v0.9.3.
+
+## 8. The interface
 
 A dark, glassy, high-contrast theme with emerald, cyan and amber accents, defined in one CSS file (`app/frontend/src/styles/theme.css`) and copied to the fallback UI. Design choices:
 
 - **Dark background with glowing accents** gives a modern, powerful look without images or web fonts, so it still works offline.
 - **Contrast** is high on every surface, and there are high-contrast and reduced-motion modes.
 - **The synthetic-data banner** stays amber and sticky, so nobody mistakes demo data for real records.
-- **The approval dialog** is now a real modal. Before v0.9.2 its CSS classes had no styles, so it appeared inline.
+- **Plain words first.** Results are short sentences and tables; the exact record is one click away under "Technical details".
 - **Tamil text** keeps normal letter spacing, because extra spacing can break Tamil glyph joining.
 
-Previews are in `docs/screenshots/`; `docs/design/ui_preview.html` renders them from the real stylesheet.
+Pictures of the running app are in `docs/screenshots/`.
 
 ## 9. What is finished and what is not
 
-| Done and verified | Done, verification pending on the owner Mac | Not done (needs a decision or outside input) |
-|---|---|---|
-| Engine M1–M4 and its tests | 24 browser scenarios | 26 policy decisions (for example credential lifecycle and backup encryption) |
-| Maths property tests | Full backend suites on v0.9.2 | Tamil agronomy review of 25 terms |
-| Source manifest | Runtime security tests | Feedback from a real seed bank |
-| Static security guards | Dependency audit | Confirming RIDE entry rules with the organiser |
-| Typecheck, unit tests, build (v0.9.1, owner Mac) | Live screenshots | Multi-device sync (not designed yet) |
+| Working and tested on synthetic data | Not done (needs a decision, a reviewer or a partner) |
+|---|---|
+| Stock, germination tests, requests, fair sharing, loans, reserve, forecast, regeneration shortlist | Recording returned seed and topping up partly filled requests (rules C05 and B-PART) |
+| Import, export, backup, restore, tamper check | Backup encryption and keeping credentials across restarts |
+| English and Tamil interface | Tamil review by a native speaker who knows agriculture |
+| Automated tests on Linux | v0.9.4 on macOS and Windows; low-cost laptops |
+| | Feedback from a real seed bank; several computers sharing one bank |
 
 ## 10. Glossary
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VithaiGuard v0.9.3 — Canonical Portable Owner-Host Verification Pipeline (macOS Apple Silicon, Linux, Windows/Git Bash)
+# VithaiGuard v0.9.4 — Canonical Portable Owner-Host Verification Pipeline (macOS Apple Silicon, Linux, Windows/Git Bash)
 # Zero GNU sha256sum dependency; uses portable scripts/verify_source_manifest.py.
 # Executes: Fail-Closed Preflight -> Pre-Run Source Integrity -> npm ci -> tsc -> Vitest -> Vite Build
 # -> Live Served Asset Hash Proof -> Playwright Chromium -> Both Profiles (24 Mandatory Reviewed Cases)
@@ -8,7 +8,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="$ROOT_DIR/evidence/owner_host"
-SANITIZED_ZIP="$ROOT_DIR/evidence/VithaiGuard_v0.9.3_Owner_Host_Evidence_Sanitized.zip"
+SANITIZED_ZIP="$ROOT_DIR/evidence/VithaiGuard_v0.9.4_Owner_Host_Evidence_Sanitized.zip"
 rm -rf "$OUT_DIR"
 mkdir -p "$OUT_DIR"
 
@@ -30,7 +30,7 @@ from pathlib import Path
 
 out_path, attempt_id, manifest_sha, code_s, verdict, stage = sys.argv[1:7]
 payload = {
-    "candidateVersion": "v0.9.3",
+    "candidateVersion": "v0.9.4",
     "executionAttemptId": attempt_id,
     "candidateManifestSha256": manifest_sha or None,
     "completedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -163,7 +163,7 @@ root, out, attempt_id, manifest_sha = Path(sys.argv[1]), Path(sys.argv[2]), sys.
 lock = root / "frontend" / "package-lock.json"
 pkg = root / "frontend" / "package.json"
 env_info = {
-    "candidate_version": "v0.9.3",
+    "candidate_version": "v0.9.4",
     "execution_attempt_id": attempt_id,
     "node": subprocess.check_output(["node", "-v"], text=True).strip(),
     "npm": subprocess.check_output(["npm", "-v"], text=True).strip(),

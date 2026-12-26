@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import secrets
 import sqlite3
 from collections import defaultdict
 from datetime import date, datetime, timezone
@@ -424,6 +425,71 @@ def verify_ledger_consistency(db: sqlite3.Connection) -> Dict[str, Any]:
     }
 
 
+# A passed germination test never releases a lot that was put aside for one of these reasons.
+_TEST_CANNOT_RELEASE = ("DAMAGED", "EXPIRED", "CONSERVATION_ONLY")
+
+
+def insert_quality_test(
+    db: sqlite3.Connection,
+    *,
+    test_id: str,
+    seed_bank_id: str,
+    lot_id: str,
+    test_date_local: str,
+    test_method: str,
+    tested_seed_count: int,
+    germinated_seed_count: int,
+    pest_damage_observed: int = 0,
+    recorded_by: str,
+    moisture_pct: Optional[float] = None,
+    physical_purity_pct: Optional[float] = None,
+    destructive_sample_grams: int = 0,
+    notes: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Stores one germination test and brings the lot's status in line with its newest test.
+
+    Used by the form and by file import, so both judge a test the same way. Call inside a transaction.
+    """
+    crit = db.execute(
+        "SELECT c.min_germination_ratio FROM conservation_criteria c JOIN seed_lots l ON l.variety_id=c.variety_id WHERE l.lot_id=? AND c.is_active=1;",
+        (lot_id,),
+    ).fetchone()
+    min_ratio = Fraction(str(crit[0])) if crit else Fraction(3, 4)
+    passed = Fraction(germinated_seed_count, tested_seed_count) >= min_ratio and not pest_damage_observed
+    verdict = "PASSED" if passed else "FAILED"
+    db.execute(
+        """INSERT INTO quality_tests
+           (test_id, seed_bank_id, lot_id, test_date_local, test_method,
+            tested_seed_count, germinated_seed_count, moisture_pct, physical_purity_pct,
+            pest_damage_observed, destructive_sample_grams, reviewer_actor, verdict, notes, created_at_utc)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);""",
+        (
+            test_id, seed_bank_id, lot_id, test_date_local, test_method,
+            tested_seed_count, germinated_seed_count, moisture_pct, physical_purity_pct,
+            int(bool(pest_damage_observed)), destructive_sample_grams, recorded_by, verdict, notes,
+            # Microseconds: two tests saved in the same second must keep their order.
+            datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+        ),
+    )
+    # Same "newest test" order as the ledger view, so an older result entered late cannot override a newer one.
+    newest = db.execute(
+        "SELECT verdict FROM quality_tests WHERE lot_id=? ORDER BY test_date_local DESC, created_at_utc DESC, test_id DESC LIMIT 1;",
+        (lot_id,),
+    ).fetchone()[0]
+    current = db.execute("SELECT distribution_eligibility FROM seed_lots WHERE lot_id=?;", (lot_id,)).fetchone()[0]
+    eligibility = current if current in _TEST_CANNOT_RELEASE else ("ELIGIBLE" if newest == "PASSED" else "QUARANTINED")
+    db.execute(
+        "UPDATE seed_lots SET quality_test_status=?, distribution_eligibility=? WHERE lot_id=?;",
+        (newest, eligibility, lot_id),
+    )
+    return {
+        "verdict": verdict,
+        "minGerminationRatio": float(min_ratio),
+        "lotQualityStatus": newest,
+        "distributionEligibility": eligibility,
+    }
+
+
 def post_quality_test_atomic(
     db: sqlite3.Connection,
     *,
@@ -471,41 +537,27 @@ def post_quality_test_atomic(
             f"Destructive sample {destructive_sample_grams} g exceeds lot balance {cur_bal} g",
         )
 
-    crit = db.execute(
-        "SELECT min_germination_ratio FROM conservation_criteria WHERE variety_id=? AND is_active=1;",
-        (lot[1],),
-    ).fetchone()
-    min_ratio = Fraction(str(crit[0])) if crit else Fraction(3, 4)
-    passed = Fraction(germinated_seed_count, tested_seed_count) >= min_ratio and not pest_damage_observed
-    verdict = "PASSED" if passed else "FAILED"
     now = utc_now_iso()
 
     db.execute("BEGIN IMMEDIATE;")
     try:
-        db.execute(
-            """INSERT INTO quality_tests
-               (test_id, seed_bank_id, lot_id, test_date_local, test_method,
-                tested_seed_count, germinated_seed_count, moisture_pct, physical_purity_pct,
-                pest_damage_observed, destructive_sample_grams, reviewer_actor, verdict, notes, created_at_utc)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);""",
-            (
-                test_id,
-                seed_bank_id,
-                lot_id,
-                test_date_local,
-                test_method,
-                tested_seed_count,
-                germinated_seed_count,
-                moisture_pct,
-                physical_purity_pct,
-                int(bool(pest_damage_observed)),
-                destructive_sample_grams,
-                recorded_by,
-                verdict,
-                notes,
-                now,
-            ),
+        saved = insert_quality_test(
+            db,
+            test_id=test_id,
+            seed_bank_id=seed_bank_id,
+            lot_id=lot_id,
+            test_date_local=test_date_local,
+            test_method=test_method,
+            tested_seed_count=tested_seed_count,
+            germinated_seed_count=germinated_seed_count,
+            moisture_pct=moisture_pct,
+            physical_purity_pct=physical_purity_pct,
+            pest_damage_observed=pest_damage_observed,
+            destructive_sample_grams=destructive_sample_grams,
+            recorded_by=recorded_by,
+            notes=notes,
         )
+        verdict = saved["verdict"]
         movement_id = None
         if destructive_sample_grams > 0:
             movement_id = f"mov-dt-{test_id}"
@@ -532,11 +584,6 @@ def post_quality_test_atomic(
                     now,
                 ),
             )
-        new_elig = "ELIGIBLE" if passed else "HOLD_FAILED_QUALITY"
-        db.execute(
-            "UPDATE seed_lots SET quality_test_status=?, distribution_eligibility=? WHERE lot_id=?;",
-            (verdict, new_elig, lot_id),
-        )
         db.execute("UPDATE seed_banks SET global_revision = global_revision + 1 WHERE seed_bank_id=?;", (seed_bank_id,))
         append_verified_audit(
             db,
@@ -567,6 +614,9 @@ def post_quality_test_atomic(
         "lotId": lot_id,
         "verdict": verdict,
         "germinationRatio": round(germinated_seed_count / tested_seed_count, 4),
+        "minGerminationRatio": saved["minGerminationRatio"],
+        "lotQualityStatus": saved["lotQualityStatus"],
+        "distributionEligibility": saved["distributionEligibility"],
         "destructiveSampleGrams": destructive_sample_grams,
         "sampleMovementId": movement_id,
     }
@@ -998,7 +1048,7 @@ def update_request_status_guarded(
         db.execute("UPDATE seed_banks SET global_revision = global_revision + 1 WHERE seed_bank_id=?;", (seed_bank_id,))
         append_verified_audit(
             db,
-            audit_id=f"aud-req-{request_id}-{new_status}",
+            audit_id=f"aud-req-{request_id}-{new_status}-{secrets.token_hex(8)}",
             seed_bank_id=seed_bank_id,
             actor_id=recorded_by,
             actor_role=actor_role,
@@ -1061,7 +1111,7 @@ def waive_or_settle_loan_guarded(
         db.execute("UPDATE seed_banks SET global_revision = global_revision + 1 WHERE seed_bank_id=?;", (seed_bank_id,))
         append_verified_audit(
             db,
-            audit_id=f"aud-loan-{loan_id}-{new_waived}",
+            audit_id=f"aud-loan-{loan_id}-{new_waived}-{secrets.token_hex(8)}",
             seed_bank_id=seed_bank_id,
             actor_id=recorded_by,
             actor_role=actor_role,

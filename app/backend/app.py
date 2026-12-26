@@ -1,5 +1,5 @@
 """
-VithaiGuard Integrated FastAPI Application Candidate (v0.5.0)
+VithaiGuard Integrated FastAPI Application Candidate (v0.9.4)
 Connects:
   - Authoritative Neon v0.2.1 SQLite DDL (20 tables, 128 triggers)
   - Verified Independent Integration Bridge v0.4 (ledger_bridge, engine_boundary, bridge_semantics)
@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import pydantic
-from fastapi import Cookie, FastAPI, Header, HTTPException, Query, Request, Response, Response
+from fastapi import Cookie, FastAPI, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StrictInt, Field
@@ -50,6 +50,7 @@ from import_export import (  # noqa: E402
 from domain_integrity import (  # noqa: E402
     DISALLOWED_DIRECT_ADJUSTMENT_KINDS,
     DomainIntegrityError,
+    insert_quality_test,
     post_quality_test_atomic,
 )
 from v06_routes import (  # noqa: E402
@@ -104,13 +105,22 @@ else:
         return m.dict()
 
 
+APP_VERSION = "0.9.4-synthetic-candidate"
+
+
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+# Largest single quantity accepted (1,000 tonnes). Keeps every sum far inside SQLite's 64-bit integers.
+MAX_QUANTITY = 10**9
 
 
 def enforce_strict_int(v: Any, field_name: str) -> int:
     if isinstance(v, bool) or not isinstance(v, int):
         raise ValueError(f"IA-N01: {field_name} must be a strict integer (got {type(v).__name__})")
+    if abs(v) > MAX_QUANTITY:
+        raise ValueError(f"{field_name} must not exceed {MAX_QUANTITY}")
     return v
 
 
@@ -128,6 +138,71 @@ def err_resp(status: int, code: str, message: str, locale_key: Optional[str] = N
             "details": details,
         },
     )
+
+
+# Database and engine messages are written for developers. Each known one gets a short message that
+# says what to do; `localeKey` lets the interface show it in Tamil. The original text stays in `details`.
+INTEGRITY_HINTS = (
+    ("seed_lots.lot_code", "duplicate_lot_code", "This lot code is already used. Choose another one."),
+    ("seed_varieties.variety_code", "duplicate_variety_code", "This variety code is already used. Choose another one."),
+    ("duplicate identity", "duplicate_record", "A record with this ID already exists."),
+    ("ERR_NEGATIVE_INVENTORY", "not_enough_stock", "There is not that much seed in this lot."),
+    ("review commitments after", "seed_already_committed", "This seed is set aside for growing or for the reserve, so it cannot be taken off."),
+    ("bank mismatch", "unknown_reference", "The chosen variety, lot or season was not found."),
+    ("FOREIGN KEY", "unknown_reference", "The chosen variety, lot or season was not found."),
+    ("invalid reversal", "invalid_reversal", "The correction does not match the entry it should correct."),
+    ("anonymous_group_code", "group_code_short", "The farmer or group code needs at least 2 characters."),
+    ("name_en", "name_short", "The English name needs at least 2 characters."),
+    ("expiry_date_local >", "expiry_before_intake", "The best-before date must be after the date the seed arrived."),
+    ("reason_text", "reason_short", "Please write a reason of at least 3 characters."),
+    ("rationale", "reason_short", "Please write a longer reason."),
+)
+CONTRACT_HINTS = (
+    ("active reserve policy", "reserve_not_set", "No reserve is set for this variety. An administrator can set it under Planning, step 1."),
+    ("target season reserve", "reserve_not_set", "No reserve is set for this variety. An administrator can set it under Planning, step 1."),
+    ("active quality/conservation policy", "no_quality_rule", "This variety has no approved germination rule yet."),
+    ("active criteria", "no_quality_rule", "This variety has no approved germination rule yet."),
+    ("partial-request continuation", "partial_request_open", "A partly filled request for this variety is still open. Close it in the request list, then try again."),
+    ("decision date outside active season", "outside_season", "Today's date is outside the active season."),
+    ("future ledger movement", "date_before_records", "There are records after this date, so the past view is not available."),
+    ("zero allocation requires", "nothing_to_give", "There is no seed to give out, so there is nothing to approve."),
+    ("commitment deficit", "seed_already_committed", "More seed is set aside for growing than is usable. Review it first."),
+    ("lacks explicit season", "season_missing", "The coming seasons are not set up yet."),
+)
+
+
+def _match_hint(text: str, hints: Any) -> Optional[Any]:
+    return next(((key, msg) for needle, key, msg in hints if needle in text), None)
+
+
+def integrity_err(exc: Exception) -> HTTPException:
+    key, msg = _match_hint(str(exc), INTEGRITY_HINTS) or ("ledger_rule", "This entry breaks a ledger rule and was not saved.")
+    return err_resp(400, "DB_INTEGRITY_ERROR", msg, locale_key=f"error.{key}", details=str(exc))
+
+
+def contract_err(code: str, exc: Exception, status: int = 422) -> HTTPException:
+    hint = _match_hint(str(exc), CONTRACT_HINTS)
+    if hint is None:
+        return err_resp(status, code, str(exc))
+    return err_resp(status, code, hint[1], locale_key=f"error.{hint[0]}", details=str(exc))
+
+
+def require_local_date(value: str, field_name: str, latest: Optional[str] = None) -> str:
+    """Real calendar date and, when `latest` is given, not after it."""
+    try:
+        parsed = date.fromisoformat(value)
+    except ValueError:
+        raise err_resp(422, "INVALID_CALENDAR_DATE", f"'{value}' is not a real calendar date.", details=field_name)
+    if latest is not None and parsed > date.fromisoformat(latest):
+        raise err_resp(422, "FUTURE_DATE_REJECTED", f"The date cannot be after {latest}.", details=field_name)
+    return value
+
+
+def require_text(value: str, field_name: str, max_len: int = 80) -> str:
+    text = normalize_nfc(value)
+    if not text or len(text) > max_len:
+        raise err_resp(422, "INVALID_TEXT", f"{field_name} must have 1 to {max_len} characters.", details=field_name)
+    return text
 
 
 # --- Typed Request Models ---
@@ -194,7 +269,7 @@ class ReceiptCreateRequest(BaseModel):
 class QualityTestCreateRequest(BaseModel):
     lotId: str
     testDateLocal: str = str_field(..., pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
-    testMethod: str = "RAG_DOLL_CLOTH"
+    testMethod: str = str_field("RAG_DOLL_CLOTH", pattern="^(RAG_DOLL_CLOTH|SAND_TRAY|BLOTTING_PAPER|LAB_CERTIFIED|OTHER)$")
     testedSeedCount: Any
     germinatedSeedCount: Any
     destructiveSampleGrams: Any = 0
@@ -411,7 +486,7 @@ def create_app(
 ) -> FastAPI:
     # force_static_fallback lets tests exercise the no-build UI even when a React build exists.
     use_react_ui = (not force_static_fallback) and (FRONTEND_REACT_DIST / "index.html").exists()
-    app = FastAPI(title="VithaiGuard Integrated Application Candidate", version="0.8.8-synthetic-candidate")
+    app = FastAPI(title="VithaiGuard Integrated Application Candidate", version=APP_VERSION)
 
     if db_path is None:
         tmp = Path(tempfile.mkdtemp(prefix="vg_cand_"))
@@ -461,6 +536,7 @@ def create_app(
         "decision_date": decision_date,
         "demo_profile": effective_demo_profile,
         "enforce_loss_only_reversals": enforce_loss_only_reversals,
+        "app_version": APP_VERSION,
         "ui_mode": "compiled-react" if use_react_ui else "static-fallback",
         "bank_id": bank_id,
         "security": sec,
@@ -513,6 +589,27 @@ def create_app(
         apply_security_headers(response.headers)
         return response
 
+    # Safety net: an unexpected ledger or engine refusal is reported as one, never as a bare server error.
+    def _as_response(exc: HTTPException) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+
+    @app.exception_handler(sqlite3.IntegrityError)
+    async def on_integrity_error(_request: Request, exc: sqlite3.IntegrityError) -> JSONResponse:
+        return _as_response(integrity_err(exc))
+
+    @app.exception_handler(sqlite3.OperationalError)
+    async def on_operational_error(_request: Request, exc: sqlite3.OperationalError) -> JSONResponse:
+        busy = "locked" in str(exc) or "busy" in str(exc)
+        return _as_response(
+            err_resp(503, "DB_BUSY", "The records are busy. Please try again in a moment.")
+            if busy
+            else err_resp(500, "DB_UNAVAILABLE", "The records could not be opened.", details=str(exc))
+        )
+
+    @app.exception_handler(ContractError)
+    async def on_contract_error(_request: Request, exc: ContractError) -> JSONResponse:
+        return _as_response(contract_err("CONTRACT_OR_POLICY_REJECTED", exc))
+
     @app.get("/v1/health")
     def health(response: Response, vg_session: Optional[str] = Cookie(default=None)) -> Dict[str, Any]:
         response.headers["Cache-Control"] = "no-store"
@@ -530,7 +627,7 @@ def create_app(
             workspace_epoch = f"{bank_ts}:ino{db_ino}:r{state['restore_epoch']}"
             return {
                 "status": "ok",
-                "applicationVersion": "0.8.8-synthetic-candidate",
+                "applicationVersion": APP_VERSION,
                 "schemaVersion": meta["schema_version"],
                 "dbMode": meta["db_mode"],
                 "engineVersion": "astra-1.0.0-review",
@@ -602,7 +699,7 @@ def create_app(
         vg_session: Optional[str] = Cookie(default=None),
     ) -> Dict[str, Any]:
         sec.require_session(vg_session, None, ["viewer", "coordinator", "administrator"], require_csrf=False)
-        eff_date = asOfDate or state["decision_date"]
+        eff_date = require_local_date(asOfDate, "asOfDate") if asOfDate else state["decision_date"]
         db = connect(eff_date)
         try:
             st = bank_state(db, state["bank_id"])
@@ -622,7 +719,7 @@ def create_app(
                 d["credited_grams"] = cred
                 d["outstanding_grams"] = 0 if d["loan_status"] in ("SETTLED", "WAIVED") else max(0, int(d["contractual_due_grams"]) - cred - int(d["waived_grams"]))
                 loans.append(d)
-            audit = [dict(r) for r in db.execute("SELECT * FROM audit_events WHERE seed_bank_id=? ORDER BY event_timestamp_utc DESC LIMIT 30;", (state["bank_id"],)).fetchall()]
+            audit = [dict(r) for r in db.execute("SELECT * FROM audit_events WHERE seed_bank_id=? ORDER BY rowid DESC LIMIT 30;", (state["bank_id"],)).fetchall()]
             seasons = [dict(r) for r in db.execute("SELECT * FROM agricultural_seasons WHERE seed_bank_id=?;", (state["bank_id"],)).fetchall()]
             varieties = [dict(r) for r in db.execute("SELECT * FROM seed_varieties WHERE seed_bank_id=?;", (state["bank_id"],)).fetchall()]
             reserves = [dict(r) for r in db.execute("SELECT * FROM reserve_policies WHERE seed_bank_id=?;", (state["bank_id"],)).fetchall()]
@@ -671,6 +768,8 @@ def create_app(
         x_vg_csrf: Optional[str] = Header(default=None, alias="X-VG-CSRF"),
     ) -> Dict[str, Any]:
         sess = sec.require_session(vg_session, x_vg_csrf, ["coordinator", "administrator"])
+        require_text(payload.varietyId, "varietyId", 64)
+        require_text(payload.varietyCode, "varietyCode", 40)
         db = connect()
         try:
             with transaction(db, True):
@@ -683,11 +782,23 @@ def create_app(
                         payload.packetGramsNum, payload.packetGramsDen, int(payload.enforceWholePackets), utc_now_iso(),
                     ),
                 )
+                # Without a germination rule a variety could be stored but never shared. New varieties start
+                # with the bank's provisional rule (decision D06); the reserve stays an administrator choice.
+                rule = db.execute(
+                    "SELECT low_stock_cutoff_grams, min_germination_ratio, max_test_age_days, min_representative_sample_grams, allowed_season_types_json "
+                    "FROM conservation_criteria WHERE seed_bank_id=? AND is_active=1 ORDER BY rowid LIMIT 1;",
+                    (state["bank_id"],),
+                ).fetchone()
+                rule = tuple(rule) if rule else (10000, 0.75, 180, 1000, '["SAMBA","NAVARAI"]')
+                db.execute(
+                    "INSERT INTO conservation_criteria VALUES (?,?,?,1,?,?,?,?,?,0,1,?,1,?);",
+                    (f"criteria-{secrets.token_hex(8)}", state["bank_id"], payload.varietyId, *rule, sess["actor_id"], utc_now_iso()),
+                )
                 db.execute("UPDATE seed_banks SET global_revision=global_revision+1 WHERE seed_bank_id=?;", (state["bank_id"],))
-                append_audit(db, state["bank_id"], Actor(sess["actor_id"], sess["role"]), "VARIETY_CREATED", payload.varietyId, before, before + 1, {"code": payload.varietyCode}, entity_type="variety")
-            return {"varietyId": payload.varietyId, "status": "CREATED"}
+                append_audit(db, state["bank_id"], Actor(sess["actor_id"], sess["role"]), "VARIETY_CREATED", payload.varietyId, before, before + 1, {"code": payload.varietyCode, "provisionalMinGerminationRatio": rule[1], "provisionalMaxTestAgeDays": rule[2]}, entity_type="variety")
+            return {"varietyId": payload.varietyId, "status": "CREATED", "provisionalMinGerminationRatio": rule[1], "provisionalMaxTestAgeDays": rule[2]}
         except sqlite3.IntegrityError as exc:
-            raise err_resp(400, "DB_INTEGRITY_ERROR", str(exc))
+            raise integrity_err(exc)
         finally:
             db.close()
 
@@ -697,6 +808,8 @@ def create_app(
         vg_session: Optional[str] = Cookie(default=None),
     ) -> Dict[str, Any]:
         sec.require_session(vg_session, None, ["viewer", "coordinator", "administrator"], require_csrf=False)
+        if asOfDate:
+            require_local_date(asOfDate, "asOfDate")
         db = connect(asOfDate)
         try:
             lots = [dict(r) for r in db.execute("SELECT * FROM v_lot_physical_balances WHERE seed_bank_id=? ORDER BY lot_id;", (state["bank_id"],)).fetchall()]
@@ -711,6 +824,11 @@ def create_app(
         x_vg_csrf: Optional[str] = Header(default=None, alias="X-VG-CSRF"),
     ) -> Dict[str, Any]:
         sess = sec.require_session(vg_session, x_vg_csrf, ["coordinator", "administrator"])
+        require_text(payload.lotCode, "lotCode")
+        # A future-dated entry can never be removed from the append-only ledger and would block every screen.
+        require_local_date(payload.intakeDateLocal, "intakeDateLocal", state["decision_date"])
+        if payload.expiryDateLocal:
+            require_local_date(payload.expiryDateLocal, "expiryDateLocal")
         db = connect()
         lot_id = f"lot-{secrets.token_hex(8)}"
         mov_id = f"mov-{secrets.token_hex(8)}"
@@ -730,7 +848,7 @@ def create_app(
                 append_audit(db, state["bank_id"], Actor(sess["actor_id"], sess["role"]), "RECEIPT_POSTED", lot_id, before, before + 1, {"grams": payload.grams}, entity_type="lot")
             return {"lotId": lot_id, "movementId": mov_id, "distributionEligibility": "HOLD_UNTESTED"}
         except sqlite3.IntegrityError as exc:
-            raise err_resp(400, "DB_INTEGRITY_ERROR", str(exc))
+            raise integrity_err(exc)
         finally:
             db.close()
 
@@ -795,12 +913,7 @@ def create_app(
         x_vg_csrf: Optional[str] = Header(default=None, alias="X-VG-CSRF"),
     ) -> Dict[str, Any]:
         sess = sec.require_session(vg_session, x_vg_csrf, ["coordinator", "administrator"])
-        try:
-            req_dt = date.fromisoformat(payload.requestDateLocal)
-        except ValueError:
-            raise err_resp(422, "INVALID_CALENDAR_DATE", f"Impossible calendar date '{payload.requestDateLocal}'")
-        if req_dt > date.fromisoformat(state["decision_date"]):
-            raise err_resp(422, "FUTURE_DATE_REJECTED", f"requestDateLocal '{payload.requestDateLocal}' exceeds trusted server date '{state['decision_date']}'")
+        require_local_date(payload.requestDateLocal, "requestDateLocal", state["decision_date"])
         db = connect()
         req_id = f"req-{secrets.token_hex(8)}"
         now = utc_now_iso()
@@ -816,7 +929,7 @@ def create_app(
                 append_audit(db, state["bank_id"], Actor(sess["actor_id"], sess["role"]), "REQUEST_CREATED", req_id, before, before + 1, {"requestedGrams": payload.requestedGrams}, entity_type="request")
             return {"requestId": req_id, "receivedOrder": next_ord, "status": "OPEN"}
         except sqlite3.IntegrityError as exc:
-            raise err_resp(400, "DB_INTEGRITY_ERROR", str(exc))
+            raise integrity_err(exc)
         finally:
             db.close()
 
@@ -853,7 +966,7 @@ def create_app(
                 append_audit(db, state["bank_id"], Actor(sess["actor_id"], sess["role"]), "RESERVE_POLICY_VERSIONED", pol_id, before, before + 1, {"reserveGrams": payload.reserveGrams, "version": next_ver}, entity_type="reserve_policy")
             return {"reservePolicyId": pol_id, "policyVersion": next_ver, "reserveGrams": payload.reserveGrams}
         except sqlite3.IntegrityError as exc:
-            raise err_resp(400, "DB_INTEGRITY_ERROR", str(exc))
+            raise integrity_err(exc)
         finally:
             db.close()
 
@@ -929,7 +1042,7 @@ def create_app(
                 )
             return result
         except sqlite3.IntegrityError as exc:
-            raise err_resp(400, "DB_INTEGRITY_ERROR", str(exc))
+            raise integrity_err(exc)
         finally:
             db.close()
 
@@ -972,7 +1085,7 @@ def create_app(
         sec.require_session(vg_session, None, ["viewer", "coordinator", "administrator"], require_csrf=False)
         db = connect()
         try:
-            rows = [dict(r) for r in db.execute("SELECT * FROM audit_events WHERE seed_bank_id=? ORDER BY event_timestamp_utc DESC LIMIT 50;", (state["bank_id"],)).fetchall()]
+            rows = [dict(r) for r in db.execute("SELECT * FROM audit_events WHERE seed_bank_id=? ORDER BY rowid DESC LIMIT 50;", (state["bank_id"],)).fetchall()]
             return {"auditEvents": rows}
         finally:
             db.close()
@@ -1022,7 +1135,7 @@ def create_app(
         except EngineTimeout as exc:
             raise err_resp(504, "ENGINE_TIMEOUT", str(exc))
         except ContractError as exc:
-            raise err_resp(422, "CONTRACT_OR_POLICY_REJECTED", str(exc))
+            raise contract_err("CONTRACT_OR_POLICY_REJECTED", exc)
         finally:
             db.close()
 
@@ -1069,7 +1182,7 @@ def create_app(
                 ).fetchone()
                 if p_row is not None and p_row["proposal_status"] == "APPROVED_APPLIED" and p_row["proposal_mode"] == "ALLOCATION":
                     raise err_resp(409, "PROPOSAL_ALREADY_APPLIED", "Allocation proposal already applied")
-            raise err_resp(422, "APPROVAL_REJECTED", msg)
+            raise contract_err("APPROVAL_REJECTED", exc)
         finally:
             db.close()
 
@@ -1086,7 +1199,7 @@ def create_app(
         except EngineTimeout as exc:
             raise err_resp(504, "ENGINE_TIMEOUT", str(exc))
         except ContractError as exc:
-            raise err_resp(422, "RESERVE_PREVIEW_REJECTED", str(exc))
+            raise contract_err("RESERVE_PREVIEW_REJECTED", exc)
         finally:
             db.close()
 
@@ -1111,7 +1224,7 @@ def create_app(
         except EngineTimeout as exc:
             raise err_resp(504, "ENGINE_TIMEOUT", str(exc))
         except ContractError as exc:
-            raise err_resp(422, "SIMULATION_REJECTED", str(exc))
+            raise contract_err("SIMULATION_REJECTED", exc)
         finally:
             db.close()
 
@@ -1135,7 +1248,7 @@ def create_app(
         except EngineTimeout as exc:
             raise err_resp(504, "ENGINE_TIMEOUT", str(exc))
         except ContractError as exc:
-            raise err_resp(422, "CONSERVATION_REJECTED", str(exc))
+            raise contract_err("CONSERVATION_REJECTED", exc)
         finally:
             db.close()
 
@@ -1252,15 +1365,21 @@ def create_app(
                             (mov_id, state["bank_id"], lid, payload.seasonId, r["grams"], mov_id, sess["actor_id"], r["receivedDate"], r["provenance"], now),
                         )
                     elif tpl == "TPL-04":
-                        tid = f"qt-imp-{secrets.token_hex(8)}"
-                        verdict = "PASSED" if (r["germinated"] / r["sampleSize"]) >= 0.75 else "FAILED"
-                        db.execute(
-                            "INSERT INTO quality_tests VALUES (?,?,?,?,?,?,?,NULL,NULL,0,0,?,?,NULL,?);",
-                            (tid, state["bank_id"], r["lotId"], r["testDate"], r["testMethod"], r["sampleSize"], r["germinated"], sess["actor_id"], verdict, now),
+                        insert_quality_test(
+                            db,
+                            test_id=f"qt-imp-{secrets.token_hex(8)}",
+                            seed_bank_id=state["bank_id"],
+                            lot_id=r["lotId"],
+                            test_date_local=r["testDate"],
+                            test_method=r["testMethod"],
+                            tested_seed_count=r["sampleSize"],
+                            germinated_seed_count=r["germinated"],
+                            pest_damage_observed=r["pestDamage"],
+                            recorded_by=sess["actor_id"],
                         )
                     elif tpl == "TPL-05":
                         max_ord = int(db.execute("SELECT coalesce(max(received_order), 0) FROM seed_requests WHERE seed_bank_id=?;", (state["bank_id"],)).fetchone()[0])
-                        qid = f"req-imp-{r['requestRef']}-{secrets.token_hex(2)}"
+                        qid = f"req-imp-{r['requestRef']}-{secrets.token_hex(8)}"
                         db.execute(
                             "INSERT INTO seed_requests VALUES (?,?,?,?,?,?,?,0,?,'OPEN',?);",
                             (qid, state["bank_id"], r["seasonId"], r["varietyId"], r["farmerCode"], max_ord + 1, r["requestedGrams"], r["requestedDate"], now),
@@ -1294,7 +1413,7 @@ def create_app(
         except ValueError as exc:
             raise err_resp(422, "IMPORT_VALIDATION_FAILED", str(exc))
         except sqlite3.IntegrityError as exc:
-            raise err_resp(400, "DB_INTEGRITY_ERROR", str(exc))
+            raise integrity_err(exc)
         finally:
             db.close()
 

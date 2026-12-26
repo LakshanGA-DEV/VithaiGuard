@@ -13,9 +13,9 @@
 
 **[See it in action](#screenshots)**: screenshots of the app.
 
-<img src="docs/screenshots/live_dashboard.png" alt="VithaiGuard dashboard, live" width="900" />
+<img src="docs/screenshots/dashboard.png" alt="VithaiGuard dashboard" width="900" />
 
-<sub>The running app, captured by the automated browser tests on synthetic demo data.</sub>
+<sub>The running app on made-up demo data.</sub>
 
 </div>
 
@@ -38,29 +38,27 @@ It is designed for the conditions a village seed bank actually has:
 
 | Area | Features |
 |---|---|
-| 📦 Inventory and quality | Seed lots, receipts, germination tests with sample deduction, quarantine, loss and adjustment records |
-| 🤝 Distribution and loans | Farmer requests, seed loans, returns, overdue tracking |
-| 📈 Shortage outlook (M1) | Multi-season simulation with a Wilson confidence interval on germination rates |
+| 📦 Inventory and quality | Seed lots, receipts, germination tests with sample deduction, automatic hold of failed lots, losses and corrections |
+| 🤝 Distribution and loans | Farmer requests by anonymous code, fair sharing, seed loans with due dates. Recording returned seed is built but locked until the repayment rule is approved |
+| 📈 Shortage outlook (M1) | Plays out many possible seasons from your own assumptions and reports the chance of running short, with a 95% range |
 | ⚖️ Fair allocation (M2) | Shares scarce seed by the **fraction of each request** that can be met. Simple cases use proportional shares with exact largest-remainder rounding to whole grams. With minimum amounts or packet sizes, an exact **max-min** method raises the worst-served request's fraction as high as possible first |
 | 🛡️ Conservation reserve (M3) | Seed that is never offered for distribution, so a variety cannot be lent out of existence |
 | 🌱 Regeneration (M4) | Shortlist of varieties that need to be grown out again soon |
-| 📑 Reports and backup | CSV and XLSX import and export, typed SQLite backups with a verified restore, and a tamper-evident audit log |
+| 📑 Reports and backup | CSV and Excel import with a check before saving, CSV export, verified backup and restore, and a tamper-evident history |
 
 Every allocation comes with a plain-language explanation of *why* each farmer received that amount.
 
 ## Screenshots
 
-**From the running app** (captured after each passing browser test; all 24 are in [`docs/screenshots/app/`](docs/screenshots/app/)):
+All pictures are from the running app on made-up demo data.
 
-| Live dashboard (v0.9.3 interface) | Live fair allocation (two-thirds of every request met, reserve protected) |
+| Fair sharing: two-thirds of every request met, reserve protected | Forecast from assumptions you can change |
 |---|---|
-| <img src="docs/screenshots/live_dashboard.png" width="420" alt="Live dashboard" /> | <img src="docs/screenshots/live_allocation.png" width="420" alt="Live allocation" /> |
+| <img src="docs/screenshots/fair_share.png" width="420" alt="Fair sharing screen" /> | <img src="docs/screenshots/forecast.png" width="420" alt="Planning and forecast screen" /> |
 
-**Design previews** (real stylesheet, synthetic sample values):
-
-| Tamil interface | Approval dialog | Phone width |
+| Tamil interface | Stock and germination tests | On a phone-sized screen |
 |---|---|---|
-| <img src="docs/screenshots/design_preview_dashboard_ta.png" width="300" alt="Tamil dashboard preview" /> | <img src="docs/screenshots/design_preview_approval_dialog.png" width="300" alt="Approval dialog preview" /> | <img src="docs/screenshots/design_preview_mobile.png" width="140" alt="Mobile preview" /> |
+| <img src="docs/screenshots/dashboard_tamil.png" width="300" alt="Dashboard in Tamil" /> | <img src="docs/screenshots/inventory.png" width="300" alt="Inventory screen" /> | <img src="docs/screenshots/phone_dashboard.png" width="150" alt="Dashboard at phone width" /> |
 
 ## Built to be trusted
 
@@ -69,49 +67,38 @@ Every allocation comes with a plain-language explanation of *why* each farmer re
 - **Synthetic data only:** the prototype ships with invented demo data, and a banner on every screen says so.
 - **Honest status:** what has and has not been verified is tracked in [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
 
-## Quick start (macOS or Linux)
+## Quick start
 
-You need Python 3.11+ and Node.js 20+.
+You need Python 3.11+ and Node.js 20+. Internet is needed only for the first start.
 
 ```bash
 git clone https://github.com/LakshanGA-DEV/VithaiGuard.git
-cd VithaiGuard/app
-
-# 1. Backend environment, kept outside the repository
-python3 -m venv ~/vg_venv
-source ~/vg_venv/bin/activate
-pip install -r backend/requirements-pydantic2.txt
-
-# 2. Build the interface
-(cd frontend && npm ci && npm run build)
-
-# 3. Start the app with synthetic demo data
-python3 launcher/start_local.py --demo-profile default --port 8765 --data-dir ~/vithaiguard_data
+cd VithaiGuard
+python3 start.py
 ```
 
-Open the address the launcher prints, paste the one-time launcher token within 5 minutes (restart the launcher if it expires), then set the coordinator and administrator credentials.
+On Windows, use `py start.py` in the last step. (Tested on Linux; earlier versions were also verified on macOS. Windows has not been tested yet.)
+
+The browser opens already signed in to view. Choose a coordinator PIN and an administrator passphrase, unlock a role, and follow the "What to do next" list. Your data and the Python packages stay in `~/.vithaiguard`; delete that folder to start fresh.
+
+`python3 start.py --profile default` shows a bank that gives seed only in whole 1 kg packets. Manual steps are in [app/INSTALL_AND_VERIFY.md](app/INSTALL_AND_VERIFY.md).
 
 ## Verifying it yourself
 
 ```bash
-cd VithaiGuard/app && source ~/vg_venv/bin/activate
+cd VithaiGuard/app
+python3 -m venv ~/vg_venv && source ~/vg_venv/bin/activate
+pip install -r backend/requirements-pydantic2.txt
 bash scripts/run_backend_tests.sh            # every Python suite, one PASS/FAIL line each
-bash scripts/owner_host_frontend_verify.sh   # manifest, typecheck, unit tests, build, 24 browser tests
+bash scripts/owner_host_frontend_verify.sh   # manifest, typecheck, unit tests, build, browser tests
 bash scripts/run_dependency_audit.sh         # npm audit and pip-audit (needs internet)
 ```
-
-### Capturing real screenshots
-
-```bash
-VG_DEMO_SCREENSHOTS_DIR="$HOME/VithaiGuard/docs/screenshots/app" bash scripts/owner_host_frontend_verify.sh
-```
-
-A screenshot is saved after each browser test that **passes**, so every image shows a verified state of the running app.
 
 ## Project structure
 
 ```
 VithaiGuard/
+├── start.py                  One command to start the app
 ├── app/                      The application (everything runs from here)
 │   ├── backend/              FastAPI service, ledger rules, security, backup and recovery
 │   ├── engine/bridge_v04/    Mathematical engine (M1–M4) and its own test suite
@@ -122,9 +109,8 @@ VithaiGuard/
 │   └── scripts/              Verification, manifest and audit scripts
 ├── docs/
 │   ├── PROJECT_EXPLAINED.md  The whole project in plain language
-│   ├── application/          RIDE 2027 application dossier
-│   ├── design/               UI design preview
-│   ├── engineering/          Checklist, security review, reference inventory
+│   ├── engineering/          Checklist, security review, Tamil review lists
+│   ├── project-lead/         Recorded project decisions
 │   ├── release/              Release status and artifact identities
 │   └── screenshots/          Images used in this README
 ├── LICENSE                   MIT
@@ -133,17 +119,18 @@ VithaiGuard/
 
 ## Current status
 
-**v0.9.3: research prototype with the redesigned "Vithai Intelligence" interface, fully verified on the owner's Mac (7 December 2026). Authorized by the project lead for a competition demo on synthetic data only (decision D31); not authorized for production or real farmer data.**
+**v0.9.4: research prototype for a competition demo on synthetic data only. Not authorized for production or real farmer data.**
 
-| Check | Result |
+| Check (26 December 2026, Linux) | Result |
 |---|---|
-| Backend and engine suites | 18/18 pass |
-| Browser acceptance (real Chrome, two demo profiles) | 24/24 pass |
-| Security tests (headers, SQL injection, lockout) | Pass |
+| Backend and engine suites | 20/20 pass |
+| Unit tests of the interface | 11/11 pass |
+| Browser tests (Chromium, two demo profiles) | 26/26 pass |
 | Dependency audit (`pip-audit`, `npm audit`) | No known vulnerabilities |
-| Source manifest before and after the run | 227/227 |
 
-All 31 project-lead decisions are recorded in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md); the Wilson correction (D22) awaits a faculty review. Not done yet: field validation with a real seed bank and the Tamil review (25 flagged entries and 41 new labels). Details: [docs/release/RELEASE_STATUS.md](docs/release/RELEASE_STATUS.md).
+v0.9.3 passed the full verification on macOS on 7 December 2026; v0.9.4 still has to be rerun there. What changed is in [app/CHANGELOG.md](app/CHANGELOG.md).
+
+**Limits to know about:** no field test with a real seed bank yet; the Tamil text needs a review by a native speaker who knows agriculture (392 new or reworded strings and 25 flagged terms); the 95% range of the forecast can be slightly off at the extremes, and its correction awaits a faculty review (D22); one computer only; the demo runs on a fixed date (3 December 2026) so results can be repeated. Project decisions are recorded in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md).
 
 ## Roadmap
 
@@ -154,15 +141,10 @@ All 31 project-lead decisions are recorded in [docs/project-lead/DECISIONS.md](d
 ## Documentation
 
 - [docs/PROJECT_EXPLAINED.md](docs/PROJECT_EXPLAINED.md): the full explanation, from problem to maths to code
-- [docs/project-lead/](docs/project-lead/): decision sheet, organiser email, Tamil review request, interview guide and demo script
-- [docs/application/RIDE_2027_APPLICATION_DOSSIER_DRAFT.md](docs/application/RIDE_2027_APPLICATION_DOSSIER_DRAFT.md): RIDE 2027 application draft
+- [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md): recorded project decisions
 - [docs/engineering/SECURITY_REVIEW.md](docs/engineering/SECURITY_REVIEW.md): threat model and findings
 - [docs/engineering/EXECUTION_CHECKLIST.md](docs/engineering/EXECUTION_CHECKLIST.md): engineering checklist
 - [app/INSTALL_AND_VERIFY.md](app/INSTALL_AND_VERIFY.md): detailed installation and test commands
-
-## How it was built
-
-VithaiGuard was designed and directed by Lakshan G A. AI coding assistants were used for parts of the implementation, testing and documentation. Every claim in this repository is meant to be checkable with the scripts above.
 
 ## License
 

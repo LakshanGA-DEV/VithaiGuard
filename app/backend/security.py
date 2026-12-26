@@ -184,6 +184,9 @@ class SecurityManager:
                 status_code=401,
                 detail={"errorCode": "SESSION_EXPIRED", "message": "Local session expired; re-authenticate"},
             )
+        # Idle timeout: work in progress keeps the session alive. Signing in again needs a restart, so a fixed
+        # one-hour limit would interrupt a coordinator in the middle of a distribution day.
+        sess["expires_at"] = time.time() + self.session_ttl_seconds
         if require_csrf:
             if not x_vg_csrf or not hmac.compare_digest(x_vg_csrf, sess["csrf"]):
                 raise HTTPException(

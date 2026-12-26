@@ -19,6 +19,7 @@ import hashlib
 import io
 import re
 import sqlite3
+import unicodedata
 import zipfile
 from datetime import date, datetime, timezone
 from fractions import Fraction
@@ -31,10 +32,38 @@ MAX_ROWS = 2000
 MAX_XLSX_UNCOMPRESSED_BYTES = 10 * 1024 * 1024
 
 FORBIDDEN_PII_HEADERS = {
-    "phone", "phone_number", "mobile", "aadhaar", "aadhar", "email", "address",
+    "phone", "phone_number", "phone_no", "mobile", "mobile_number", "mobile_no", "whatsapp",
+    "aadhaar", "aadhar", "aadhaar_number", "aadhar_number", "aadhaar_no", "email", "email_id", "address",
+    "farmer_name", "father_name", "village_address", "account_number",
     "bank_account", "ifsc", "pan", "voter_id", "ration_card", "dob", "date_of_birth",
-    "தொலைபேசி", "ஆதார்", "முகவரி", "மின்னஞ்சல்",
+    "தொலைபேசி", "ஆதார்", "முகவரி", "மின்னஞ்சல்", "விவசாயி_பெயர்",
 }
+
+MAX_QUANTITY_GRAMS = 10**9
+_PLAIN_NUMBER = re.compile(r"[+-]?\d{1,15}(\.\d{1,12})?")
+TEST_METHODS = {"RAG_DOLL_CLOTH", "SAND_TRAY", "BLOTTING_PAPER", "LAB_CERTIFIED", "OTHER"}
+IMPORT_LOT_STATUSES = {"HOLD_UNTESTED", "QUARANTINED", "DAMAGED", "EXPIRED", "CONSERVATION_ONLY"}
+IMPORT_SOURCE_TYPES = {"OPENING_COUNT", "EXTERNAL_RECEIPT"}
+_YES = {"1", "true", "yes", "y", "ஆம்"}
+_NO = {"", "0", "false", "no", "n", "இல்லை"}
+
+
+def _header_key(raw: str) -> str:
+    """'Lot Code', 'lot-code' and 'LOT_CODE' are the same column."""
+    return re.sub(r"[\s\-]+", "_", unicodedata.normalize("NFC", raw).strip()).lower()
+
+
+def _cell_text(value: Any) -> str:
+    """Spreadsheet cell as text. Excel stores typed dates as date-times and whole numbers as 100.0."""
+    if value is None:
+        return ""
+    if isinstance(value, datetime):
+        return value.date().isoformat() if value.time() == datetime.min.time() else value.isoformat(sep=" ")
+    if isinstance(value, date):
+        return value.isoformat()
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return unicodedata.normalize("NFC", str(value)).strip()
 
 BILINGUAL_HEADER_MAP: Dict[str, str] = {
     # English canonical & aliases
@@ -79,6 +108,8 @@ BILINGUAL_HEADER_MAP: Dict[str, str] = {
     "காரணம்": "reason_text",
 }
 
+_HEADERS_BY_KEY = {_header_key(k): v for k, v in BILINGUAL_HEADER_MAP.items()}
+
 UNIT_MULTIPLIERS_GRAMS: Dict[str, int] = {
     "g": 1, "gm": 1, "gram": 1, "grams": 1, "கிராம்": 1,
     "kg": 1000, "kgs": 1000, "kilogram": 1000, "kilograms": 1000, "கிலோ": 1000,
@@ -105,14 +136,16 @@ def exact_grams_from_unit(val_str: Any, unit_str: Any, *, allow_zero: bool = Fal
     u = str(unit_str or "").strip().lower()
     if u not in UNIT_MULTIPLIERS_GRAMS:
         return None, f"UNSUPPORTED_UNIT:{unit_str}"
-    try:
-        frac = Fraction(str(val_str).strip()) * UNIT_MULTIPLIERS_GRAMS[u]
-    except (ValueError, ZeroDivisionError):
+    # Plain decimals only: exponents such as 1e999999999 would freeze the computer while expanding.
+    if not _PLAIN_NUMBER.fullmatch(str(val_str).strip()):
         return None, f"INVALID_NUMBER:{val_str}"
+    frac = Fraction(str(val_str).strip()) * UNIT_MULTIPLIERS_GRAMS[u]
     if frac < 0 or (frac == 0 and not allow_zero):
         return None, "NEGATIVE_QUANTITY" if frac < 0 else "NON_POSITIVE_QUANTITY"
     if frac.denominator != 1:
         return None, f"FRACTIONAL_GRAMS_REJECTED:{val_str} {unit_str}"
+    if frac > MAX_QUANTITY_GRAMS:
+        return None, "QUANTITY_TOO_LARGE"
     return int(frac.numerator), None
 
 
@@ -122,14 +155,21 @@ def _parse_csv_bytes(raw: bytes) -> Tuple[List[str], List[Dict[str, str]]]:
     except UnicodeDecodeError as exc:
         raise ValueError(f"Invalid UTF-8 encoding: {exc}") from exc
     reader = csv.DictReader(io.StringIO(text))
-    if not reader.fieldnames:
-        raise ValueError("Empty CSV header")
-    headers = [h.strip() for h in reader.fieldnames if h is not None]
-    rows: List[Dict[str, str]] = []
-    for idx, row in enumerate(reader, start=1):
-        if idx > MAX_ROWS:
-            raise ValueError(f"Row limit exceeded (max {MAX_ROWS})")
-        rows.append({(k or "").strip(): (v or "").strip() for k, v in row.items()})
+    try:
+        if not reader.fieldnames:
+            raise ValueError("Empty CSV header")
+        headers = [h.strip() for h in reader.fieldnames if h is not None]
+        rows: List[Dict[str, str]] = []
+        for idx, row in enumerate(reader, start=1):
+            if idx > MAX_ROWS:
+                raise ValueError(f"Row limit exceeded (max {MAX_ROWS})")
+            if None in row:
+                raise ValueError(f"Row {idx} has more values than the header row has columns")
+            clean = {(k or "").strip(): unicodedata.normalize("NFC", v or "").strip() for k, v in row.items()}
+            if any(clean.values()):
+                rows.append(clean)
+    except csv.Error as exc:
+        raise ValueError(f"The CSV file could not be read: {exc}") from exc
     return headers, rows
 
 
@@ -146,9 +186,14 @@ def _parse_xlsx_bytes(raw: bytes) -> Tuple[List[str], List[Dict[str, str]]]:
     except zipfile.BadZipFile as exc:
         raise ValueError("Corrupted or invalid XLSX archive") from exc
 
-    wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=False)
+    try:
+        wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True, data_only=False)
+    except Exception as exc:  # openpyxl raises many types for damaged or non-Excel archives
+        raise ValueError("This file is not a readable Excel workbook") from exc
     try:
         ws = wb.active
+        if not hasattr(ws, "iter_rows"):
+            raise ValueError("The first sheet of the workbook has no table")
         it = ws.iter_rows(values_only=True)
         try:
             header_row = next(it)
@@ -163,7 +208,7 @@ def _parse_xlsx_bytes(raw: bytes) -> Tuple[List[str], List[Dict[str, str]]]:
                 continue
             row_dict: Dict[str, str] = {}
             for h, v in zip(headers, vals):
-                s = "" if v is None else str(v).strip()
+                s = _cell_text(v)
                 if s.startswith("="):
                     raise ValueError(f"Spreadsheet formula rejected at row {idx}, column {h} (formula evaluation is disabled)")
                 row_dict[h] = s
@@ -230,13 +275,16 @@ def preview_import_payload(
 
     # PII column check
     for h in raw_headers:
-        if h.strip().lower() in FORBIDDEN_PII_HEADERS:
+        if _header_key(h) in FORBIDDEN_PII_HEADERS:
             raise ValueError(f"FORBIDDEN_PII_COLUMN: '{h}' is not permitted in seed bank imports")
 
     header_mapping = {}
     canonical_headers = []
     for h in raw_headers:
-        canon = BILINGUAL_HEADER_MAP.get(h, BILINGUAL_HEADER_MAP.get(h.lower(), h.lower()))
+        key = _header_key(h)
+        canon = _HEADERS_BY_KEY.get(key, key)
+        if canon and canon in canonical_headers:
+            raise ValueError(f"Column '{canon}' appears more than once")
         header_mapping[h] = canon
         canonical_headers.append(canon)
 
@@ -254,12 +302,15 @@ def preview_import_payload(
     variety_ids = {r[0] for r in db.execute("SELECT variety_id FROM seed_varieties WHERE seed_bank_id=?;", (seed_bank_id,)).fetchall()}
     seasons = {r[0]: r[1] for r in db.execute("SELECT season_code, season_id FROM agricultural_seasons WHERE seed_bank_id=?;", (seed_bank_id,)).fetchall()}
     lots_by_code = {r[0]: r[1] for r in db.execute("SELECT lot_code, lot_id FROM seed_lots WHERE seed_bank_id=?;", (seed_bank_id,)).fetchall()}
+    lot_intake = {r[0]: r[1] for r in db.execute("SELECT lot_id, intake_date_local FROM seed_lots WHERE seed_bank_id=?;", (seed_bank_id,)).fetchall()}
     lot_balances = {
         r[0]: int(r[1])
         for r in db.execute("SELECT lot_id, coalesce(sum(delta_grams), 0) FROM stock_movements WHERE seed_bank_id=? GROUP BY lot_id;", (seed_bank_id,)).fetchall()
     }
 
     errors: List[Dict[str, Any]] = []
+    if not raw_rows:
+        errors.append({"row": 0, "field": "file", "code": "NO_ROWS", "message": "The file has a header but no rows"})
     warnings: List[Dict[str, Any]] = []
     normalized_rows: List[Dict[str, Any]] = []
     seen_identities: Dict[str, int] = {}
@@ -280,7 +331,15 @@ def preview_import_payload(
 
         # Row-level template validation
         norm: Dict[str, Any] = {"rowNumber": idx, "provenance": prov}
+
+        def row_error(field: str, code: str, message: str) -> None:
+            errors.append({"row": idx, "field": field, "code": code, "message": message})
+
         if tpl == "LEGACY_LOT_CSV":
+            if not row["lot_code"]:
+                row_error("lot_code", "MISSING_LOT_CODE", "The lot code is empty")
+            elif row["lot_code"] in lots_by_code:
+                row_error("lot_code", "LOT_CODE_ALREADY_USED", f"Lot code {row['lot_code']} is already in the store")
             vid = row["variety_id"]
             if vid not in variety_ids:
                 errors.append({"row": idx, "field": "variety_id", "code": "UNKNOWN_VARIETY", "message": f"Unknown variety_id {vid}"})
@@ -296,6 +355,16 @@ def preview_import_payload(
             ident = f"LEGACY:{row['lot_id']}:{row['lot_code']}"
 
         elif tpl == "TPL-01":
+            if not row["lot_code"]:
+                row_error("lot_code", "MISSING_LOT_CODE", "The lot code is empty")
+            elif row["lot_code"] in lots_by_code:
+                row_error("lot_code", "LOT_CODE_ALREADY_USED", f"Lot code {row['lot_code']} is already in the store")
+            lot_status = (row.get("lot_status") or "HOLD_UNTESTED").upper()
+            if lot_status not in IMPORT_LOT_STATUSES:
+                row_error("lot_status", "INVALID_LOT_STATUS", "New lots start on hold; a passed germination test makes them ready to give out")
+            source_type = (row.get("source_type") or "EXTERNAL_RECEIPT").upper()
+            if source_type not in IMPORT_SOURCE_TYPES:
+                row_error("source_type", "INVALID_SOURCE_TYPE", f"Unknown source type {source_type}")
             vc = row["variety_code"]
             if vc not in varieties:
                 errors.append({"row": idx, "field": "variety_code", "code": "UNKNOWN_VARIETY", "message": f"Unknown variety_code {vc}"})
@@ -312,8 +381,8 @@ def preview_import_payload(
                 varietyId=varieties.get(vc),
                 grams=g,
                 receivedDate=row["received_date"],
-                sourceType=row.get("source_type") or "EXTERNAL_RECEIPT",
-                lotStatus=row.get("lot_status") or "HOLD_UNTESTED",
+                sourceType=source_type,
+                lotStatus=lot_status,
             )
             ident = f"TPL-01:{row['lot_code']}"
 
@@ -322,10 +391,18 @@ def preview_import_payload(
             if lc not in lots_by_code:
                 errors.append({"row": idx, "field": "lot_code", "code": "UNKNOWN_LOT", "message": f"Unknown lot_code {lc}"})
             _validate_iso_date_bound(row.get("test_date"), as_of, "test_date", idx, errors)
+            if lc in lots_by_code and str(row.get("test_date") or "") < lot_intake[lots_by_code[lc]]:
+                row_error("test_date", "TEST_BEFORE_INTAKE", "The test date is before the day this lot arrived")
+            method = (row.get("test_method") or "").upper()
+            if method not in TEST_METHODS:
+                row_error("test_method", "INVALID_TEST_METHOD", f"Use one of: {', '.join(sorted(TEST_METHODS))}")
+            pest = (row.get("pest_damage_observed") or "").lower()
+            if pest not in _YES | _NO:
+                row_error("pest_damage_observed", "INVALID_YES_NO", "Write yes or no")
             try:
                 ss = int(row["sample_size_seeds"])
                 gs = int(row["germinated_seeds"])
-                if ss <= 0 or gs < 0 or gs > ss:
+                if ss <= 0 or ss > 100000 or gs < 0 or gs > ss:
                     errors.append({"row": idx, "field": "sample_size_seeds", "code": "INVALID_GERMINATION_COUNTS", "message": "Invalid sample/germinated counts"})
             except ValueError:
                 errors.append({"row": idx, "field": "sample_size_seeds", "code": "INVALID_INTEGER", "message": "Non-integer seed count"})
@@ -335,7 +412,8 @@ def preview_import_payload(
             norm.update(
                 lotId=lots_by_code.get(lc),
                 testDate=row["test_date"],
-                testMethod=row["test_method"],
+                testMethod=method,
+                pestDamage=pest in _YES,
                 sampleSize=ss,
                 germinated=gs,
                 sourceEventId=src_ev_id,
@@ -356,6 +434,8 @@ def preview_import_payload(
             if gerr:
                 errors.append({"row": idx, "field": "requested_qty_value", "code": gerr, "message": gerr})
             req_ref = str(row.get("request_ref") or "").strip()
+            if len(str(row.get("farmer_code") or "")) < 2:
+                row_error("farmer_code", "GROUP_CODE_TOO_SHORT", "The farmer or group code needs at least 2 characters")
             src_ev_id = str(row.get("source_event_id") or req_ref).strip() or None
             src_ns = str(row.get("source_namespace") or "default").strip() or "default"
             norm.update(
@@ -379,7 +459,9 @@ def preview_import_payload(
             g, gerr = exact_grams_from_unit(row["loss_qty_value"], row["quantity_unit"])
             if gerr:
                 errors.append({"row": idx, "field": "loss_qty_value", "code": gerr, "message": gerr})
-            elif lid:
+            if len(row["reason_text"]) < 3:
+                row_error("reason_text", "REASON_TOO_SHORT", "Please write a reason of at least 3 characters")
+            if lid and not gerr:
                 cumulative_loss[lid] = cumulative_loss.get(lid, 0) + g
                 if cumulative_loss[lid] > lot_balances.get(lid, 0):
                     errors.append(

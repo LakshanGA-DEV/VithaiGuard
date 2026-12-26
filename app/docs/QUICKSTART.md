@@ -1,5 +1,7 @@
 # VithaiGuard v0.7.0 — Quick-Start & Reproducible Installation Guide
 
+**Shortest way:** from the repository root run `python3 start.py` (Windows: `py start.py`). It prepares everything, starts the app and opens the browser. The manual steps are below.
+
 ## Prerequisites
 - Python 3.11+ (tested on Python 3.11.2, SQLite 3.40.1)
 - For optional React/TypeScript rebuild on owner machine: Node.js 18+ and `npm`

@@ -2,7 +2,7 @@ import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: /playwright_acceptance\.spec\.ts/,
+  testMatch: /\.spec\.ts$/,
   timeout: 60_000,
   retries: 0,
   workers: 1,

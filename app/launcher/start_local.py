@@ -11,6 +11,9 @@ import argparse
 import signal
 import socket
 import sys
+import threading
+import time
+import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,7 +70,20 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=300.0,
         help="Lifetime of the single-use launcher token in seconds (SEC-02; default 300, approved by the project lead as D15 on 7 Dec 2026)",
     )
+    parser.add_argument(
+        "--open-browser",
+        action="store_true",
+        help="Open the default browser already signed in to view (the one-time code travels after '#', which browsers never send)",
+    )
     return parser.parse_args(argv)
+
+
+def _open_browser_when_ready(server: uvicorn.Server, url: str) -> None:
+    for _ in range(100):
+        if server.started:
+            webbrowser.open(url)
+            return
+        time.sleep(0.1)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     eff_profile = app.state.vg["demo_profile"]
 
     print("=" * 72)
-    print("VithaiGuard v0.9.3 — Offline Localhost Synthetic Candidate")
+    print("VithaiGuard v0.9.4 — Offline Localhost Synthetic Candidate")
     print(f"  URL            : http://127.0.0.1:{port}")
     print(f"  Demo Profile   : {eff_profile}")
     print(f"  UI Mode        : {ui_mode}")
@@ -120,6 +136,8 @@ def main(argv: list[str] | None = None) -> int:
 
     signal.signal(signal.SIGINT, _handle_sig)
     signal.signal(signal.SIGTERM, _handle_sig)
+    if args.open_browser:
+        threading.Thread(target=_open_browser_when_ready, args=(server, f"http://127.0.0.1:{port}/#start={token}"), daemon=True).start()
     server.run()
     return 0
 

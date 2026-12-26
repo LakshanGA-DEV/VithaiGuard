@@ -1,3 +1,9 @@
+# VithaiGuard v0.9.4 — Current State (26 December 2026)
+
+- **v0.9.4** fixes the bugs found in a full audit, completes the workflow for new varieties and partly filled requests, and puts the interface in plain words. Backend 20/20, unit 11/11, Playwright 26/26 on Linux. The engine, schema and locked policies are unchanged. **The macOS owner-host run is still to be done.** Competition demo on synthetic data only (D31).
+
+---
+
 # VithaiGuard v0.9.3 — Current State (7 December 2026)
 
 - **v0.9.3** redesigns the interface (sidebar shell and "Vithai Intelligence" dashboard on real data). **Owner Mac verdict PASS** on `bd7ce2d`: backend 18/18, Playwright 24/24, manifest 227/227. Follow-ups re-verified (PASS on `19ddfb8`). **Release decision (D31): authorized as a competition demo on synthetic data only.** D15 (300 s launcher token expiry) added afterwards; one more owner-host run needed.

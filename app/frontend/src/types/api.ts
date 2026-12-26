@@ -6,6 +6,9 @@ export interface SeasonRecord {
   season_code: string;
   season_name_en?: string;
   season_name_ta?: string;
+  season_type?: string;
+  local_start_date?: string;
+  local_end_date?: string;
   start_date_local?: string;
   end_date_local?: string;
 }
@@ -70,7 +73,8 @@ export interface LoanRecord {
 
 export interface AuditEventRecord {
   event_id?: string;
-  event_type?: string;
+  audit_id?: string;
+  action_type?: string;
   entity_type?: string;
   entity_id?: string;
   actor_id?: string;
@@ -86,6 +90,7 @@ export interface OperationalSnapshot {
   bank: {
     seed_bank_id: string;
     name_en: string;
+    name_ta?: string;
     global_revision: number;
   };
   seasons: SeasonRecord[];

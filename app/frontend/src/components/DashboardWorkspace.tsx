@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { vithaiApi } from "../api/client";
 import type { LoanRecord, OperationalSnapshot, SeedRequestRecord } from "../types/api";
 import { Icon } from "./icons";
+import { codeLabel, grams, varietyName } from "./ui";
 
 type Translate = (k: string, fb?: string, params?: Record<string, string | number>) => string;
 
@@ -13,12 +14,15 @@ export interface SimulationRun {
   seed: number;
   numPaths: number;
   ranAtIso: string;
+  /** True when the run had one fixed scenario, so its result is yes/no rather than a probability. */
+  fixedScenario?: boolean;
   result: Record<string, unknown>;
 }
 
 interface Props {
   snapshot: OperationalSnapshot | null;
   simulationRuns?: SimulationRun[];
+  onNavigate?: (tab: "inventory" | "distribution" | "planning" | "reports") => void;
   t: Translate;
 }
 
@@ -64,10 +68,51 @@ function pct(part: number, whole: number): number {
 /** Season whose date range contains the snapshot date, else the first season. */
 export function currentSeasonId(snapshot: OperationalSnapshot): string | null {
   const day = snapshot.asOfDateLocal;
-  const hit = snapshot.seasons.find(
-    (s) => s.start_date_local && s.end_date_local && s.start_date_local <= day && day <= s.end_date_local
-  );
+  const hit = snapshot.seasons.find((s) => {
+    const start = s.local_start_date ?? s.start_date_local;
+    const end = s.local_end_date ?? s.end_date_local;
+    return !!start && !!end && start <= day && day <= end;
+  });
   return (hit ?? snapshot.seasons[0])?.season_id ?? null;
+}
+
+export interface VarietyBalance {
+  varietyId: string;
+  physical: number;
+  usable: number;
+  reserve: number;
+  demand: number;
+  shortfall: number;
+}
+
+/**
+ * Stock against demand, worked out one variety at a time: spare seed of one variety
+ * cannot meet a request for another, and each variety keeps its own reserve.
+ */
+export function computeVarietyBalances(snapshot: OperationalSnapshot, seasonId: string | null): VarietyBalance[] {
+  const rows = new Map<string, VarietyBalance>();
+  const row = (id: string) => {
+    let r = rows.get(id);
+    if (!r) {
+      r = { varietyId: id, physical: 0, usable: 0, reserve: 0, demand: 0, shortfall: 0 };
+      rows.set(id, r);
+    }
+    return r;
+  };
+  snapshot.varieties.forEach((v) => row(v.variety_id));
+  snapshot.lots.forEach((l) => {
+    row(l.variety_id).physical += l.physical_mass_grams;
+    row(l.variety_id).usable += l.eligible_unreserved_grams;
+  });
+  snapshot.reserves
+    .filter((r) => (seasonId === null || r.season_id === seasonId) && (r.is_active === undefined || Number(r.is_active) === 1))
+    .forEach((r) => {
+      row(String(r.variety_id)).reserve += num(r.reserve_grams) ?? 0;
+    });
+  snapshot.requests.forEach((q) => {
+    row(q.variety_id).demand += computeRemainingRequestGrams(q);
+  });
+  return [...rows.values()].map((r) => ({ ...r, shortfall: Math.max(0, r.demand - Math.max(0, r.usable - r.reserve)) }));
 }
 
 const Gauge: React.FC<{ percent: number; label: string; tone: "good" | "warn" }> = ({ percent, label, tone }) => {
@@ -136,7 +181,7 @@ const ForecastChart: React.FC<{ stats: Array<Record<string, unknown>>; t: Transl
   );
 };
 
-export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns = [], t }) => {
+export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns = [], onNavigate, t }) => {
   const [reserve, setReserve] = useState<Record<string, unknown> | null>(null);
   const revision = snapshot?.bank.global_revision;
   const bankId = snapshot?.bank.seed_bank_id;
@@ -179,14 +224,12 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
   const openDemand = openRequests.reduce((a, r) => a + computeRemainingRequestGrams(r), 0);
   const loansDue = snapshot.loans.reduce((a, l) => a + computeOutstandingLoanGrams(l), 0);
   const heldLots = snapshot.lots.filter((l) => l.distribution_eligibility !== "ELIGIBLE");
-  const untestedLots = snapshot.lots.filter((l) => l.quality_test_status !== "PASSED");
+  const untestedLots = snapshot.lots.filter((l) => l.quality_test_status === "UNTESTED" || l.quality_test_status === "STALE");
   const seasonId = currentSeasonId(snapshot);
-  const reserveTotal = snapshot.reserves
-    .filter((r) => (seasonId === null || r.season_id === seasonId) && (r.is_active === undefined || Number(r.is_active) === 1))
-    .reduce((a, r) => a + (num(r.reserve_grams) ?? 0), 0);
-  const aboveReserve = Math.max(0, usable - reserveTotal);
-  const shortfall = Math.max(0, openDemand - aboveReserve);
-  const maxLot = Math.max(1, ...snapshot.lots.map((l) => l.physical_mass_grams));
+  const balances = computeVarietyBalances(snapshot, seasonId);
+  const reserveTotal = balances.reduce((a, r) => a + r.reserve, 0);
+  const shortfall = balances.reduce((a, r) => a + r.shortfall, 0);
+  const maxBalance = Math.max(1, ...balances.map((r) => Math.max(r.physical, r.demand)));
 
   // Astra M3 reserve check (planning default variety and season)
   const m3in = asRecord(reserve?.input);
@@ -203,10 +246,44 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
     .map(asRecord)
     .filter((s): s is Record<string, unknown> => s !== null);
   const latestRisk = latest ? num(latest.result.horizonAnyShortageProb) : null;
-  const varietyName = (id: string) => snapshot.varieties.find((v) => v.variety_id === id)?.name_en ?? id;
+  const nameOf = (id: string) => varietyName(t, snapshot.varieties, id);
+
+  // What a coordinator should do next, worked out from the records.
+  const steps: Array<{ key: string; text: string; action: string; tab: "inventory" | "distribution" | "planning" | "reports" }> = [];
+  if (untestedLots.length > 0) {
+    steps.push({ key: "test", tab: "inventory", text: t("next.test", "{count} lot(s) need a germination test before the seed can be given out.", { count: untestedLots.length }), action: t("next.test_action", "Record a test") });
+  }
+  const partly = openRequests.filter((r) => r.request_status === "FULFILLED_PARTIAL").length;
+  const waiting = openRequests.length - partly;
+  const noReserve = balances.filter((b) => b.physical + b.demand > 0 && !snapshot.reserves.some((r) => r.variety_id === b.varietyId && Number(r.is_active) === 1)).length;
+  if (noReserve > 0) {
+    steps.push({ key: "reserve", tab: "planning", text: t("next.reserve", "{count} variety(ies) have no reserve yet. An administrator sets it before the seed can be shared.", { count: noReserve }), action: t("next.reserve_action", "Set the reserve") });
+  }
+  if (partly > 0) {
+    steps.push({ key: "partly", tab: "distribution", text: t("next.partly", "{count} request(s) got only part of the seed. Close them before sharing that variety again.", { count: partly }), action: t("next.partly_action", "Review requests") });
+  }
+  if (waiting > 0) {
+    steps.push({ key: "share", tab: "distribution", text: t("next.share", "{count} farmer request(s) are waiting. Get a fair-share suggestion and approve it.", { count: waiting }), action: t("next.share_action", "Share out seed") });
+  }
+  if (simulationRuns.length === 0) {
+    steps.push({ key: "forecast", tab: "planning", text: t("next.forecast", "Check whether seed could run short in the coming seasons."), action: t("next.forecast_action", "Run a forecast") });
+  }
+  steps.push({ key: "backup", tab: "reports", text: t("next.backup", "Keep a safe copy of your records after the day's work."), action: t("next.backup_action", "Back up") });
 
   return (
     <section id="tab-dashboard" role="tabpanel" aria-label={t("nav.dashboard", "Dashboard")} className="dash">
+      <div className="card next-steps">
+        <h2>{t("next.title", "What to do next")}</h2>
+        <ol>
+          {steps.map((s) => (
+            <li key={s.key}>
+              <span>{s.text}</span>
+              <button type="button" className="btn btn-secondary" onClick={() => onNavigate?.(s.tab)}>{s.action}</button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
       <div className="dash-kpis" id="kpi-container">
         <div className="dash-kpi tone-green">
           <span className="dash-kpi-icon"><Icon name="sprout" size={26} /></span>
@@ -237,7 +314,7 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
           <div>
             <div className="dash-kpi-label">{t("dash.shortfall_now", "Shortfall at Current Stock")}</div>
             <div className="dash-kpi-value" title={`${shortfall.toLocaleString("en-IN")} g`}>{formatKg(shortfall)}</div>
-            <div className="dash-kpi-sub">{t("dash.shortfall_hint", "Demand minus seed available above the reserve")}</div>
+            <div className="dash-kpi-sub">{t("dash.shortfall_hint", "Added up variety by variety, after keeping each reserve")}</div>
           </div>
         </div>
       </div>
@@ -248,7 +325,7 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
             <Icon name="chart" />
             <div>
               <h2>{t("dash.forecast_title", "Multi-Season Forecast")}</h2>
-              <p className="panel-sub">{t("dash.forecast_sub", "Latest shortage simulation (M1): mean closing stock and unmet demand per season")}</p>
+              <p className="panel-sub">{t("dash.forecast_sub", "Your latest forecast: seed left and requests not met, season by season")}</p>
             </div>
           </div>
           {latestStats.length > 0 ? (
@@ -257,7 +334,7 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
               <div className="legend">
                 <span><i className="sw sw-green" />{t("dash.closing_stock", "Mean closing stock")}</span>
                 <span><i className="sw sw-amber" />{t("dash.unmet", "Mean unmet demand")}</span>
-                <span className="legend-note">{varietyName(latest.varietyId)} · {latest.seasonId}</span>
+                <span className="legend-note">{nameOf(latest.varietyId)}</span>
               </div>
             </>
           ) : (
@@ -281,11 +358,13 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
                 const tone = risk === null ? "tone-teal" : risk >= 0.5 ? "tone-red" : risk > 0 ? "tone-amber" : "tone-green";
                 return (
                   <div key={run.id} className={`scenario-card ${tone} ${idx === 0 ? "is-latest" : ""}`}>
-                    <div className="scenario-name">{varietyName(run.varietyId)}</div>
-                    <div className="scenario-meta">{run.seasonId} · seed {run.seed} · {run.numPaths} paths</div>
-                    <div className="scenario-risk">{risk === null ? "—" : `${Math.round(risk * 100)}%`}</div>
-                    <div className="scenario-meta">{t("dash.shortage_risk", "Shortage risk (any season)")}</div>
-                    {ci.length === 2 && ci[0] !== null && ci[1] !== null && (
+                    <div className="scenario-name">{nameOf(run.varietyId)}</div>
+                    <div className="scenario-meta">{t("dash.trial_runs", "{count} trial runs", { count: run.numPaths })}</div>
+                    <div className="scenario-risk">
+                      {risk === null ? "—" : run.fixedScenario ? (risk > 0 ? t("forecast.short_yes", "Short") : t("forecast.short_no", "Enough")) : `${Math.round(risk * 100)}%`}
+                    </div>
+                    <div className="scenario-meta">{run.fixedScenario ? t("forecast.fixed_note", "One fixed scenario, not a probability") : t("dash.shortage_risk", "Shortage risk (any season)")}</div>
+                    {!run.fixedScenario && ci.length === 2 && ci[0] !== null && ci[1] !== null && (
                       <div className="scenario-ci">{t("dash.ci95", "95% interval")}: {Math.round(ci[0] * 100)}–{Math.round(ci[1] * 100)}%</div>
                     )}
                   </div>
@@ -304,7 +383,7 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
             <Icon name="gauge" />
             <div>
               <h2>{t("dash.reserve_title", "Reserve & Allocation Impact")}</h2>
-              <p className="panel-sub">{t("dash.reserve_scope", "Planning default variety and season")}</p>
+              <p className="panel-sub">{nameOf("var-1")}</p>
             </div>
           </div>
           {reservePct !== null ? (
@@ -367,7 +446,7 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
             {heldLots.length > 0 && (
               <li><Icon name="info" className="note" />{t("dash.insight_held", "Lots held or quarantined (cannot be issued): {count}.", { count: heldLots.length })}</li>
             )}
-            {latestRisk !== null && (
+            {latestRisk !== null && !latest.fixedScenario && (
               <li><Icon name="info" className="note" />{t("dash.insight_sim", "Latest simulation: {pct}% chance of a shortage in at least one season.", { pct: Math.round(latestRisk * 100) })}</li>
             )}
           </ul>
@@ -376,48 +455,56 @@ export const DashboardWorkspace: React.FC<Props> = ({ snapshot, simulationRuns =
 
       <div className="dash-row dash-row-bottom">
         <div className="card dpanel">
-          <h3>{t("dashboard.chart_title", "Physical vs. Eligible Unreserved Stock (Integer Grams)")}</h3>
-          <svg viewBox="0 0 600 180" width="100%" height="180" role="img" aria-label={t("dashboard.chart_aria", "Inventory bar chart")}>
-            {snapshot.lots.slice(0, 6).map((lot, idx) => {
-              const x = 20 + idx * 95;
-              const hPhys = Math.round((lot.physical_mass_grams / maxLot) * 120);
-              const hElig = Math.round((lot.eligible_unreserved_grams / maxLot) * 120);
-              return (
-                <g key={lot.lot_id}>
-                  <rect x={x} y={140 - hPhys} width={32} height={hPhys} rx={4} fill="#0891b2" />
-                  <rect x={x + 36} y={140 - hElig} width={32} height={hElig} rx={4} fill="#34d399" />
-                  <text x={x} y={160} fontSize="11" fill="#a9c4b8">{lot.lot_code}</text>
-                </g>
-              );
-            })}
-          </svg>
-          <p className="kpi-label">{t("kpi.proxy_disclaimer", "Estimated Viability Proxy (Not Direct Physical Eligible Mass)")}</p>
+          <h3>{t("balance.title", "Stock by variety")}</h3>
+          <ul className="balance-list">
+            {balances.map((r) => (
+              <li key={r.varietyId}>
+                <div className="balance-head">
+                  <strong>{nameOf(r.varietyId)}</strong>
+                  <span className={`badge ${r.shortfall > 0 ? "badge-quarantined" : "badge-eligible"}`}>
+                    {r.shortfall > 0 ? t("balance.short", "Short by {gap}", { gap: grams(r.shortfall) }) : t("balance.ok", "Enough")}
+                  </span>
+                </div>
+                <div className="meter-bar"><i className="fill-teal" style={{ width: `${pct(r.physical, maxBalance)}%` }} /></div>
+                <div className="meter-bar"><i className="fill-green" style={{ width: `${pct(r.usable, maxBalance)}%` }} /></div>
+                <div className="meter-bar"><i className="fill-amber" style={{ width: `${pct(r.demand, maxBalance)}%` }} /></div>
+                <div className="balance-figures">
+                  <span><i className="sw sw-teal" />{t("balance.in_store", "In store")}: {grams(r.physical)}</span>
+                  <span><i className="sw sw-green" />{t("balance.can_issue", "Can be given out")}: {grams(r.usable)}</span>
+                  <span><i className="sw sw-amber" />{t("balance.asked", "Asked for")}: {grams(r.demand)}</span>
+                  <span>{t("balance.reserve", "Kept as reserve")}: {grams(r.reserve)}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="card dpanel">
-          <h3>{t("dashboard.recent_audit", "Recent Ledger Audit Events")} ({snapshot.auditEvents.length})</h3>
-          <div className="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>{t("audit.event_type", "Event")}</th>
-                  <th>{t("audit.entity", "Entity")}</th>
-                  <th>{t("audit.actor", "Actor")}</th>
-                  <th>{t("audit.timestamp", "Timestamp (UTC)")}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {snapshot.auditEvents.slice(0, 8).map((ev, idx) => (
-                  <tr key={String(ev.event_id ?? idx)}>
-                    <td>{String(ev.event_type ?? "")}</td>
-                    <td>{String(ev.entity_id ?? "")}</td>
-                    <td>{String(ev.actor_id ?? "")}</td>
-                    <td>{String(ev.event_timestamp_utc ?? "")}</td>
+          <h3>{t("activity.title", "Recent activity")} ({snapshot.auditEvents.length})</h3>
+          {snapshot.auditEvents.length === 0 ? (
+            <p>{t("activity.empty", "Nothing has been recorded yet.")}</p>
+          ) : (
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t("activity.what", "What happened")}</th>
+                    <th>{t("activity.who", "Who")}</th>
+                    <th>{t("activity.when", "When")}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {snapshot.auditEvents.slice(0, 8).map((ev, idx) => (
+                    <tr key={String(ev.audit_id ?? idx)}>
+                      <td title={String(ev.entity_id ?? "")}>{codeLabel(t, ev.action_type)}</td>
+                      <td>{codeLabel(t, ev.actor_role)}</td>
+                      <td>{ev.event_timestamp_utc ? new Date(String(ev.event_timestamp_utc)).toLocaleString("en-IN") : "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       </div>
     </section>
