@@ -18,9 +18,11 @@ VithaiGuard is a research prototype that runs on one computer and serves only th
 
 ## Known limitations
 
+- A session ends after one hour without use. Sign out when leaving the computer.
+- `start.py` opens the browser with the one-time start code after `#` in the address. Browsers do not send that part, the page removes it at once, and the code works only once.
 - Role credentials are kept in memory and must be set again after a restart.
 - Backups are not encrypted. Store them on an encrypted disk.
-- Dependency audits (`npm audit`, `pip-audit`) last reported no known vulnerabilities on 7 December 2026; rerun them with `app/scripts/run_dependency_audit.sh` before each release.
+- Dependency audits (`npm audit`, `pip-audit`) last reported no known vulnerabilities on 26 December 2026; rerun them with `app/scripts/run_dependency_audit.sh` before each release.
 
 ## Reporting a problem
 

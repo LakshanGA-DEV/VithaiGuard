@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { vithaiApi } from "../api/client";
 import type { AuditVerifyResult, ImportPreviewResponse, UserRole } from "../types/api";
+import { Field, ResultCard, TechnicalDetails, asList, asNumber, asRecord, codeLabel, grams, errorText } from "./ui";
 
 export interface BackupIdentityState {
   backupPath: string;
@@ -11,7 +12,7 @@ export interface BackupIdentityState {
 interface Props {
   role: UserRole;
   csrfToken: string;
-  t: (k: string, fb?: string) => string;
+  t: (k: string, fb?: string, params?: Record<string, string | number>) => string;
   onRefresh: () => Promise<void>;
   onNotify: (msg: string, isError?: boolean) => void;
   backupIdentity?: BackupIdentityState;
@@ -48,12 +49,22 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
   const setRestoreSha256 = (v: string) => setBackupField({ expectedSha256: v });
   const setRestoreLogicalHash = (v: string) => setBackupField({ expectedLogicalHash: v });
 
+  const [confirmRestore, setConfirmRestore] = useState(false);
+
   const canWrite = role === "coordinator" || role === "administrator";
   const isAdmin = role === "administrator";
 
+  // A check result belongs to one file and one kind of record.
+  function forgetPreview() {
+    setPreview(null);
+    setCommitRes(null);
+  }
+
   function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+    e.target.value = ""; // lets the same file be chosen again after it was corrected
     if (!file) return;
+    forgetPreview();
     setUploadedFileName(file.name);
     const reader = new FileReader();
     if (file.name.toLowerCase().endsWith(".xlsx")) {
@@ -62,14 +73,14 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
         const b64 = res.includes(",") ? res.split(",")[1] : res;
         setXlsxBase64(b64);
         setCsvText("");
-        onNotify(t("reports.xlsx_loaded", `Loaded XLSX workbook (${file.name}) for preview.`));
+        onNotify(t("reports.xlsx_loaded", "File loaded."));
       };
       reader.readAsDataURL(file);
     } else {
       reader.onload = () => {
         setCsvText(String(reader.result ?? ""));
         setXlsxBase64("");
-        onNotify(t("reports.csv_loaded", `Loaded CSV file (${file.name}) for preview.`));
+        onNotify(t("reports.csv_loaded", "File loaded."));
       };
       reader.readAsText(file, "utf-8");
     }
@@ -83,11 +94,11 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
       const res = await vithaiApi.previewImport(csrfToken, payload);
       setPreview(res);
       onNotify(
-        t("reports.preview_done", `Import preview completed (${res.valid ? "VALID" : "HAS ERRORS"}, canCommit=${String(res.canCommit)}).`),
+        t("reports.preview_done", "File checked."),
         !res.valid
       );
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : t("reports.preview_failed", "Preview failed"), true);
+      onNotify(errorText(t, err, t("reports.preview_failed", "Preview failed")), true);
     }
   }
 
@@ -109,10 +120,11 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
           };
       const res = await vithaiApi.commitImport(csrfToken, payload);
       setCommitRes(res);
+      setPreview(null);
       await onRefresh();
-      onNotify(t("reports.commit_done", `Import committed: ${JSON.stringify(res)}`));
+      onNotify(t("reports.commit_done", "File imported."));
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : t("reports.commit_failed", "Commit failed"), true);
+      onNotify(errorText(t, err, t("reports.commit_failed", "Commit failed")), true);
     }
   }
 
@@ -121,11 +133,11 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
       const res = await vithaiApi.verifyAudit();
       setAudit(res);
       onNotify(
-        t("reports.audit_done", `Audit chain verified: valid=${String(res.auditChain.valid)}, ledgerConsistent=${String(res.consistent)}.`),
+        t("reports.audit_done", "Record check finished."),
         !res.consistent
       );
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : t("reports.audit_failed", "Audit verification failed"), true);
+      onNotify(errorText(t, err, t("reports.audit_failed", "Audit verification failed")), true);
     }
   }
 
@@ -141,7 +153,7 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
       });
       onNotify(t("reports.backup_done", "Verified SQLite backup created with collision-resistant filename & full logical fingerprint."));
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : t("reports.backup_failed", "Backup failed"), true);
+      onNotify(errorText(t, err, t("reports.backup_failed", "Backup failed")), true);
     }
   }
 
@@ -155,11 +167,12 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
       setVerifyRes(res);
       onNotify(t("reports.verify_backup_done", "Staged backup verification passed."));
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : t("reports.verify_backup_failed", "Staged backup verification failed"), true);
+      onNotify(errorText(t, err, t("reports.verify_backup_failed", "Staged backup verification failed")), true);
     }
   }
 
   async function handleRestoreBackup() {
+    setConfirmRestore(false);
     try {
       const res = await vithaiApi.restoreBackup(csrfToken, {
         backupPath: restorePath.trim(),
@@ -171,38 +184,43 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
       await onRefresh();
       onNotify(t("reports.restore_done", "Guarded atomic backup restore completed."));
     } catch (err) {
-      onNotify(err instanceof Error ? err.message : t("reports.restore_failed", "Backup restore failed"), true);
+      onNotify(errorText(t, err, t("reports.restore_failed", "Backup restore failed")), true);
     }
   }
+
+  const templates: Array<[string, string]> = [
+    ["TPL-01", t("tpl.01", "Seed received (adds stock)")],
+    ["TPL-02", t("tpl.02", "Old loans (check only)")],
+    ["TPL-03", t("tpl.03", "Returns (locked)")],
+    ["TPL-04", t("tpl.04", "Germination tests (adds records)")],
+    ["TPL-05", t("tpl.05", "Farmer requests (adds records)")],
+    ["TPL-06", t("tpl.06", "Seed lost (reduces stock)")],
+    ["TPL-07", t("tpl.07", "Grow-out records (check only)")],
+    ["TPL-08", t("tpl.08", "Past summaries (compare only)")],
+  ];
+  const previewIssues = preview ? [...asList(preview.errors), ...asList(preview.warnings)] : [];
+  const backup = asRecord(backupRes);
+  const verifiedState = asRecord(verifyRes?.logicalState);
 
   return (
     <section id="tab-reports" role="tabpanel" aria-label={t("nav.reports", "Reports & System")}>
       <div className="card">
-        <h2>{t("reports.import_title", "Bilingual Data Import (CSV / XLSX, TPL-01 through TPL-08)")}</h2>
-        <div className="toolbar">
-          <select id="sel-import-template" value={templateId} onChange={(e) => setTemplateId(e.target.value)} aria-label={t("reports.template_aria", "Import Template")} style={{ maxWidth: 260 }}>
-            <option value="TPL-01">TPL-01: Inventory Receipts (Committable)</option>
-            <option value="TPL-02">TPL-02: Historical Loans (Preview Only)</option>
-            <option value="TPL-03">TPL-03: Returns (Policy Blocked C05)</option>
-            <option value="TPL-04">TPL-04: Quality Tests (Committable)</option>
-            <option value="TPL-05">TPL-05: Demand Requests (Committable)</option>
-            <option value="TPL-06">TPL-06: Physical Loss Adjustments (Committable)</option>
-            <option value="TPL-07">TPL-07: Regeneration (Review Only)</option>
-            <option value="TPL-08">TPL-08: Historical Summary (Reconciliation Only)</option>
-          </select>
-          <input
-            id="inp-import-file"
-            type="file"
-            accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            onChange={handleFileUpload}
-            aria-label={t("reports.upload_file", "Upload CSV or XLSX File")}
-          />
-          <button id="btn-import-preview" className="btn" type="button" onClick={handlePreview} disabled={!canWrite || (!csvText.trim() && !xlsxBase64)}>
-            {t("action.preview_import", "Preview Import")}
-          </button>
-          <button id="btn-import-commit" className="btn btn-secondary" type="button" onClick={handleCommit} disabled={!canWrite || !preview?.canCommit}>
-            {t("action.commit_import", "Commit Validated Batch")}
-          </button>
+        <h2>{t("reports.import_title", "Bring in records from a spreadsheet")}</h2>
+        <p>{t("reports.import_help", "Choose the kind of record, pick a CSV or Excel file, check it, then import. A file with any mistake is not imported at all.")}</p>
+        <div className="form-grid">
+          <Field label={t("reports.template_aria", "Kind of record")}>
+            <select id="sel-import-template" value={templateId} onChange={(e) => { setTemplateId(e.target.value); forgetPreview(); }}>
+              {templates.map(([id, label]) => <option key={id} value={id}>{label} · {id}</option>)}
+            </select>
+          </Field>
+          <Field label={t("reports.upload_file", "CSV or Excel file")}>
+            <input
+              id="inp-import-file"
+              type="file"
+              accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              onChange={handleFileUpload}
+            />
+          </Field>
         </div>
         {uploadedFileName && <p className="kpi-label">{t("reports.loaded_file", "Loaded file")}: {uploadedFileName}</p>}
         <textarea
@@ -211,63 +229,159 @@ export const ReportsSystemWorkspace: React.FC<Props> = ({ role, csrfToken, t, on
           value={csvText}
           onChange={(e) => {
             setCsvText(e.target.value);
+            forgetPreview();
+            setUploadedFileName("");
             if (e.target.value) setXlsxBase64("");
           }}
-          placeholder={t("reports.csv_placeholder", "Paste CSV content with English or Tamil headers, or upload an .xlsx/.csv file above...")}
-          aria-label={t("reports.csv_aria", "CSV Import Text")}
+          placeholder={t("reports.csv_placeholder", "Or paste CSV text here (English or Tamil headings)")}
+          aria-label={t("reports.csv_aria", "CSV text")}
         />
-        {preview && <pre id="import-preview-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(preview, null, 2)}</pre>}
-        {commitRes && <pre id="import-commit-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(commitRes, null, 2)}</pre>}
+        <div className="toolbar">
+          <button id="btn-import-preview" className="btn" type="button" onClick={handlePreview} disabled={!canWrite || (!csvText.trim() && !xlsxBase64)}>
+            {t("action.preview_import", "Check the file")}
+          </button>
+          <button id="btn-import-commit" className="btn btn-secondary" type="button" onClick={handleCommit} disabled={!canWrite || !preview?.canCommit}>
+            {t("action.commit_import", "Import")}
+          </button>
+        </div>
+        {preview && (
+          <>
+            <ResultCard
+              tone={!preview.valid ? "bad" : preview.canCommit ? "good" : "info"}
+              title={
+                !preview.valid
+                  ? t("import.has_errors", "Please fix {count} problem(s) first", { count: preview.errors.length })
+                  : preview.canCommit
+                    ? t("import.ready", "{count} row(s) ready to import", { count: preview.rowCount })
+                    : t("import.review_only", "{count} row(s) checked. This kind of file cannot be imported.", { count: preview.rowCount })
+              }
+            >
+              {previewIssues.length > 0 && (
+                <ul>
+                  {previewIssues.map((e, i) => (
+                    <li key={i}>{t("import.row", "Row {row}", { row: asNumber(e.row) })}: {t(`import.${String(e.code).split(":")[0]}`, String(e.message))}</li>
+                  ))}
+                </ul>
+              )}
+            </ResultCard>
+            <TechnicalDetails t={t} id="import-preview-result" data={preview} />
+          </>
+        )}
+        {commitRes && (
+          <>
+            <ResultCard tone="good" title={t("import.done", "{count} row(s) imported", { count: asNumber(commitRes.importedRows) })} />
+            <TechnicalDetails t={t} id="import-commit-result" data={commitRes} />
+          </>
+        )}
       </div>
 
       <div className="card">
-        <h2>{t("reports.system_title", "Exports, Audit Integrity, Settings & Verified Backup / Restore")}</h2>
+        <h2>{t("reports.system_title", "Reports, checks and backup")}</h2>
         <div className="toolbar">
-          <a id="btn-export-csv" className="btn" href="/v1/exports/inventory.csv">{t("action.export_csv", "Export Inventory CSV")}</a>
+          <a id="btn-export-csv" className="btn" href="/v1/exports/inventory.csv">{t("action.export_csv", "Download stock list (CSV)")}</a>
           <button className="btn btn-secondary" type="button" onClick={handleVerifyAudit} disabled={role === "unauthenticated"}>
-            {t("action.verify_audit", "Verify Audit & Ledger")}
+            {t("action.verify_audit", "Check records for tampering")}
           </button>
           <button className="btn btn-secondary" type="button" onClick={async () => setSettings(await vithaiApi.getSettings())} disabled={role === "unauthenticated"}>
-            {t("action.load_settings", "Load Settings")}
+            {t("action.load_settings", "Show settings")}
           </button>
           <button id="btn-backup" className="btn" type="button" onClick={handleBackup} disabled={!isAdmin}>
-            {t("action.create_backup", "Create Verified Backup (Admin)")}
+            {t("action.create_backup", "Make a backup (administrator)")}
           </button>
         </div>
-        <div className="form-grid" style={{ marginTop: 12 }}>
-          <input
-            id="inp-restore-path"
-            value={restorePath}
-            onChange={(e) => setRestorePath(e.target.value)}
-            placeholder={t("reports.backup_path_placeholder", "Backup .sqlite3 path")}
-            aria-label={t("reports.backup_path_aria", "Backup File Path")}
-          />
-          <input
-            id="inp-restore-sha256"
-            value={restoreSha256}
-            onChange={(e) => setRestoreSha256(e.target.value)}
-            placeholder={t("reports.backup_sha_placeholder", "Expected SHA-256")}
-            aria-label={t("reports.backup_sha_aria", "Expected Backup SHA-256")}
-          />
-          <input
-            id="inp-restore-logical"
-            value={restoreLogicalHash}
-            onChange={(e) => setRestoreLogicalHash(e.target.value)}
-            placeholder={t("reports.backup_logical_placeholder", "Expected Logical Hash (optional)")}
-            aria-label={t("reports.backup_logical_aria", "Expected Logical State Hash")}
-          />
+
+        {audit && (
+          <>
+            <ResultCard
+              tone={audit.consistent && audit.auditChain.valid ? "good" : "bad"}
+              title={
+                audit.consistent && audit.auditChain.valid
+                  ? t("audit.ok", "Records are consistent ({count} history entries checked)", { count: audit.auditChain.eventCount })
+                  : t("audit.problem", "A problem was found in the records ({count})", { count: audit.errorCount })
+              }
+            />
+            <TechnicalDetails t={t} id="audit-result" data={audit} />
+          </>
+        )}
+        {settings && (
+          <>
+            <ResultCard tone="info" title={t("settings.title", "Settings and locked rules")}>
+              <ul>
+                {asList(settings.unapprovedPoliciesBlocked).map((p, i) => (
+                  <li key={i}><strong>{String(p.id)}</strong>: {String(p.scope)} ({codeLabel(t, p.status)})</li>
+                ))}
+              </ul>
+            </ResultCard>
+            <TechnicalDetails t={t} data={settings} />
+          </>
+        )}
+        {backupRes && (
+          <>
+            <ResultCard tone="good" title={t("backup.done", "Backup saved")}>
+              <p>{String(backup.backupFilename ?? "")}</p>
+              <p className="field-hint">{t("backup.unencrypted", "The backup file is not encrypted. Keep it somewhere safe.")}</p>
+            </ResultCard>
+            <TechnicalDetails t={t} id="backup-result" data={backupRes} />
+          </>
+        )}
+
+        <h3>{t("backup.restore_title", "Go back to a backup")}</h3>
+        <p>{t("backup.restore_help", "After you make a backup, these boxes fill in by themselves.")}</p>
+        <div className="form-grid">
+          <Field label={t("reports.backup_path_aria", "Backup file")}>
+            <input id="inp-restore-path" value={restorePath} onChange={(e) => { setRestorePath(e.target.value); setConfirmRestore(false); }} />
+          </Field>
+          <Field label={t("reports.backup_sha_aria", "File fingerprint (SHA-256)")}>
+            <input id="inp-restore-sha256" value={restoreSha256} onChange={(e) => { setRestoreSha256(e.target.value); setConfirmRestore(false); }} />
+          </Field>
+          <Field label={t("reports.backup_logical_aria", "Records fingerprint (optional)")}>
+            <input id="inp-restore-logical" value={restoreLogicalHash} onChange={(e) => { setRestoreLogicalHash(e.target.value); setConfirmRestore(false); }} />
+          </Field>
+        </div>
+        <div className="toolbar">
           <button id="btn-verify-backup" className="btn btn-secondary" type="button" onClick={handleVerifyBackup} disabled={!isAdmin || !restorePath || !restoreSha256}>
-            {t("action.verify_backup", "Verify Backup (Staged)")}
+            {t("action.verify_backup", "Check the backup (changes nothing)")}
           </button>
-          <button id="btn-restore-backup" className="btn" type="button" onClick={handleRestoreBackup} disabled={!isAdmin || !restorePath || !restoreSha256}>
-            {t("action.restore_backup", "Restore Verified Backup")}
+          <button id="btn-restore-backup" className="btn btn-danger" type="button" onClick={() => setConfirmRestore(true)} disabled={!isAdmin || !restorePath || !restoreSha256}>
+            {t("action.restore_backup", "Restore this backup")}
           </button>
         </div>
-        {audit && <pre id="audit-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(audit, null, 2)}</pre>}
-        {settings && <pre style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(settings, null, 2)}</pre>}
-        {backupRes && <pre id="backup-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(backupRes, null, 2)}</pre>}
-        {verifyRes && <pre id="verify-backup-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(verifyRes, null, 2)}</pre>}
-        {restoreRes && <pre id="restore-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(restoreRes, null, 2)}</pre>}
+        {confirmRestore && (
+          <div className="alert alert-error" role="alertdialog" aria-label={t("backup.confirm_title", "Replace current records?")}>
+            <strong className="result-title">{t("backup.confirm_title", "Replace current records?")}</strong>
+            <p>{t("backup.confirm_text", "Everything recorded after this backup will be replaced. A safety copy of the current records is saved first.")}</p>
+            <div className="toolbar">
+              <button id="btn-restore-confirm" className="btn btn-danger" type="button" onClick={handleRestoreBackup}>
+                {t("backup.confirm_yes", "Yes, replace the records")}
+              </button>
+              <button className="btn btn-secondary" type="button" onClick={() => setConfirmRestore(false)}>
+                {t("backup.confirm_no", "Cancel")}
+              </button>
+            </div>
+          </div>
+        )}
+        {verifyRes && (
+          <>
+            <ResultCard tone={verifyRes.verified ? "good" : "bad"} title={t("backup.verified", "Backup checked and readable")}>
+              <p>
+                {t("backup.contents", "Contains {grams} of seed, {loans} loan(s) and {events} history entries.", {
+                  grams: grams(verifiedState.totalPhysicalGrams),
+                  loans: asNumber(verifiedState.loanCount),
+                  events: asNumber(verifiedState.auditEventCount),
+                })}
+              </p>
+            </ResultCard>
+            <TechnicalDetails t={t} id="verify-backup-result" data={verifyRes} />
+          </>
+        )}
+        {restoreRes && (
+          <>
+            <ResultCard tone="good" title={t("backup.restored", "Backup restored")}>
+              <p>{t("backup.safety_copy", "Safety copy of the earlier records:")} <code>{String(restoreRes.preRestoreSafetyBackup ?? "")}</code></p>
+            </ResultCard>
+            <TechnicalDetails t={t} id="restore-result" data={restoreRes} />
+          </>
+        )}
       </div>
     </section>
   );

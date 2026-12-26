@@ -8,6 +8,7 @@ import { InventoryWorkspace } from "./components/InventoryWorkspace";
 import { PlanningWorkspace } from "./components/PlanningWorkspace";
 import { ReportsSystemWorkspace, type BackupIdentityState } from "./components/ReportsSystemWorkspace";
 import { useLocale } from "./i18n/useLocale";
+import { codeLabel, errorText } from "./components/ui";
 import type { OperationalSnapshot, UserRole } from "./types/api";
 
 type TabId = "dashboard" | "inventory" | "distribution" | "planning" | "reports";
@@ -21,9 +22,11 @@ const TABS: Array<{ id: TabId; i18nKey: string; fallback: string; icon: IconName
 
 export default function App() {
   const { lang, t, toggleLang } = useLocale();
+  const tRef = useRef(t);
+  tRef.current = t;
   const [role, setRole] = useState<UserRole>("unauthenticated");
   const [csrfToken, setCsrfToken] = useState("");
-  const [activeTab, setActiveTab] = useState<TabId>("dashboard");
+  const [activeTab, setTab] = useState<TabId>("dashboard");
   const [demoProfile, setDemoProfile] = useState<string>("default");
   const [workspaceEpoch, setWorkspaceEpoch] = useState<string>("ep0");
   const [actorId, setActorId] = useState<string>("anon");
@@ -50,6 +53,12 @@ export default function App() {
     setStatusMsg(msg);
     setStatusIsErr(isErr);
   }, []);
+
+  // A message belongs to the screen and language it was written for.
+  const setActiveTab = useCallback((tab: TabId) => {
+    setTab(tab);
+    notify("");
+  }, [notify]);
 
   const refreshSnapshot = useCallback(async () => {
     const seq = ++refreshSequence.current;
@@ -80,7 +89,7 @@ export default function App() {
       setRole(newRole);
       setCsrfToken(newCsrf);
       if (newRole !== "unauthenticated") {
-        refreshSnapshot().catch((e) => notify(e instanceof Error ? e.message : "Snapshot failed", true));
+        refreshSnapshot().catch((e) => notify(errorText(tRef.current, e, "Snapshot failed"), true));
       } else {
         setSnapshot(null);
         setSimulationRuns([]);
@@ -131,7 +140,7 @@ export default function App() {
   const activeDef = TABS.find((tab) => tab.id === activeTab) ?? TABS[0];
   const seasonId = snapshot ? currentSeasonId(snapshot) : null;
   const season = snapshot && seasonId ? snapshot.seasons.find((s) => s.season_id === seasonId) : undefined;
-  const seasonLabel = season ? season.season_name_en || season.season_code || season.season_id : "";
+  const seasonLabel = season ? `${codeLabel(t, season.season_type ?? season.season_code)} · ${season.season_code}` : "";
 
   return (
     <div className="app-shell">
@@ -184,7 +193,7 @@ export default function App() {
               <h1>{t(activeDef.i18nKey, activeDef.fallback)}</h1>
               <p>
                 {t("dash.subtitle", "Forecast · Allocate · Conserve · Regenerate")}
-                <span className="version-tag">v0.9.3 Offline Localhost · Astra 1.0.0-review + Neon v0.2.1 DDL</span>
+                <span className="version-tag">v0.9.4 · Astra 1.0.0-review</span>
               </p>
             </div>
           </div>
@@ -194,7 +203,7 @@ export default function App() {
                 <Icon name="bank" />
                 <div>
                   <small>{t("dash.seed_bank", "Community Seed Bank")}</small>
-                  <strong>{snapshot.bank.name_en || snapshot.bank.seed_bank_id}</strong>
+                  <strong>{(lang === "ta" ? snapshot.bank.name_ta : snapshot.bank.name_en) || snapshot.bank.name_en || snapshot.bank.seed_bank_id}</strong>
                 </div>
               </div>
             )}
@@ -202,13 +211,13 @@ export default function App() {
               <div className="ctx-card">
                 <Icon name="calendar" />
                 <div>
-                  <small>{t("dash.season", "Season")}</small>
+                  <small>{t("dash.season_on", "Season on {date}", { date: snapshot?.asOfDateLocal ?? "" })}</small>
                   <strong>{seasonLabel}</strong>
                 </div>
               </div>
             )}
-            <span id="role-badge" className="badge">{t("auth.role_label", "Role")}: {role}</span>
-            <button id="lang-toggle" className="btn btn-secondary" type="button" onClick={toggleLang}>
+            <span id="role-badge" className="badge">{t("auth.role_label", "Role")}: {lang === "ta" ? codeLabel(t, role) : role}</span>
+            <button id="lang-toggle" className="btn btn-secondary" type="button" onClick={() => { toggleLang(); notify(""); }}>
               {lang === "en" ? "தமிழ்" : "English"}
             </button>
           </div>
@@ -217,10 +226,12 @@ export default function App() {
       <main>
         <AuthBar role={role} csrfToken={csrfToken} t={t} onAuthChange={handleAuthChange} onNotify={notify} />
         <div id="status-banner" className={`alert ${statusIsErr ? "alert-error" : "alert-info"}`} role="status" aria-live="polite">
-          {statusMsg || t("auth.initial_prompt", "Authenticate with your single-use localhost launcher token.")}
+          {statusMsg || (role === "unauthenticated"
+            ? t("auth.initial_prompt", "Sign in with the one-time start code to begin.")
+            : t("status.ready", "Ready. All records are saved on this computer."))}
         </div>
 
-        {activeTab === "dashboard" && <DashboardWorkspace snapshot={snapshot} simulationRuns={simulationRuns} t={t} />}
+        {activeTab === "dashboard" && <DashboardWorkspace onNavigate={setActiveTab} snapshot={snapshot} simulationRuns={simulationRuns} t={t} />}
         {activeTab === "inventory" && (
           <InventoryWorkspace scopeReady={adjustmentScopeReady} snapshot={snapshot} role={role} actorId={actorId} csrfToken={csrfToken} demoProfile={demoProfile} workspaceEpoch={workspaceEpoch} t={t} onRefresh={refreshSnapshot} onNotify={notify} />
         )}
@@ -228,7 +239,7 @@ export default function App() {
           <DistributionWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onRefresh={refreshSnapshot} onNotify={notify} />
         )}
         {activeTab === "planning" && (
-          <PlanningWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onNotify={notify} onSimulationResult={addSimulationRun} />
+          <PlanningWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onRefresh={refreshSnapshot} onNotify={notify} onSimulationResult={addSimulationRun} />
         )}
         {activeTab === "reports" && (
           <ReportsSystemWorkspace

@@ -1,3 +1,18 @@
+# Current status — v0.9.4 (26 December 2026)
+
+Full audit, bug fixes and plain-language interface; see `app/CHANGELOG.md`. Checked on Linux (Python 3.13, Node 22):
+
+| Verification | Result |
+|---|---|
+| Backend, engine, security and localisation suites | 20/20 PASS |
+| Typecheck, unit tests, production build | PASS, 11/11 |
+| Playwright, profiles `default` and `m1-nonpacket-demo` | 13/13 + 13/13 PASS |
+| pip-audit and npm audit | No known vulnerabilities |
+
+Still open: the owner-host run on macOS for v0.9.4, the Tamil review (D28), the faculty review of the Wilson correction (D22/D23) and one seed-bank interview (D27). Synthetic data only (D26, D31).
+
+---
+
 # Release decision — 7 December 2026
 
 The project lead accepted every recommendation in `docs/project-lead/DECISIONS.md`. Under **D31**, v0.9.3 is **authorized as a competition demo release on synthetic data only**; production use and real farmer data remain unauthorized (D26). Open items: the faculty review of the Wilson correction (D22/D23), the Tamil review (D28) and one seed-bank interview (D27). D15 (launcher token expires after 300 s) is implemented after the verified run below and needs one more owner-host run.

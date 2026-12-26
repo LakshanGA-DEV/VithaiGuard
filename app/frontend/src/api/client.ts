@@ -16,11 +16,15 @@ export class ApiError extends Error {
   status: number;
   code: string;
   details: unknown;
+  /** Dictionary key for this refusal, so it can be shown in the chosen language. */
+  localeKey: string;
   constructor(status: number, code: string, message: string, details?: unknown) {
     super(message);
     this.status = status;
     this.code = code;
     this.details = details;
+    const key = details !== null && typeof details === "object" ? (details as Record<string, unknown>).localeKey : undefined;
+    this.localeKey = typeof key === "string" ? key : `error.${code.toLowerCase()}`;
   }
 }
 
@@ -68,6 +72,11 @@ export async function apiRequest<T = Record<string, unknown>>(
   }
 
   if (!res.ok) {
+    if (Array.isArray(parsed.detail)) {
+      // The server refused the form before saving anything and lists the fields at fault.
+      const fields = parsed.detail.map((d: { loc?: unknown[] }) => String(d.loc?.[d.loc.length - 1] ?? "")).filter(Boolean);
+      throw new ApiError(res.status, "VALIDATION_ERROR", `Please check: ${[...new Set(fields)].join(", ")}`, { fields: parsed.detail });
+    }
     const detail = (parsed.detail as Record<string, unknown> | string | undefined) ?? parsed;
     const code =
       typeof detail === "object" && detail !== null
@@ -86,7 +95,7 @@ export const vithaiApi = {
   getHealth: () => apiRequest<Record<string, unknown>>("/v1/health", { cache: "no-store" }),
   getLocale: (lang: "en" | "ta") => apiRequest<Record<string, string>>(`/v1/locales/${lang}`),
   exchangeToken: (launcherToken: string) =>
-    apiRequest<{ role: UserRole; csrfToken: string }>("/v1/auth/exchange", {
+    apiRequest<{ role: UserRole; csrfToken: string; credentialsConfigured?: boolean }>("/v1/auth/exchange", {
       method: "POST",
       body: { launcherToken },
     }),
@@ -151,7 +160,10 @@ export const vithaiApi = {
       idempotencyKey,
       body: payload,
     }),
-  getReservePreview: () => apiRequest<Record<string, unknown>>("/v1/planning/reserve/preview"),
+  getReservePreview: (varietyId = "var-1", seasonId = "sea-1") =>
+    apiRequest<Record<string, unknown>>(`/v1/planning/reserve/preview?${new URLSearchParams({ varietyId, seasonId })}`),
+  setReserve: (csrfToken: string, payload: { varietyId: string; seasonId: string; reserveGrams: number; rationale: string }) =>
+    apiRequest<{ reservePolicyId: string; reserveGrams: number }>("/v1/reserves", { method: "POST", csrfToken, body: payload }),
   previewSimulation: (csrfToken: string, payload: SimulationPreviewDto) =>
     apiRequest<Record<string, unknown>>("/v1/planning/simulation/preview", {
       method: "POST",

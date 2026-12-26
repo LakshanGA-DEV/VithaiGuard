@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VithaiGuard v0.9.3 — Allowlisted Sanitized Owner-Host Evidence Export
+# VithaiGuard v0.9.4 — Allowlisted Sanitized Owner-Host Evidence Export
 # Exports ONLY reviewed text/JSON logs & reports (including all 8 profile files),
 # rejects symlinks & path traversal, excludes databases/binary screenshots/raw traces,
 # redacts authentication secrets, and binds output to candidate & execution attempt identity.
@@ -7,7 +7,7 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC_DIR="${1:-$ROOT_DIR/evidence/owner_host}"
-OUT_ZIP="${2:-$ROOT_DIR/evidence/VithaiGuard_v0.9.3_Owner_Host_Evidence_Sanitized.zip}"
+OUT_ZIP="${2:-$ROOT_DIR/evidence/VithaiGuard_v0.9.4_Owner_Host_Evidence_Sanitized.zip}"
 ART_DIR="${3:-$ROOT_DIR/evidence/playwright_artifacts}"
 CANDIDATE_MANIFEST_SHA="${4:-}"
 EXECUTION_ATTEMPT_ID="${5:-}"
@@ -223,7 +223,7 @@ with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslev
 
     manifest = {
         "schemaVersion": "v0.9.0",
-        "candidateVersion": "v0.9.3",
+        "candidateVersion": "v0.9.4",
         "candidateManifestSha256": candidate_manifest_sha,
         "executionAttemptId": execution_attempt_id,
         "exportedAtUtc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

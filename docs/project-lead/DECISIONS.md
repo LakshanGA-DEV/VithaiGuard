@@ -30,7 +30,7 @@ Approving "C04" could therefore approve two different things. This sheet gives e
 
 | D | Topic (old IDs) | Today | Recommendation | Code change? | Decision |
 |---|---|---|---|---|---|
-| D01 | Entry rules and deadline (`C01` register, `C01` crosswalk) | Internal plan: 31 Dec 2026 | Email the organiser (draft in `EMAIL_TO_ORGANISER.md`) and treat 31 Dec as provisional until they reply | No | ☑ Accepted |
+| D01 | Entry rules and deadline (`C01` register, `C01` crosswalk) | Internal plan: 31 Dec 2026 | Email the organiser and treat 31 Dec as provisional until they reply | No | ☑ Accepted |
 | D02 | What the entry claims (`EXT-03`) | Nothing claimed | Claim only what is verified: offline prototype on synthetic data, 18/18 suites and 24/24 browser tests on the owner laptop, no field validation yet | No | ☑ Accepted |
 
 ## B. Lending and repayment
@@ -101,8 +101,8 @@ Approving "C04" could therefore approve two different things. This sheet gives e
 | D | Topic (old IDs) | Today | Recommendation | Code change? | Decision |
 |---|---|---|---|---|---|
 | D26 | Synthetic-only operation and moving to real data (`C07` semantic, `EXT-04`) | Synthetic only; banner on every screen | Stay synthetic for RIDE. Real data only with written consent and the D16/D17 protections | No | ☑ Accepted |
-| D27 | Talking to a real seed bank (`EXT-02`) | No outreach | **Approve one interview** using `SEED_BANK_INTERVIEW_GUIDE.md` (no personal data collected) | No | ☑ Accepted |
-| D28 | Tamil glossary sign-off (`C10` all) | 25 `[VERIFY]` entries + 41 new labels unreviewed | Send `TAMIL_REVIEW_REQUEST.md` to a reviewer; apply their corrections | Text only | ☑ Accepted |
+| D27 | Talking to a real seed bank (`EXT-02`) | No outreach | **Approve one interview** (no personal data collected) | No | ☑ Accepted |
+| D28 | Tamil glossary sign-off (`C10` all) | 25 `[VERIFY]` entries + 41 new labels unreviewed | Send the Tamil review lists to a reviewer; apply their corrections | Text only | ☑ Accepted |
 | D29 | Versioned engine snapshot (`C10` semantic) | Every result records engine version and input digest | Approve as is | No | ☑ Accepted |
 | D30 | Specification freeze (`P-FREEZE`, `FREEZE`) | Not frozen | Freeze features at v0.9.3 (plus accepted changes) on 20 Dec 2026; after that only fixes | No | ☑ Accepted |
 | D31 | Release authorization (`EXT-05`) | No release authorized | Authorize a **competition demo release on synthetic data only**; production use stays unauthorized | No | ☑ Accepted |

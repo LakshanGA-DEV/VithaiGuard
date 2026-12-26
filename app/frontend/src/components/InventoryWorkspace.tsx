@@ -13,6 +13,7 @@ import {
   type AdjustmentScope,
   type PersistedAdjustmentState,
 } from "../utils/adjustmentPersistence";
+import { ErrorResult, Field, ResultCard, TechnicalDetails, asNumber, codeLabel, grams as gramsText, varietyName, errorText } from "./ui";
 
 interface Props {
   scopeReady: boolean;
@@ -22,7 +23,7 @@ interface Props {
   csrfToken: string;
   demoProfile: string;
   workspaceEpoch: string;
-  t: (k: string, fb?: string) => string;
+  t: (k: string, fb?: string, params?: Record<string, string | number>) => string;
   onRefresh: () => Promise<void>;
   onNotify: (msg: string, isError?: boolean) => void;
 }
@@ -87,10 +88,13 @@ export const InventoryWorkspace: React.FC<Props> = ({
   const [lotCode, setLotCode] = useState("");
   const [grams, setGrams] = useState("1000");
   const [varietyId, setVarietyId] = useState("var-1");
+  const [receivedOn, setReceivedOn] = useState("");
+  const [bestBefore, setBestBefore] = useState("");
   const [receiptRes, setReceiptRes] = useState<Record<string, unknown> | null>(null);
 
   // Quality Test state
   const [testLotId, setTestLotId] = useState("");
+  const [testedOn, setTestedOn] = useState("");
   const [testedCount, setTestedCount] = useState("100");
   const [germCount, setGermCount] = useState("88");
   const [sampleGrams, setSampleGrams] = useState("25");
@@ -167,15 +171,21 @@ export const InventoryWorkspace: React.FC<Props> = ({
     }));
   }
 
+  const today = snapshot?.asOfDateLocal ?? "2026-12-03";
   const canWrite = role === "coordinator" || role === "administrator";
   const isAdmin = role === "administrator";
   const seasons = snapshot?.seasons ?? [];
   const varieties = snapshot?.varieties ?? [];
+  const allLots = snapshot?.lots ?? [];
+  // A receipt goes to the variety shown in the list, even before the user picks one.
+  const receiptVarietyId = varieties.some((v) => v.variety_id === varietyId) ? varietyId : varieties[0]?.variety_id ?? varietyId;
+  // Forms work from every lot, so the table's search box never changes which lot is saved.
   const lots = (snapshot?.lots ?? []).filter((l) => {
     const mSearch =
       !search ||
       l.lot_code.toLowerCase().includes(search.toLowerCase()) ||
-      l.variety_id.toLowerCase().includes(search.toLowerCase());
+      l.variety_id.toLowerCase().includes(search.toLowerCase()) ||
+      varietyName(t, snapshot?.varieties ?? [], l.variety_id).toLowerCase().includes(search.toLowerCase());
     const mElig = eligFilter === "ALL" || l.distribution_eligibility === eligFilter;
     return mSearch && mElig;
   });
@@ -187,7 +197,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
     if (!scopeReady || !canWrite || isCorruptBlocked || hasUnresolvedPending || isSubmittingAdj || !scopedAdj.hydrated || scopedAdj.scopeKey !== scopeKey) return;
     const fresh = createFreshAdjustmentState({
       seasonId: adjSeasonId || seasons[0]?.season_id || "sea-1",
-      lotId: adjLotId || lots[0]?.lot_id || "",
+      lotId: adjLotId || allLots[0]?.lot_id || "",
       eventKind: adjKind,
       grams: adjGrams,
       reasonText: adjReasonText,
@@ -216,7 +226,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
       const res = await vithaiApi.createVariety(
         csrfToken,
         {
-          varietyId: newVarId.trim(),
+          varietyId: newVarId.trim() || `var-${newVarCode.trim().toLowerCase()}`,
           varietyCode: newVarCode.trim(),
           cropType: "PADDY",
           nameEn: newVarNameEn.trim(),
@@ -228,7 +238,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
         `ui-var-${Date.now()}`
       );
       setVarietyRes(res);
-      setVarietyId(newVarId.trim());
+      setVarietyId(newVarId.trim() || `var-${newVarCode.trim().toLowerCase()}`);
       setNewVarId("");
       setNewVarCode("");
       setNewVarNameEn("");
@@ -236,7 +246,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
       await onRefresh();
       onNotify(t("inventory.variety_created", "Seed variety registered."));
     } catch (err) {
-      const msg = err instanceof Error ? err.message : t("inventory.variety_failed", "Variety creation failed");
+      const msg = errorText(t, err, t("inventory.variety_failed", "Variety creation failed"));
       setVarietyRes({ error: msg, status: err instanceof ApiError ? err.status : undefined });
       onNotify(msg, true);
     }
@@ -248,19 +258,21 @@ export const InventoryWorkspace: React.FC<Props> = ({
       const res = await vithaiApi.createReceipt(
         csrfToken,
         {
-          varietyId: varietyId || varieties[0]?.variety_id || "var-1",
+          varietyId: receiptVarietyId || "var-1",
           lotCode: lotCode.trim(),
           grams: Number(grams),
-          intakeDateLocal: snapshot?.asOfDateLocal ?? "2026-12-03",
+          intakeDateLocal: receivedOn || today,
+          ...(bestBefore ? { expiryDateLocal: bestBefore } : {}),
         },
         `ui-rcpt-${Date.now()}`
       );
       setReceiptRes(res);
       setLotCode("");
+      setBestBefore("");
       await onRefresh();
       onNotify(t("inventory.receipt_recorded", "Physical seed receipt recorded."));
     } catch (err) {
-      const msg = err instanceof Error ? err.message : t("inventory.receipt_failed", "Receipt failed");
+      const msg = errorText(t, err, t("inventory.receipt_failed", "Receipt failed"));
       setReceiptRes({ error: msg, status: err instanceof ApiError ? err.status : undefined });
       onNotify(msg, true);
     }
@@ -272,8 +284,8 @@ export const InventoryWorkspace: React.FC<Props> = ({
       const res = await vithaiApi.createQualityTest(
         csrfToken,
         {
-          lotId: testLotId || lots[0]?.lot_id,
-          testDateLocal: snapshot?.asOfDateLocal ?? "2026-12-03",
+          lotId: testLotId || allLots[0]?.lot_id,
+          testDateLocal: testedOn || today,
           testMethod: "RAG_DOLL_CLOTH",
           testedSeedCount: Number(testedCount),
           germinatedSeedCount: Number(germCount),
@@ -286,7 +298,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
       await onRefresh();
       onNotify(t("inventory.test_recorded", "Quality assessment recorded with atomic destructive sample deduction."));
     } catch (err) {
-      const msg = err instanceof Error ? err.message : t("inventory.test_failed", "Quality test failed");
+      const msg = errorText(t, err, t("inventory.test_failed", "Quality test failed"));
       setQualityRes({ error: msg, status: err instanceof ApiError ? err.status : undefined });
       onNotify(msg, true);
     }
@@ -303,7 +315,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
         ? adjDispatchedPayload
         : {
             seasonId: adjSeasonId || seasons[0]?.season_id || "sea-1",
-            lotId: adjLotId || lots[0]?.lot_id || "",
+            lotId: adjLotId || allLots[0]?.lot_id || "",
             eventKind: adjKind,
             grams: adjGrams,
             reasonText: adjReasonText.trim(),
@@ -319,7 +331,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
       onNotify(msg, true);
       return;
     }
-    if (!Number.isInteger(parsedInt) || parsedInt <= 0) {
+    if (!Number.isInteger(parsedInt) || parsedInt <= 0 || parsedInt > 1_000_000_000) {
       const msg = t("inventory.adj_grams_positive_int", "Adjustment quantity must be a positive integer in grams.");
       patchAdjData((p) => isUnresolvedAdjustment(p.status) ? p : ({ ...p, status: "rejected", lastError: msg, lastReceipt: { error: msg } }));
       onNotify(msg, true);
@@ -403,7 +415,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
     } catch (err) {
       // A rejection on a retry (including 401, 403 or 409) does not prove the earlier
       // attempt did not commit. Conservatively retain the exact operation until reconciled.
-      const msg = err instanceof Error ? err.message : t("inventory.adjustment_failed", "Stock adjustment failed");
+      const msg = errorText(t, err, t("inventory.adjustment_failed", "Stock adjustment failed"));
       if (firstDispatch && err instanceof ApiError) {
         try {
           const rejected = recordDefinitiveInitialRejection(adjScope, inFlightState, err.status, err.code, msg);
@@ -433,10 +445,13 @@ export const InventoryWorkspace: React.FC<Props> = ({
     await dispatchAdjustment(adjStatus === "committed");
   }
 
+  const lotLabel = (l: (typeof allLots)[number]) => `${l.lot_code} · ${varietyName(t, varieties, l.variety_id)} (${gramsText(l.physical_mass_grams)})`;
+  const germPercent = Number(testedCount) > 0 ? Math.round((Number(germCount) / Number(testedCount)) * 100) : 0;
+
   return (
     <section id="tab-inventory" role="tabpanel" aria-label={t("nav.inventory", "Inventory & Quality")}>
       <div className="card">
-        <h2>{t("inventory.title", "Inventory Lots & Eligibility")}</h2>
+        <h2>{t("inventory.title", "Seed in the store")}</h2>
         <div className="toolbar">
           <input
             id="lot-search"
@@ -447,85 +462,174 @@ export const InventoryWorkspace: React.FC<Props> = ({
             aria-label={t("inventory.search_aria", "Search lots")}
             style={{ maxWidth: 260 }}
           />
-          <select id="lot-filter" value={eligFilter} onChange={(e) => setEligFilter(e.target.value)} aria-label={t("inventory.filter_aria", "Filter eligibility")} style={{ maxWidth: 220 }}>
-            <option value="ALL">{t("inventory.filter_all", "All Eligibility States")}</option>
-            <option value="ELIGIBLE">ELIGIBLE</option>
-            <option value="HOLD_UNTESTED">HOLD_UNTESTED</option>
-            <option value="QUARANTINED">QUARANTINED</option>
-            <option value="HOLD_FAILED_QUALITY">HOLD_FAILED_QUALITY</option>
+          <select id="lot-filter" value={eligFilter} onChange={(e) => setEligFilter(e.target.value)} aria-label={t("inventory.filter_aria", "Filter by status")} style={{ maxWidth: 240 }}>
+            <option value="ALL">{t("inventory.filter_all", "All statuses")}</option>
+            {["ELIGIBLE", "HOLD_UNTESTED", "QUARANTINED", "DAMAGED", "EXPIRED", "CONSERVATION_ONLY"].map((c) => (
+              <option key={c} value={c}>{codeLabel(t, c)}</option>
+            ))}
           </select>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>{t("col.lot_code", "Lot Code")}</th>
-              <th>{t("col.variety", "Variety")}</th>
-              <th>{t("col.physical_g", "Physical (g)")}</th>
-              <th>{t("col.reserved_g", "Regen Reserved (g)")}</th>
-              <th>{t("col.eligible_g", "Eligible (g)")}</th>
-              <th>{t("col.quality", "Quality")}</th>
-              <th>{t("col.eligibility", "Eligibility")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lots.map((l) => (
-              <tr key={l.lot_id} data-lot-id={l.lot_id}>
-                <td>{l.lot_code}</td>
-                <td>{l.variety_id}</td>
-                <td>{l.physical_mass_grams.toLocaleString()}</td>
-                <td>{(l.committed_regen_reserved_grams ?? 0).toLocaleString()}</td>
-                <td>{l.eligible_unreserved_grams.toLocaleString()}</td>
-                <td>{l.quality_test_status}</td>
-                <td><span className="badge">{l.distribution_eligibility}</span></td>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>{t("col.lot_code", "Lot")}</th>
+                <th>{t("col.variety", "Variety")}</th>
+                <th>{t("col.physical_g", "In store (g)")}</th>
+                <th>{t("col.reserved_g", "Set aside to grow (g)")}</th>
+                <th>{t("col.eligible_g", "Can be given out (g)")}</th>
+                <th>{t("col.quality", "Germination test")}</th>
+                <th>{t("col.eligibility", "Status")}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {lots.map((l) => {
+                const blocked =
+                  l.distribution_eligibility === "ELIGIBLE" &&
+                  l.quality_test_status === "PASSED" &&
+                  l.eligible_unreserved_grams === 0 &&
+                  l.physical_mass_grams > (l.committed_regen_reserved_grams ?? 0);
+                return (
+                  <tr key={l.lot_id} data-lot-id={l.lot_id}>
+                    <td>{l.lot_code}</td>
+                    <td>{varietyName(t, varieties, l.variety_id)}</td>
+                    <td>{l.physical_mass_grams.toLocaleString("en-IN")}</td>
+                    <td>{(l.committed_regen_reserved_grams ?? 0).toLocaleString("en-IN")}</td>
+                    <td>
+                      {l.eligible_unreserved_grams.toLocaleString("en-IN")}
+                      {blocked && <span className="field-hint">{t("lots.blocked_hint", "No approved quality rule for this variety, or the test or expiry date is out of date.")}</span>}
+                    </td>
+                    <td>{codeLabel(t, l.quality_test_status)}</td>
+                    <td><span className={`badge ${l.distribution_eligibility === "ELIGIBLE" && l.physical_mass_grams > 0 ? "badge-eligible" : "badge-draft"}`}>{l.physical_mass_grams === 0 ? t("lots.empty", "Empty") : codeLabel(t, l.distribution_eligibility)}</span></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div className="card">
-        <h3>{t("inventory.create_variety_title", "Register Seed Variety")}</h3>
-        <form id="form-create-variety" onSubmit={handleCreateVariety} className="form-grid">
-          <input id="inp-var-id" value={newVarId} onChange={(e) => setNewVarId(e.target.value)} placeholder={t("inventory.var_id_placeholder", "Variety ID (e.g. var-new-01)")} aria-label={t("col.variety", "Variety ID")} required />
-          <input id="inp-var-code" value={newVarCode} onChange={(e) => setNewVarCode(e.target.value)} placeholder={t("inventory.var_code_placeholder", "Variety Code (e.g. V-NEW)")} aria-label={t("inventory.var_code_aria", "Variety Code")} required />
-          <input id="inp-var-name-en" value={newVarNameEn} onChange={(e) => setNewVarNameEn(e.target.value)} placeholder={t("inventory.var_name_en_placeholder", "English Name")} aria-label={t("inventory.var_name_en_aria", "Variety English Name")} required />
-          <input id="inp-var-name-ta" value={newVarNameTa} onChange={(e) => setNewVarNameTa(e.target.value)} placeholder={t("inventory.var_name_ta_placeholder", "Tamil Name")} aria-label={t("inventory.var_name_ta_aria", "Variety Tamil Name")} />
-          <label style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <input id="chk-var-packet" type="checkbox" checked={newVarPacket} onChange={(e) => setNewVarPacket(e.target.checked)} />
-            {t("inventory.enforce_whole_packets", "Enforce Whole Packets (500 g)")}
-          </label>
-          <button id="btn-create-variety" className="btn" type="submit" disabled={!canWrite}>{t("action.create_variety", "Register Variety")}</button>
-        </form>
-        {varietyRes && <pre id="variety-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(varietyRes, null, 2)}</pre>}
-      </div>
-
-      <div className="card">
-        <h3>{t("inventory.record_receipt_title", "Record Physical Receipt")}</h3>
+        <h3>{t("inventory.record_receipt_title", "A. Seed has arrived")}</h3>
         <form id="form-receipt" onSubmit={handleReceipt} className="form-grid">
-          <input id="inp-rcpt-variety" value={varietyId} onChange={(e) => setVarietyId(e.target.value)} placeholder={t("col.variety", "Variety ID")} aria-label={t("col.variety", "Variety ID")} />
-          <input id="inp-rcpt-lot-code" value={lotCode} onChange={(e) => setLotCode(e.target.value)} placeholder={t("inventory.lot_code_placeholder", "Lot Code (e.g. LOT-2026-09)")} aria-label={t("col.lot_code", "Lot Code")} required />
-          <input id="inp-rcpt-grams" type="number" step="1" min="1" value={grams} onChange={(e) => setGrams(e.target.value)} placeholder={t("col.physical_g", "Integer Grams")} aria-label={t("col.physical_g", "Receipt Grams")} required />
-          <button id="btn-record-receipt" className="btn" type="submit" disabled={!canWrite}>{t("action.record_receipt", "Record Receipt")}</button>
+          <Field label={t("forecast.variety", "Seed variety")} hint={t("lots.new_variety_hint", "Not listed? Add it under \"New variety\" below.")}>
+            <select id="inp-rcpt-variety" value={receiptVarietyId} onChange={(e) => setVarietyId(e.target.value)}>
+              {varieties.map((v) => (
+                <option key={v.variety_id} value={v.variety_id}>{v.variety_code} — {varietyName(t, varieties, v.variety_id)}</option>
+              ))}
+            </select>
+          </Field>
+          <Field label={t("col.lot_code", "Lot")} hint={t("inventory.lot_code_placeholder", "For example LOT-2026-09")}>
+            <input id="inp-rcpt-lot-code" value={lotCode} onChange={(e) => setLotCode(e.target.value)} required />
+          </Field>
+          <Field label={t("lots.weight", "Weight received (g)")}>
+            <input id="inp-rcpt-grams" type="number" step="1" min="1" max="1000000000" value={grams} onChange={(e) => setGrams(e.target.value)} required />
+          </Field>
+          <Field label={t("lots.received_on", "Date it arrived")}>
+            <input id="inp-rcpt-date" type="date" max={today} value={receivedOn || today} onChange={(e) => setReceivedOn(e.target.value)} />
+          </Field>
+          <Field label={t("lots.best_before", "Best before (optional)")} hint={t("lots.best_before_hint", "After this day the seed is no longer given out.")}>
+            <input id="inp-rcpt-expiry" type="date" min={receivedOn || today} value={bestBefore} onChange={(e) => setBestBefore(e.target.value)} />
+          </Field>
+          <button id="btn-record-receipt" className="btn" type="submit" disabled={!canWrite}>{t("action.record_receipt", "Save seed receipt")}</button>
         </form>
-        {receiptRes && <pre id="receipt-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(receiptRes, null, 2)}</pre>}
+        {receiptRes && (
+          <>
+            {receiptRes.error ? <ErrorResult t={t} message={receiptRes.error} /> : (
+              <ResultCard tone="good" title={t("inventory.receipt_recorded", "Seed receipt saved.")}>
+                <p>{t("lots.receipt_next", "Next: record a germination test. The seed stays on hold until it passes.")}</p>
+              </ResultCard>
+            )}
+            <TechnicalDetails t={t} id="receipt-result" data={receiptRes} />
+          </>
+        )}
       </div>
 
       <div className="card">
-        <h3>{t("inventory.record_test_title", "Record Germination & Quality Test")}</h3>
+        <h3>{t("inventory.record_test_title", "B. Germination test")}</h3>
         <form id="form-quality-test" onSubmit={handleQualityTest} className="form-grid">
-          <select id="sel-qt-lot" value={testLotId || lots[0]?.lot_id || ""} onChange={(e) => setTestLotId(e.target.value)} aria-label={t("inventory.test_lot_aria", "Lot for Quality Test")}>
-            {lots.map((l) => <option key={l.lot_id} value={l.lot_id}>{l.lot_code} ({l.physical_mass_grams} g)</option>)}
-          </select>
-          <input id="inp-qt-tested" type="number" step="1" min="1" value={testedCount} onChange={(e) => setTestedCount(e.target.value)} aria-label={t("inventory.tested_count", "Tested Seed Count")} />
-          <input id="inp-qt-germ" type="number" step="1" min="0" value={germCount} onChange={(e) => setGermCount(e.target.value)} aria-label={t("inventory.germ_count", "Germinated Seed Count")} />
-          <input id="inp-qt-sample-grams" type="number" step="1" min="0" value={sampleGrams} onChange={(e) => setSampleGrams(e.target.value)} aria-label={t("inventory.sample_grams", "Destructive Sample Grams")} />
-          <button id="btn-submit-test" className="btn" type="submit" disabled={!canWrite || lots.length === 0}>{t("action.submit_test", "Submit Quality Test")}</button>
+          <Field label={t("col.lot_code", "Lot")}>
+            <select id="sel-qt-lot" value={testLotId || allLots[0]?.lot_id || ""} onChange={(e) => setTestLotId(e.target.value)}>
+              {allLots.map((l) => <option key={l.lot_id} value={l.lot_id}>{lotLabel(l)}</option>)}
+            </select>
+          </Field>
+          <Field label={t("lots.tested_on", "Test date")}>
+            <input id="inp-qt-date" type="date" max={today} value={testedOn || today} onChange={(e) => setTestedOn(e.target.value)} />
+          </Field>
+          <Field label={t("inventory.tested_count", "Seeds tested")}>
+            <input id="inp-qt-tested" type="number" step="1" min="1" value={testedCount} onChange={(e) => setTestedCount(e.target.value)} />
+          </Field>
+          <Field label={t("inventory.germ_count", "Seeds that sprouted")} hint={t("lots.germ_percent", "{pct}% sprouted", { pct: germPercent })}>
+            <input id="inp-qt-germ" type="number" step="1" min="0" max={testedCount} value={germCount} onChange={(e) => setGermCount(e.target.value)} />
+          </Field>
+          <Field label={t("inventory.sample_grams", "Seed used up by the test (g)")}>
+            <input id="inp-qt-sample-grams" type="number" step="1" min="0" value={sampleGrams} onChange={(e) => setSampleGrams(e.target.value)} />
+          </Field>
+          <button id="btn-submit-test" className="btn" type="submit" disabled={!canWrite || allLots.length === 0}>{t("action.submit_test", "Save test result")}</button>
         </form>
-        {qualityRes && <pre id="quality-test-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(qualityRes, null, 2)}</pre>}
+        {qualityRes && (
+          <>
+            {qualityRes.error ? <ErrorResult t={t} message={qualityRes.error} /> : (
+              <ResultCard
+                tone={qualityRes.verdict === "PASSED" ? "good" : "bad"}
+                title={t("lots.test_result", "Test result: {verdict}, {pct}% sprouted", {
+                  verdict: codeLabel(t, qualityRes.verdict),
+                  pct: Math.round(asNumber(qualityRes.germinationRatio) * 100),
+                })}
+              >
+                <p>
+                  {qualityRes.distributionEligibility === "ELIGIBLE"
+                    ? t("lots.now_ready", "This lot can now be given out.")
+                    : t("lots.stays_held", "This lot stays on hold. At least {pct}% must sprout in its newest test.", { pct: Math.round(asNumber(qualityRes.minGerminationRatio) * 100) })}
+                </p>
+                <p>{t("lots.test_used", "{grams} used by the test has been taken off the stock.", { grams: gramsText(qualityRes.destructiveSampleGrams) })}</p>
+              </ResultCard>
+            )}
+            <TechnicalDetails t={t} id="quality-test-result" data={qualityRes} />
+          </>
+        )}
       </div>
 
+      <details className="card fold">
+        <summary><h3>{t("inventory.create_variety_title", "New variety")}</h3></summary>
+        <form id="form-create-variety" onSubmit={handleCreateVariety} className="form-grid">
+          <Field label={t("inventory.var_code_aria", "Short code")} hint={t("inventory.var_code_placeholder", "For example V-NEW")}>
+            <input id="inp-var-code" value={newVarCode} onChange={(e) => setNewVarCode(e.target.value)} required />
+          </Field>
+          <Field label={t("inventory.var_name_en_aria", "Name in English")}>
+            <input id="inp-var-name-en" minLength={2} value={newVarNameEn} onChange={(e) => setNewVarNameEn(e.target.value)} required />
+          </Field>
+          <Field label={t("inventory.var_name_ta_aria", "Name in Tamil")}>
+            <input id="inp-var-name-ta" lang="ta" value={newVarNameTa} onChange={(e) => setNewVarNameTa(e.target.value)} />
+          </Field>
+          <Field label={t("lots.variety_id", "Record ID (optional)")} hint={t("lots.variety_id_hint", "Made from the short code if left empty.")}>
+            <input id="inp-var-id" value={newVarId} onChange={(e) => setNewVarId(e.target.value)} />
+          </Field>
+          <label className="check">
+            <input id="chk-var-packet" type="checkbox" checked={newVarPacket} onChange={(e) => setNewVarPacket(e.target.checked)} />
+            {t("inventory.enforce_whole_packets", "Give out only in whole 500 g packets")}
+          </label>
+          <button id="btn-create-variety" className="btn" type="submit" disabled={!canWrite}>{t("action.create_variety", "Add variety")}</button>
+        </form>
+        {varietyRes && (
+          <>
+            {varietyRes.error ? <ErrorResult t={t} message={varietyRes.error} /> : (
+              <ResultCard tone="good" title={t("inventory.variety_created", "Variety added.")}>
+                <p>
+                  {t("lots.variety_next", "Starting rule: at least {pct}% must sprout, and a test counts for {days} days. Next, an administrator sets its reserve under Planning, step 1.", {
+                    pct: Math.round(asNumber(varietyRes.provisionalMinGerminationRatio) * 100),
+                    days: asNumber(varietyRes.provisionalMaxTestAgeDays),
+                  })}
+                </p>
+              </ResultCard>
+            )}
+            <TechnicalDetails t={t} id="variety-result" data={varietyRes} />
+          </>
+        )}
+      </details>
+
       <div className="card">
-        <h3>{t("inventory.stock_adjustment_title", "Record Stock Adjustment (Physical Loss / Reversal)")}</h3>
+        <h3>{t("inventory.stock_adjustment_title", "C. Seed lost or an entry to correct")}</h3>
         <div
           id="adj-op-status"
           data-adj-status={adjStatus}
@@ -534,7 +638,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
           data-adj-corrupt-blocked={String(isCorruptBlocked)}
           style={{ fontSize: "0.82rem", marginBottom: 8 }}
         >
-          <strong>{t("inventory.adj_status_label", "Operation Status")}:</strong> {isCorruptBlocked ? "corrupt_storage_blocked" : adjStatus}
+          <strong>{t("inventory.adj_status_label", "Operation Status")}:</strong> {codeLabel(t, isCorruptBlocked ? "corrupt_storage_blocked" : adjStatus)}
         </div>
         {adjStorageError && (
           <div id="adj-storage-error" className="alert alert-error" role="alert" style={{ marginBottom: 12 }}>
@@ -564,43 +668,70 @@ export const InventoryWorkspace: React.FC<Props> = ({
           </div>
         )}
         <form id="form-stock-adjustment" onSubmit={handleAdjustment} className="form-grid">
-          <select id="sel-adj-season" disabled={adjFieldsLocked} value={adjSeasonId || seasons[0]?.season_id || ""} onChange={(e) => patchAdjPayload({ seasonId: e.target.value })} aria-label={t("inventory.adj_season_aria", "Season for Stock Adjustment")}>
-            {seasons.map((s) => <option key={s.season_id} value={s.season_id}>{s.season_code} ({s.season_id})</option>)}
-          </select>
-          <select id="sel-adj-lot" disabled={adjFieldsLocked} value={adjLotId || lots[0]?.lot_id || ""} onChange={(e) => patchAdjPayload({ lotId: e.target.value })} aria-label={t("inventory.adj_lot_aria", "Lot for Stock Adjustment")}>
-            {lots.map((l) => <option key={l.lot_id} value={l.lot_id}>{l.lot_code} ({l.physical_mass_grams} g)</option>)}
-          </select>
-          <select id="sel-adj-kind" disabled={adjFieldsLocked} value={adjKind} onChange={(e) => patchAdjPayload({ eventKind: e.target.value as "PHYSICAL_LOSS" | "REVERSAL_CORRECTION" })} aria-label={t("inventory.adj_kind_aria", "Adjustment Kind")}>
-            <option value="PHYSICAL_LOSS">PHYSICAL_LOSS</option>
-            <option value="REVERSAL_CORRECTION" disabled={!isAdmin}>REVERSAL_CORRECTION (Admin)</option>
-          </select>
-          <input id="inp-adj-grams" disabled={adjFieldsLocked} type="number" step="1" min="1" value={adjGrams} onChange={(e) => patchAdjPayload({ grams: e.target.value })} aria-label={t("inventory.adj_grams_aria", "Adjustment Grams")} required />
-          <input id="inp-adj-reason" disabled={adjFieldsLocked} value={adjReasonText} onChange={(e) => patchAdjPayload({ reasonText: e.target.value })} placeholder={t("inventory.adj_reason_placeholder", "Adjustment Reason")} aria-label={t("inventory.adj_reason_aria", "Adjustment Reason")} required />
+          <Field label={t("col.season", "Season")}>
+            <select id="sel-adj-season" disabled={adjFieldsLocked} value={adjSeasonId || seasons[0]?.season_id || ""} onChange={(e) => patchAdjPayload({ seasonId: e.target.value })}>
+              {seasons.map((s) => <option key={s.season_id} value={s.season_id}>{codeLabel(t, s.season_type)} ({s.season_code})</option>)}
+            </select>
+          </Field>
+          <Field label={t("col.lot_code", "Lot")}>
+            <select id="sel-adj-lot" disabled={adjFieldsLocked} value={adjLotId || allLots[0]?.lot_id || ""} onChange={(e) => patchAdjPayload({ lotId: e.target.value })}>
+              {allLots.map((l) => <option key={l.lot_id} value={l.lot_id}>{lotLabel(l)}</option>)}
+            </select>
+          </Field>
+          <Field label={t("inventory.adj_kind_aria", "What happened?")}>
+            <select id="sel-adj-kind" disabled={adjFieldsLocked} value={adjKind} onChange={(e) => patchAdjPayload({ eventKind: e.target.value as "PHYSICAL_LOSS" | "REVERSAL_CORRECTION" })}>
+              <option value="PHYSICAL_LOSS">{codeLabel(t, "PHYSICAL_LOSS")}</option>
+              <option value="REVERSAL_CORRECTION" disabled={!isAdmin}>{codeLabel(t, "REVERSAL_CORRECTION")}</option>
+            </select>
+          </Field>
+          <Field label={t("inventory.adj_grams_aria", "Weight (g)")}>
+            <input id="inp-adj-grams" disabled={adjFieldsLocked} type="number" step="1" min="1" value={adjGrams} onChange={(e) => patchAdjPayload({ grams: e.target.value })} required />
+          </Field>
+          <Field label={t("inventory.adj_reason_aria", "Reason")}>
+            <input id="inp-adj-reason" minLength={3} disabled={adjFieldsLocked} value={adjReasonText} onChange={(e) => patchAdjPayload({ reasonText: e.target.value })} required />
+          </Field>
           {adjKind === "REVERSAL_CORRECTION" && (
-            <input id="inp-adj-target-movement" disabled={adjFieldsLocked} value={adjCounterMovementId} onChange={(e) => patchAdjPayload({ counterEntryMovementId: e.target.value })} placeholder={t("inventory.adj_target_movement_placeholder", "Target Movement ID to Reverse")} aria-label={t("inventory.adj_target_movement_aria", "Target Movement ID")} required />
+            <Field label={t("inventory.adj_target_movement_aria", "Record number of the entry to reverse")}>
+              <input id="inp-adj-target-movement" disabled={adjFieldsLocked} value={adjCounterMovementId} onChange={(e) => patchAdjPayload({ counterEntryMovementId: e.target.value })} required />
+            </Field>
           )}
-          <input
-            id="inp-adj-idem-key"
-            value={adjIdemKey}
-            readOnly
-            aria-readonly="true"
-            placeholder={t("inventory.adj_idem_placeholder", "Idempotency-Key")}
-            aria-label={t("inventory.adj_idem_aria", "Adjustment Idempotency Key")}
-            required
-          />
           <button id="btn-adj-new-key" className="btn btn-secondary" type="button" onClick={handleStartNewLogicalAdjustment} disabled={!scopeReady || !canWrite || isSubmittingAdj || hasUnresolvedPending || isCorruptBlocked || !scopedAdj.hydrated || scopedAdj.scopeKey !== scopeKey}>
-            {t("action.new_idempotency_key", "New Logical Key")}
+            {t("action.new_idempotency_key", "Start a new entry")}
           </button>
           <button
             id="btn-submit-adjustment"
             className="btn"
             type="submit"
-            disabled={!scopeReady || !canWrite || isSubmittingAdj || isCorruptBlocked || hasUnresolvedPending || !scopedAdj.hydrated || scopedAdj.scopeKey !== scopeKey || lots.length === 0 || (adjKind === "REVERSAL_CORRECTION" && !isAdmin)}
+            disabled={!scopeReady || !canWrite || isSubmittingAdj || isCorruptBlocked || hasUnresolvedPending || !scopedAdj.hydrated || scopedAdj.scopeKey !== scopeKey || allLots.length === 0 || (adjKind === "REVERSAL_CORRECTION" && !isAdmin)}
           >
             {t("action.submit_adjustment", "Submit Stock Adjustment")}
           </button>
         </form>
-        {adjustmentRes && <pre id="adjustment-result" style={{ overflowX: "auto", fontSize: "0.82rem" }}>{JSON.stringify(adjustmentRes, null, 2)}</pre>}
+        <TechnicalDetails t={t}>
+          <Field label={t("inventory.adj_idem_aria", "Entry key (stops double saving)")}>
+            <input
+              id="inp-adj-idem-key"
+              form="form-stock-adjustment"
+              value={adjIdemKey}
+              readOnly
+              aria-readonly="true"
+              required
+            />
+          </Field>
+        </TechnicalDetails>
+        {adjustmentRes && (
+          <>
+            {adjustmentRes.error ? <ErrorResult t={t} message={adjustmentRes.error} /> : (
+              <ResultCard tone="good" title={t("lots.adj_saved", "Stock change saved")}>
+                <p>
+                  {t("lots.record_number", "Record number (needed only to reverse it):")}{" "}
+                  <code>{String(adjustmentRes.movementId ?? "—")}</code>
+                </p>
+              </ResultCard>
+            )}
+            <TechnicalDetails t={t} id="adjustment-result" data={adjustmentRes} />
+          </>
+        )}
       </div>
     </section>
   );

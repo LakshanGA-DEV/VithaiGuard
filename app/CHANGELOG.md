@@ -1,5 +1,32 @@
 # VithaiGuard Changelog
 
+## v0.9.4 — Full audit, bug fixes and plain-language interface (26 December 2026)
+The mathematical engine, the database schema and the locked policies (C05, B-PART) are unchanged. Each server fix below has a test in `tests/test_v094_audit_fixes.py` that fails on v0.9.3.
+
+**Seed safety and accuracy**
+- A **failed germination test** crashed and was not saved, so the lot stayed open for distribution. It is now saved and the lot is set apart.
+- An older test entered late, or two tests on the same day, could give a lot the wrong status. The newest test now always decides, and a passed test never releases a damaged, expired or conservation-only lot.
+- Germination tests brought in from a file did not change the lot's status, and "pest damage" was ignored. Files and the form now use the same rule.
+- A receipt with a **future date** was accepted and then blocked every screen, with no way to undo it. Future and impossible dates are refused.
+- Very large numbers, damaged files, unknown test methods and impossible snapshot dates caused server errors. They are refused with a clear message.
+- The history list could be out of order. It is now always newest first.
+- The dashboard shortfall is worked out variety by variety, failed lots are no longer counted as waiting for a test, and a form no longer saves to a different lot or variety from the one shown.
+
+**Workflow**
+- A **new variety could never be shared**, because nothing in the app could give it a germination rule or a reserve. New varieties start with the bank's provisional rule (D06: 75%), and an administrator sets the reserve in Planning. Sharing stays blocked until the reserve is set.
+- After one shortage, a variety could never be shared again because partly filled requests stayed open. Requests can now be closed, cancelled and reopened.
+- The session ended after exactly one hour, even in the middle of work, and signing in again needs a restart. It now ends after one hour **without use**.
+- Excel dates and headings such as "Lot Code" are understood. Lot codes already in use, empty codes and empty files are found before importing. More spellings of personal-data columns are refused.
+- New date fields: date received, best before, test date.
+- `start.py` starts everything with one command and signs the browser in to view.
+
+**Readability**
+- Result cards in English and Tamil replace raw JSON (still under "Technical details"); labelled fields; a "What to do next" list; refusals explained in plain words in both languages; the chosen language is remembered; a confirmation before a backup is restored.
+- The forecast's assumptions are visible and editable; one fixed scenario is shown as enough or short, not as a probability.
+
+**Tests:** 20 backend suites, 11 unit tests, and 13 browser tests on each of the two demo profiles (one new test follows a new variety from first receipt to a second round of sharing).
+**Not done yet:** 392 new or reworded Tamil strings await review (`docs/engineering/TAMIL_REVIEW_PLAIN_LANGUAGE_UI.md`), and the owner-host verification on macOS has not been rerun.
+
 ## v0.9.3 — "Vithai Intelligence" Dashboard Redesign (7 December 2026)
 Built from the owner-verified v0.9.2 (`38ddda3`). Backend, ledger, mathematics and policy state unchanged.
 - **App shell:** left sidebar with icons, brand, offline indicator and a drawn village scene; page header with the workspace title, seed bank and current season cards, role badge and language toggle. On screens narrower than 900 px the sidebar becomes a scrolling top bar. Tab buttons keep `role="tab"`, `data-tab` and arrow-key navigation (now also Up/Down).

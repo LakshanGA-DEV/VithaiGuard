@@ -176,7 +176,7 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
 
     await sharedPage.goto(baseUrl, { waitUntil: "networkidle" });
     await expect(sharedPage.locator("#status-banner")).toHaveAttribute("role", "status");
-    await expect(sharedPage.locator("header")).toContainText("v0.9.3");
+    await expect(sharedPage.locator("header")).toContainText("v0.9.4");
   });
 
   test("02. Single-use launcher exchange, runtime credential bootstrap, and administrator unlock", async () => {
@@ -253,6 +253,7 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
     const varPromise = sharedPage.waitForResponse(
       (r) => r.url().endsWith("/v1/varieties") && r.request().method() === "POST"
     );
+    await sharedPage.click("details.fold > summary");
     await sharedPage.fill("#inp-var-id", "var-e2e-01");
     await sharedPage.fill("#inp-var-code", "E2E-V1");
     await sharedPage.fill("#inp-var-name-en", "E2E Synthetic Bulk Paddy");
@@ -264,7 +265,7 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
     const rcptPromise = sharedPage.waitForResponse(
       (r) => r.url().endsWith("/v1/receipts") && r.request().method() === "POST"
     );
-    await sharedPage.fill("#inp-rcpt-variety", "var-e2e-01");
+    await sharedPage.selectOption("#inp-rcpt-variety", "var-e2e-01");
     await sharedPage.fill("#inp-rcpt-lot-code", "LOT-E2E-QA");
     await sharedPage.fill("#inp-rcpt-grams", "2000");
     await sharedPage.click("#btn-record-receipt");
@@ -515,10 +516,10 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
     const m1R = await m1P;
     const m1 = (await m1R.json()) as Record<string, any>;
     if (EXPECT_PROFILE === "default") {
-      // Registering a variety does not approve quality/conservation/reserve policies.
+      // A new variety starts with the provisional germination rule but no reserve, so planning still fails closed.
       expect(m1R.status()).toBe(422);
       expect(m1.detail?.errorCode).toBe("SIMULATION_REJECTED");
-      expect(m1.detail?.message).toMatch(/quality\/conservation policy/i);
+      expect(m1.detail?.message).toMatch(/no reserve is set/i);
     } else {
       expect(m1R.status()).toBe(200);
       expect(m1.result.contractVersion).toBe("1.0.0-review");
@@ -779,6 +780,7 @@ test.describe.serial(`VithaiGuard v0.8.8 Compiled-React E2E Acceptance (${EXPECT
       (r) => r.url().endsWith("/v1/recovery/restore") && r.request().method() === "POST"
     );
     await sharedPage.click("#btn-restore-backup");
+    await sharedPage.click("#btn-restore-confirm");
     const rstR = await rstP;
     expect(rstR.status()).toBe(200);
 
