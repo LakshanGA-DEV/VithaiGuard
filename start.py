@@ -42,6 +42,8 @@ def prepare_interface(rebuild: bool) -> None:
         return
     npm = shutil.which("npm")
     if npm is None:
+        if not (frontend / "static_fallback" / "app.js").exists():
+            raise SystemExit("Please install Node.js 20 or newer (nodejs.org), then run this again.")
         print("Note: Node.js was not found, so the simple built-in interface is used. Install Node.js 20+ for the full one.", flush=True)
         return
     print("First run: building the interface (needs internet once)...", flush=True)

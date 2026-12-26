@@ -140,6 +140,7 @@ v0.9.3 passed the full verification on macOS on 7 December 2026; v0.9.4 still ha
 
 ## Documentation
 
+- [docs/VithaiGuard_project_summary.pdf](docs/VithaiGuard_project_summary.pdf): five-page summary: need, idea, technology and limits
 - [docs/PROJECT_EXPLAINED.md](docs/PROJECT_EXPLAINED.md): the full explanation, from problem to maths to code
 - [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md): recorded project decisions
 - [docs/engineering/SECURITY_REVIEW.md](docs/engineering/SECURITY_REVIEW.md): threat model and findings
