@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>VithaiGuard — Every Seed, Accounted</title>
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">VithaiGuard <small class="tamil">விதைகார்ட்</small></a>
+  <div class="links">
+    <a href="#lab">Fair allocation</a><a href="#features">Features</a><a href="#principles">Principles</a>
+  </div>
+  <a class="pill" href="/" style="margin-left:auto">Open the app →</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="heroCanvas" aria-label="Animated seeds flowing into a fair allocation, with the conservation reserve protected"></canvas>
+  <div class="hero-inner">
+    <div class="kicker"><span class="dot"></span> Community seed banks <span class="tamil">சமூக விதை வங்கி</span> Offline · Tamil-first</div>
+    <h1>Every seed,<span class="outline">accounted<span class="goldword">.</span></span></h1>
+    <div class="hero-sub">
+      <p>A seed bank is a promise between seasons. <b>VithaiGuard keeps the ledger</b> — what came in, what germinates, who received what, and what must never be touched — <b>with no internet at all.</b></p>
+      <div class="viewswitch" role="group" aria-label="Hero visual">
+        <button data-view="alloc" aria-pressed="true">Allocation</button>
+        <button data-view="germ" aria-pressed="false">Germination</button>
+        <button data-view="short" aria-pressed="false">Shortage</button>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span><b>4,000 g</b> in store</span>
+      <span><b>800 g reserve (20%)</b> — protected first</span>
+      <span><b>800 g × 4 households</b>, exact whole grams</span>
+      <span class="tamil">மனிதனே முடிவு செய்வான் — the human decides</span>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div></div>
+
+<section class="manifesto"><div class="wrap reveal">
+  <p class="big">Hybrid seed must be bought again every season. <span class="hl">Native seed belongs to the village</span> — if someone remembers whose it is, how alive it is, and how it was shared. <span class="ta tamil">விதை நினைவு, விவசாயியின் உரிமை.</span> VithaiGuard is that memory, kept on one device, in Tamil first.</p>
+</div></section>
+
+<section class="lab" id="lab"><div class="wrap">
+  <div class="eyebrow" style="color:var(--gold)">Fair allocation · நியாயமான பங்கீடு</div>
+  <h2>The split,<br><em>computed fairly.</em></h2>
+  <p class="lede">Drag the sliders. The reserve is protected before anyone is served, then the rest is shared fairly, here in equal parts because every household asks for the same, rounded by largest remainder so every gram is accounted for.</p>
+
+  <div class="lab-grid">
+    <div>
+      <div class="control"><label for="total">Seed in store <output id="totalOut">12,000 g</output></label>
+        <input type="range" id="total" min="1000" max="50000" step="500" value="12000"></div>
+      <div class="control"><label for="households">Households <output id="hhOut">12</output></label>
+        <input type="range" id="households" min="4" max="40" step="1" value="12"></div>
+      <div class="control"><label for="reserve">Conservation reserve <output id="resOut">20%</output></label>
+        <input type="range" id="reserve" min="5" max="40" step="1" value="20"></div>
+      <p class="note">The app follows the same rules: whole grams only, no fractions lost to rounding, and the reserve can never be allocated away — even in a shortage year.</p>
+    </div>
+    <div>
+      <div class="result-cards">
+        <div class="rcard reserve"><div class="n" id="resGrams">2,400 g</div><div class="l">🔒 Reserve — untouched</div></div>
+        <div class="rcard"><div class="n" id="distGrams">9,600 g</div><div class="l">Shared out</div></div>
+        <div class="rcard"><div class="n" id="perHh">800 g</div><div class="l">Per household</div></div>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <div class="bars-cap"><span id="barsLeft">12 households</span><span>gold = receives the +1 g remainder</span><span id="barsRight">Σ = 9,600 g ✓</span></div>
+      <div class="formula" id="formula"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">What it does</div>
+  <h2>Six tools.<br>One <em>ledger.</em></h2>
+  <div class="feat" id="featList"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap germ">
+  <div class="reveal">
+    <div class="eyebrow">Germination tests · முளைப்பு சோதனை</div>
+    <h2 style="font-size:clamp(36px,5.5vw,68px)">Is this seed<br>still <em>alive?</em></h2>
+    <p class="lede">Sow a sample of 100, count what sprouts. Drag to see how viability is recorded against every lot — so dead seed is never shared as if it were living.</p>
+    <div class="control" style="max-width:420px;margin-top:30px">
+      <label for="sprouted" style="color:var(--mut)">Sprouted of 100 <output id="sproutOut" style="color:var(--gold2)">86</output></label>
+      <input type="range" id="sprouted" min="0" max="100" step="1" value="86">
+    </div>
+  </div>
+  <div>
+    <div class="seedgrid" id="seedGrid" aria-hidden="true"></div>
+    <div style="display:flex;align-items:baseline;gap:18px;margin-top:22px;flex-wrap:wrap">
+      <div class="score"><span id="germScore">86</span><span>%</span></div>
+      <p class="note" style="color:var(--mut);max-width:260px" id="germVerdict">Strong lot — share with confidence, sow at normal rate.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="principles" id="principles"><div class="wrap">
+  <div class="eyebrow">Principles, not promises</div>
+  <h2>Built for the<br>village, <em>as it is.</em></h2>
+  <div class="pgrid">
+    <div class="pcell"><div class="big">0<span> bars</span></div><p>No internet needed. Works fully offline, on the device in hand.</p></div>
+    <div class="pcell"><div class="big tamil">தமிழ்<span> முதல்</span></div><p>Tamil-first interface, English alongside — not translated as an afterthought.</p></div>
+    <div class="pcell"><div class="big">1<span> g</span></div><p>Exact whole grams. Largest-remainder rounding — nothing vanishes.</p></div>
+    <div class="pcell"><div class="big">Human<span> decides</span></div><p>The app computes and warns. People approve every allocation.</p></div>
+    <div class="pcell"><div class="big">RIDE<span> 2027</span></div><p>Rural-technology prototype by a team of four, led by Lakshan G A.</p></div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Record</h3><div class="ta tamil">பதிவு செய்</div><p>Every lot in and out — variety, season, grams.</p></div>
+    <div class="step"><span class="n">02</span><h3>Test</h3><div class="ta tamil">சோதனை செய்</div><p>Germination counts keep viability honest, lot by lot.</p></div>
+    <div class="step"><span class="n">03</span><h3>Share fairly</h3><div class="ta tamil">நியாயமாகப் பகிர்</div><p>Reserve first, then a split everyone can inspect.</p></div>
+    <div class="step"><span class="n">04</span><h3>Regenerate</h3><div class="ta tamil">மீண்டும் வளர்</div><p>Ageing lots are shortlisted for grow-out before they die in storage.</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div class="eyebrow">விதைகார்ட் · VithaiGuard</div>
+  <h2>Protect the<br>next harvest.</h2>
+  <div class="tamil-big tamil">அடுத்த அறுவடையைக் காப்போம்</div>
+  <a class="pill gold" href="#lab" style="background:var(--soil);color:var(--cream)">Run a fair split ↑</a>
+</div></section>
+
+<footer>
+  <div class="word">VITHAIGUARD</div>
+  <div class="meta"><span>சமூக விதை வங்கி — community seed bank ledger</span><span>Offline · Tamil-first · whole grams</span><span>RIDE 2027 · rural technology</span></div>
+</footer>
+
+<script src="landing.js"></script>
+</body>
+</html>

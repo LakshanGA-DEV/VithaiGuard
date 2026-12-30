@@ -405,6 +405,7 @@ pre { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--line); border-radi
   display: flex; align-items: center; gap: 10px; margin: 0 12px 14px; padding: 10px 12px; border-radius: 12px;
   background: rgba(3, 12, 8, 0.85); border: 1px solid var(--line);
 }
+.about-link { display: block; margin-top: 10px; text-align: center; font-size: 0.8rem; color: var(--ink-2); }
 .offline-pill svg { color: var(--emerald); flex: none; }
 .offline-pill strong { display: block; font-size: 0.85rem; color: var(--ink); }
 .offline-pill small { display: block; font-size: 0.75rem; color: var(--ink-2); }

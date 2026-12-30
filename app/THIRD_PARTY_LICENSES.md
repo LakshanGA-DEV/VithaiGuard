@@ -30,3 +30,7 @@ Installed via npm on an internet-enabled owner/build workstation (not bundled in
 ## 4. Upstream VithaiGuard Assets
 - **Astra 6.2 Mathematical Engine (`1.0.0-review`) & Integration Bridge v0.4** — Included byte-identically (`57/57` files) in `engine/bridge_v04/` under the VithaiGuard RIDE 2027 project governance rules.
 - **Separately Versioned Proposals (`proposals/`)** — Reviewable non-activated proposals (`VithaiGuard_Domain_Linked_Reversal_Policy_Proposal_v0.8.3` and `VithaiGuard_Astra_Wilson_Correction_Proposal_v1.0.1-proposed`) awaiting explicit Project Lead / Astra authority approval.
+
+## Landing page fonts
+
+Bricolage Grotesque, IBM Plex Mono and Noto Sans Tamil in `frontend/public/landing-fonts/` use the SIL Open Font License 1.1. The licence texts are in `frontend/public/landing-fonts/LICENSE.txt`.

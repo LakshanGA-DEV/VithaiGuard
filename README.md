@@ -21,6 +21,19 @@
 
 ---
 
+## Landing page
+
+Open `/static/landing.html` in the running app. Everything on it moves and can be tried out.
+
+![VithaiGuard landing page](docs/screenshots/landing-page.webp)
+
+<details>
+<summary>On a phone</summary>
+
+<img src="docs/screenshots/landing-page-phone.webp" alt="VithaiGuard landing page on a phone" width="300">
+
+</details>
+
 ## Why this exists
 
 Community seed banks keep traditional crop varieties alive by lending seed to farmers and collecting a share back after harvest. A coordinator has to keep many things in mind at the same time: how much seed is really in storage, which lots passed their germination test, who still owes seed, and how much must be held back so a variety is never lost.
