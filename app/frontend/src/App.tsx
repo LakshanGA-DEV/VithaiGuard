@@ -178,6 +178,7 @@ export default function App() {
               <small>{t("dash.offline_sub", "Working locally on this computer")}</small>
             </div>
           </div>
+          <a className="about-link" href="/static/landing.html">{t("dash.about", "About VithaiGuard")}</a>
         </div>
       </aside>
 

@@ -1,5 +1,8 @@
 # VithaiGuard Changelog
 
+## Unreleased
+- A landing page at `/static/landing.html`, linked from the bottom of the menu. Its fonts are bundled, so it works without internet.
+
 ## v0.9.4 — Full audit, bug fixes and plain-language interface (26 December 2026)
 The mathematical engine, the database schema and the locked policies (C05, B-PART) are unchanged. Each server fix below has a test in `tests/test_v094_audit_fixes.py` that fails on v0.9.3.
 
