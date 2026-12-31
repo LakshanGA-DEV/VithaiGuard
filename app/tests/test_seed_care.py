@@ -25,7 +25,7 @@ ADMIN = "care-admin-pass-1"
 CARD = {
     "varietyId": "var-1", "contributorCode": "FARMER-12", "originPlace": "Natham", "conditions": {"SALT": "PUBLISHED"},
     "durationMinDays": 130, "durationMaxDays": 140, "growingNote": "Direct sowing", "useNote": "Straw for cattle",
-    "sourceText": "PLOS ONE 2021", "consentToShare": True,
+    "sourceText": "Biotechnology Reports 2021", "consentToShare": True,
 }
 
 
