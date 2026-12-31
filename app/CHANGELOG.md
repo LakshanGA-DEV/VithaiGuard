@@ -1,6 +1,7 @@
 # VithaiGuard Changelog
 
 ## Unreleased
+- A printable Tamil and English sharing sheet for farmers, with a signature column and a clear approved / not yet approved mark. Its new Tamil wording still needs review.
 - A landing page at `/static/landing.html`, linked from the bottom of the menu. Its fonts are bundled, so it works without internet.
 
 ## v0.9.4 — Full audit, bug fixes and plain-language interface (26 December 2026)

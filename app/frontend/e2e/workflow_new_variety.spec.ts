@@ -97,7 +97,21 @@ test("13. New variety from first receipt to a second round of sharing, using onl
     await page.locator("#form-request select").selectOption("var-ms");
     await page.click("#btn-draft-m2");
     await expect(page.locator("#btn-approve-m2")).toHaveText("Approve and issue 8,000 g");
+    // The farmers' sheet is printable in both languages and says it is not yet approved.
+    const sheet = page.locator(".share-sheet");
+    await expect(sheet).toBeHidden();
+    await page.evaluate(() => { window.print = () => {}; });
+    await page.click("#btn-print-share-sheet");
+    await page.emulateMedia({ media: "print" });
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText("GROUP-A");
+    await expect(sheet).toContainText("Suggestion only, not yet approved");
+    await expect(sheet).toContainText("விதைப் பகிர்வுத் தாள்");
+    await expect(page.locator("#btn-approve-m2")).toBeHidden();
+    await page.emulateMedia({ media: "screen" });
+    await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
     await page.click("#btn-approve-m2");
+    await expect(sheet).toContainText("Approved by the coordinator");
     await expect(page.locator("#tab-distribution")).toContainText("8,000 g issued as 2 loan(s)");
     expect((await lot()).physical_mass_grams).toBe(2000);
 

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { vithaiApi } from "../api/client";
+import { ShareSheet } from "./ShareSheet";
 import { computeOutstandingLoanGrams, computeRemainingRequestGrams, currentSeasonId } from "./DashboardWorkspace";
 import type { OperationalSnapshot, UserRole } from "../types/api";
 import { Field, ResultCard, TechnicalDetails, asList, asNumber, asRecord, codeLabel, grams, lotCode, reasonText, varietyName, type Translate, errorText } from "./ui";
@@ -272,6 +273,25 @@ export const DistributionWorkspace: React.FC<Props> = ({ snapshot, role, csrfTok
                 })}
               </ul>
             </ResultCard>
+            {lines.length > 0 && (
+              <ShareSheet
+                t={t}
+                approved={approved}
+                date={snapshot?.asOfDateLocal ?? ""}
+                varietyEn={varieties.find((v) => v.variety_id === activeVarietyId)?.name_en ?? ""}
+                varietyTa={varieties.find((v) => v.variety_id === activeVarietyId)?.name_ta ?? ""}
+                rows={lines.map((line) => {
+                  const id = String(line.requestId);
+                  return {
+                    id,
+                    group: asked[id]?.group ?? id,
+                    asked: asked[id]?.asked ?? null,
+                    given: asNumber(line.recommendedGrams),
+                    percent: Math.round(asNumber(line.fulfillmentRatio) * 100),
+                  };
+                })}
+              />
+            )}
             <TechnicalDetails t={t} id="m2-draft-result" data={draftSummary} />
           </>
         )}

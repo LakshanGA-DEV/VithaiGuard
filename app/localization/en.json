@@ -534,5 +534,11 @@
   "import.CUMULATIVE_LOSS_EXCEEDS_BALANCE": "The losses add up to more than this lot holds.",
   "import.DUPLICATE_ROW_DETECTED": "This row repeats an earlier one.",
   "status.ready": "Ready. All records are saved on this computer.",
-  "lots.empty": "Empty"
+  "lots.empty": "Empty",
+  "sheet.print": "Print sheet for farmers",
+  "sheet.title": "Seed sharing sheet",
+  "sheet.approved": "Approved by the coordinator",
+  "sheet.not_approved": "Suggestion only, not yet approved",
+  "sheet.signature": "Signature on collection",
+  "sheet.note": "Amounts are in grams. Ask the coordinator if you have a question about your share."
 }
