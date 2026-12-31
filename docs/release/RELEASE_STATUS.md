@@ -1,4 +1,20 @@
-# Current status — v0.9.4 (26 December 2026)
+# Current status: main branch (31 December 2026)
+
+After v0.9.4: a printable sharing sheet and the Seed Care & Knowledge screen; see "Unreleased" in `app/CHANGELOG.md`. Checked on Linux (Python 3.13):
+
+| Verification | Result |
+|---|---|
+| Backend, engine, security, seed care and localisation suites | 21/21 PASS |
+| Typecheck, unit tests, production build | PASS, 11/11 |
+| Playwright with Chrome, profiles `default` and `m1-nonpacket-demo` | 14/14 + 14/14 PASS |
+| Storage check against a separate calculation, 150 random lots | 0 differences |
+| pip-audit and npm audit | No known vulnerabilities |
+
+Still open: everything listed under v0.9.4 below, and the Tamil review of the new wording (`docs/engineering/TAMIL_REVIEW_SEED_CARE.md`). Synthetic data only (D26, D31).
+
+---
+
+# Status of v0.9.4 (26 December 2026)
 
 Full audit, bug fixes and plain-language interface; see `app/CHANGELOG.md`. Checked on Linux (Python 3.13, Node 22):
 

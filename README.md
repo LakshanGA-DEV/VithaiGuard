@@ -74,6 +74,10 @@ All pictures are from the running app on made-up demo data.
 |---|---|
 | <img src="docs/screenshots/fair_share.png" width="420" alt="Fair sharing screen" /> | <img src="docs/screenshots/forecast.png" width="420" alt="Planning and forecast screen" /> |
 
+| Seed care: which lots need attention, and seed for a salty field |
+|---|
+| <img src="docs/screenshots/seed_care.png" width="840" alt="Seed Care and Knowledge screen" /> |
+
 | Tamil interface | Stock and germination tests | On a phone-sized screen |
 |---|---|---|
 | <img src="docs/screenshots/dashboard_tamil.png" width="300" alt="Dashboard in Tamil" /> | <img src="docs/screenshots/inventory.png" width="300" alt="Inventory screen" /> | <img src="docs/screenshots/phone_dashboard.png" width="150" alt="Dashboard at phone width" /> |
@@ -144,7 +148,7 @@ VithaiGuard/
 | Backend and engine suites | 21/21 pass |
 | Unit tests of the interface | 11/11 pass |
 | Browser tests (Chrome, two demo profiles) | 28/28 pass |
-| Dependency audit (`pip-audit`, `npm audit`, 26 December 2026) | No known vulnerabilities |
+| Dependency audit (`pip-audit`, `npm audit`, 31 December 2026) | No known vulnerabilities |
 
 v0.9.3 passed the full verification on macOS on 7 December 2026; v0.9.4 still has to be rerun there. What changed is in [app/CHANGELOG.md](app/CHANGELOG.md).
 

@@ -1,3 +1,9 @@
+# VithaiGuard after v0.9.4: current state (31 December 2026)
+
+- **Added:** a printable sharing sheet and the Seed Care & Knowledge screen (storage check, seed for a difficult field, variety cards). Backend 21/21, unit 11/11, Playwright 28/28 on Linux. The engine, the ledger tables and the locked policies are unchanged; `variety_cards` is one new table made on the first save. **The macOS owner-host run is still to be done.** Competition demo on synthetic data only (D31).
+
+---
+
 # VithaiGuard v0.9.4 — Current State (26 December 2026)
 
 - **v0.9.4** fixes the bugs found in a full audit, completes the workflow for new varieties and partly filled requests, and puts the interface in plain words. Backend 20/20, unit 11/11, Playwright 26/26 on Linux. The engine, schema and locked policies are unchanged. **The macOS owner-host run is still to be done.** Competition demo on synthetic data only (D31).

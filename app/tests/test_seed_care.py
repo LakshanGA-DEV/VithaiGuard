@@ -114,8 +114,9 @@ class SeedCare(unittest.TestCase):
             self.assertEqual(self.care(lot)["actions"], action, code)
         self.assertIsNone(self.care(lot)["moistureLimitPct"])
         self.assertEqual(seed_care.moisture_limit("PADDY", "HERMETIC_BAG"), 8.0)
-        for bad in (0, -1, 40.1, "damp"):
-            r = self.c.post("/v1/tests", json={"lotId": lot, "testDateLocal": "2026-12-01", "testedSeedCount": 100, "germinatedSeedCount": 95, "moisturePct": bad})
+        for bad in (0, -1, 40.1, "damp", True, float("nan"), float("inf")):
+            body = {"lotId": lot, "testDateLocal": "2026-12-01", "testedSeedCount": 100, "germinatedSeedCount": 95, "moisturePct": bad}
+            r = self.c.post("/v1/tests", content=json.dumps(body), headers={"Content-Type": "application/json"})
             self.assertEqual(r.status_code, 422, bad)
 
     def test_a_dried_lot_is_cleared_by_the_new_reading(self) -> None:
@@ -182,6 +183,10 @@ class SeedCare(unittest.TestCase):
         ):
             r = self.save(**change)
             self.assertEqual((r.status_code, r.json()["detail"]["errorCode"]), (status, code), change)
+        for broken in ("a\x00b", "\ud800", "x\x1b[2J"):
+            for field in ("growingNote", "sourceText", "varietyId"):
+                r = self.c.post("/v1/variety-cards", content=json.dumps({**CARD, field: broken}), headers={"Content-Type": "application/json"})
+                self.assertEqual(r.status_code, 422, (field, broken.encode("ascii", "backslashreplace")))
         self.assertEqual(self.c.post("/v1/variety-cards", json={"varietyId": "var-1"}).status_code, 422)
         self.assertEqual(self.save(consentToShare="yes").status_code, 422)
         self.assertEqual(self.c.get("/v1/variety-cards").json()["cards"], [])
@@ -203,6 +208,19 @@ class SeedCare(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         with sqlite3.connect(self.db_path) as db:
             self.assertEqual([json.loads(x[0])["useNote"] for x in db.execute("SELECT payload_json FROM variety_cards")], [CARD["useNote"]])
+
+    def test_the_optional_schema_update_keeps_the_cards(self) -> None:
+        self.save()
+        r = self.c.post("/v1/admin/migrate-oa-g01", json={"confirmCandidateMigration": True})
+        if r.status_code == 200:  # needs its own policy approval; run the migration directly when the route is closed
+            self.assertTrue(r.json()["logicalDataPreserved"])
+        else:
+            from migrations import run_candidate_migration_oa_g01
+            self.assertTrue(run_candidate_migration_oa_g01(self.db_path, backup_dir=Path(self._tmp.name) / "b")["logicalDataPreserved"])
+        with sqlite3.connect(self.db_path) as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM variety_cards").fetchone()[0], 1)
+            with self.assertRaises(sqlite3.IntegrityError):
+                db.execute("DELETE FROM variety_cards")
 
     # --- Field match ---
     def match(self, query: str) -> dict:

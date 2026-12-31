@@ -26,6 +26,8 @@ from typing import Any, Dict, List, Optional
 
 import pydantic
 from fastapi import Cookie, FastAPI, Header, HTTPException, Query, Request, Response
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StrictInt, Field
@@ -267,6 +269,12 @@ class ReceiptCreateRequest(BaseModel):
             return g
 
 
+def check_moisture(v: Any) -> None:
+    """A number above 0 and at most 40; `true`, text and NaN are not measurements."""
+    if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v <= 40):
+        raise ValueError("moisturePct must be a number above 0 and at most 40")
+
+
 class QualityTestCreateRequest(BaseModel):
     lotId: str
     testDateLocal: str = str_field(..., pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
@@ -274,7 +282,7 @@ class QualityTestCreateRequest(BaseModel):
     testedSeedCount: Any
     germinatedSeedCount: Any
     destructiveSampleGrams: Any = 0
-    moisturePct: Optional[float] = Field(default=None, gt=0, le=40)
+    moisturePct: Optional[Any] = None
     verdict: Optional[str] = None
 
     if PYDANTIC_V2:
@@ -291,6 +299,7 @@ class QualityTestCreateRequest(BaseModel):
                 raise ValueError("IA-L04: germinatedSeedCount must satisfy 0 <= germinatedSeedCount <= testedSeedCount")
             if self.destructiveSampleGrams < 0:
                 raise ValueError("IA-L04: destructiveSampleGrams must be >= 0")
+            check_moisture(self.moisturePct)
             return self
     else:
         @validator("testedSeedCount", "germinatedSeedCount", "destructiveSampleGrams")
@@ -306,6 +315,7 @@ class QualityTestCreateRequest(BaseModel):
                 raise ValueError("IA-L04: germinatedSeedCount must satisfy 0 <= germinatedSeedCount <= testedSeedCount")
             if isinstance(s, int) and s < 0:
                 raise ValueError("IA-L04: destructiveSampleGrams must be >= 0")
+            check_moisture(values.get("moisturePct"))
             return values
 
 
@@ -594,6 +604,17 @@ def create_app(
     # Safety net: an unexpected ledger or engine refusal is reported as one, never as a bare server error.
     def _as_response(exc: HTTPException) -> JSONResponse:
         return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+
+    @app.exception_handler(RequestValidationError)
+    async def on_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+        try:
+            return await request_validation_exception_handler(request, exc)
+        except ValueError:
+            # The refusal repeats what was sent; NaN or broken Unicode in it cannot be written as JSON.
+            return JSONResponse(status_code=422, content={"detail": [
+                {"type": e["type"], "loc": [str(x).encode("ascii", "replace").decode() for x in e["loc"]], "msg": "This value is not valid."}
+                for e in exc.errors()
+            ]})
 
     @app.exception_handler(sqlite3.IntegrityError)
     async def on_integrity_error(_request: Request, exc: sqlite3.IntegrityError) -> JSONResponse:

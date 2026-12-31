@@ -1,10 +1,11 @@
 # VithaiGuard Changelog
 
 ## Unreleased
-**A new screen, Seed Care & Knowledge, for three problems beside sharing** (`backend/seed_care.py`, 21 tests in `tests/test_seed_care.py`, browser test 14). Stock, reserves, loans, the M1-M4 engine and the locked policies (C05, B-PART) are unchanged.
+**A new screen, Seed Care & Knowledge, for three problems beside sharing** (`backend/seed_care.py`, 22 tests in `tests/test_seed_care.py`, browser test 14). Stock, reserves, loans, the M1-M4 engine and the locked policies (C05, B-PART) are unchanged.
 - **Seed dying in storage:** every lot in stock is checked for an old or missing test, a real fall in germination (one-sided two-proportion test, 5% level, same test method), too much moisture and a passed best-before date. The germination form has a new optional moisture field. Moisture limits are only applied to paddy: 13%, or 8% in vapour-proof storage (Indian Minimum Seed Certification Standards, 2013).
 - **Choosing seed for a flooded, dry or salty field:** finds varieties whose saved card says they stand up to it, with the source and the amount that can be shared above the reserve. It never guesses for a variety without a card.
 - **Knowledge that is never written down:** variety cards with farmer code, village, crop time, growing notes, uses and source. Every version is kept, each save is in the hash-chained history, and only cards a farmer agreed to share are exported. The cards live in one new table, `variety_cards`, made on the first save.
+- A value that is not a real number (NaN), or broken text characters, in any form used to give a server error. It is now refused with a clear message.
 - The new Tamil wording is listed in `docs/engineering/TAMIL_REVIEW_SEED_CARE.md` and still needs review.
 
 - A printable Tamil and English sharing sheet for farmers, with a signature column and a clear approved / not yet approved mark. Its new Tamil wording still needs review.

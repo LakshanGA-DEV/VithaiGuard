@@ -156,6 +156,11 @@ def _clean(text: str) -> str:
     return unicodedata.normalize("NFC", text.strip())
 
 
+def _is_plain(text: str) -> bool:
+    """No hidden control characters or broken Unicode, which the database or the export could not carry."""
+    return all(ch in "\n\r\t" or unicodedata.category(ch) not in ("Cc", "Cs") for ch in text)
+
+
 def _missing(card: Dict[str, Any]) -> List[str]:
     filled = {**card, "durationDays": card["durationMinDays"]}
     return [k for k in CARD_DETAILS if not filled[k]]
@@ -265,8 +270,10 @@ def register_seed_care_routes(
             k: _clean(getattr(payload, k)) for k in ("contributorCode", "originPlace", "growingNote", "useNote", "sourceText")
         }
         for key, limit in (("contributorCode", 40), ("originPlace", 80), ("growingNote", 1000), ("useNote", 1000), ("sourceText", 300)):
-            if len(card[key]) > limit:
-                raise bad(f"{key} is too long.", key)
+            if len(card[key]) > limit or not _is_plain(card[key]):
+                raise bad(f"{key} is too long or has characters that cannot be saved.", key)
+        if not _is_plain(payload.varietyId):
+            raise bad("This variety id is not valid.", "varietyId")
         code = card["contributorCode"]
         if code and not (code.replace("-", "").isalnum() and any(ch.isdigit() for ch in code)):
             # A code such as FARMER-12, so that a person's name is not typed here by habit.
