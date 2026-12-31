@@ -63,12 +63,13 @@ FastAPI backend (app/backend)          ← security, validation, transactions
 | `app/backend/domain_integrity.py` | Ledger consistency checks and audit-chain verification |
 | `app/backend/recovery.py` | Backups, verified restore, logical fingerprints of a database |
 | `app/backend/import_export.py` | CSV and XLSX templates |
+| `app/backend/seed_care.py` | Storage check, seed for a difficult field, and variety cards |
 | `app/engine/bridge_v04/` | The bridge, the Astra engine (`upstream/astra/`), the database schema (`upstream/neon/PROVISIONAL_DATABASE_SCHEMA.sql`) and 64 engine tests |
-| `app/frontend/src/` | React interface: Dashboard, Inventory, Distribution, Planning, Reports |
-| `app/frontend/static_fallback/` | Plain HTML/JS interface used when the React build is missing |
+| `app/frontend/src/` | React interface: Dashboard, Inventory, Distribution, Planning, Seed Care & Knowledge, Reports |
+| `app/frontend/static_fallback/` | Plain HTML/JS interface used when the React build is missing. It does not have the Seed Care & Knowledge screen |
 | `app/launcher/start_local.py` | One command to start everything with a demo profile |
 | `app/localization/` | `en.json` and `ta.json`, plus a validator that checks both have the same keys |
-| `app/tests/` | Python suites and the Playwright browser acceptance suite (13 tests × 2 demo profiles) |
+| `app/tests/` | Python suites and the Playwright browser acceptance suite (14 tests × 2 demo profiles) |
 
 ### 3.2 The data model in brief
 
@@ -80,6 +81,8 @@ The ledger has 20 tables. The important ones:
 - `reserve_policies`: the conservation floor per variety and season.
 - `seed_requests`, `proposals`, `coordinator_approvals`, `loan_issues`, `return_receipts`: the path from "a farmer asks" to "seed is issued" to "seed comes back".
 - `audit_events`: the hash-chained history.
+
+One more table, `variety_cards`, is made the first time a card is saved. Its rows can be added but never changed or deleted.
 
 Triggers in the schema refuse impossible writes. For example, `issue_capacity_guard` aborts a loan issue that would take more than the lot's eligible stock or dip into the reserve.
 
@@ -159,7 +162,19 @@ surplus   = max(0, free − R)      ← the most that can be given out by choice
 
 **How it works.** Varieties with a current passing test at or below the low-stock cutoff are **URGENT**; others are **ROUTINE**; anything with missing, stale or failed tests goes to **REVIEW**, even if it is scarce, because planting seed that will not germinate wastes the season. Within the urgent tier, varieties are ordered by the shortest remaining planting window, then by whether a backup exists, then by local rarity. Every candidate must also pass season, sample-size, source-lot, reserve and plot-capacity checks.
 
-## 5. A request's journey through the system
+## 5. Three problems beside sharing
+
+These are separate from the four modules above and never change stock, reserves or loans.
+
+**Seed dying in storage.** Every lot in stock is checked against the results already saved. The screen says when a lot was never tested, when its last test is or soon will be too old, when too few seeds sprout, when its best-before date has passed, and when paddy is too damp to keep. The moisture limit is 13%, or 8% in vapour-proof storage (Indian Minimum Seed Certification Standards, 2013). Other crops are shown without a limit, because none has been checked for them yet.
+
+A fall in germination is only reported when it is larger than chance would usually explain. With 95 of 100 seeds sprouting before and 85 of 100 now, the pooled rate is 0.90, the spread is √(0.9 × 0.1 × (1/100 + 1/100)) = 0.042, and z = 0.10 / 0.042 = 2.36. That is above 1.645 (one-sided, 5% level), so it is reported. 95 to 92 gives z = 0.86 and is not. Only an earlier day and the same test method are compared.
+
+**Choosing seed for a difficult field.** The coordinator ticks flood, drought, salt or pests. The app lists the varieties whose card says they stand up to it, with where that knowledge comes from (farmers, a printed source or a field trial) and how much can be shared above the reserve. A variety without a card is named as not checked. It is never guessed.
+
+**Knowledge that is never written down.** A variety card holds a farmer code, the village, the crop time, how it is grown, its uses and the source. Every save makes a new version and an entry in the hash-chained history. Only cards a farmer agreed to share are in the download, and taking the agreement back removes the card from the next one. A card is a record for the seed bank, not a legal registration.
+
+## 6. A request's journey through the system
 
 1. A coordinator records requests (Distribution tab).
 2. They open Planning, preview the reserve (M3) and generate an allocation proposal (M2). The UI shows why each farmer got what they got.
@@ -168,7 +183,7 @@ surplus   = max(0, free − R)      ← the most that can be given out by choice
 5. If the same approval is sent twice (for example, a network retry), the idempotency records return the original result instead of issuing seed twice.
 6. When seed comes back, a return receipt will credit only the accepted quantity. This step is built and tested separately, and stays locked until the repayment rule (C05) is approved.
 
-## 6. Security, and why each control exists
+## 7. Security, and why each control exists
 
 | Threat | Control | Where |
 |---|---|---|
@@ -182,21 +197,21 @@ surplus   = max(0, free − R)      ← the most that can be given out by choice
 
 Open items: role credentials are reset on every restart (S2), and backups are not encrypted (S5). Both are policy decisions for the project lead. The full review is in `docs/engineering/SECURITY_REVIEW.md`.
 
-## 7. How correctness is checked
+## 8. How correctness is checked
 
 | Layer | What is checked | Latest result |
 |---|---|---|
 | Source manifest | Every source file matches its SHA-256 hash; no stray files | Pass |
 | Engine | 56 manifest files and 64 unit tests, unchanged since the engine was pinned | Pass |
 | Maths properties | Max-min optimality and reserve identities against brute force (about 650 comparisons) | Pass |
-| Backend suites | Ledger rules, HTTP journeys, API contract, recovery, security, and one test per bug found in the v0.9.4 audit | 20/20 |
+| Backend suites | Ledger rules, HTTP journeys, API contract, recovery, security, and one test per bug found in the v0.9.4 audit, and seed care | 21/21 |
 | Interface | TypeScript typecheck, unit tests, production build | 11/11 |
-| Browser | 13 end-to-end scenarios × 2 demo profiles, including Tamil, file import, backup, restart, and a new variety from first receipt to sharing | 26/26 |
+| Browser | 14 end-to-end scenarios × 2 demo profiles, including Tamil, file import, backup, restart, a new variety from first receipt to sharing, and seed care | 28/28 |
 | Localization | English and Tamil have identical keys; 25 terms flagged for expert review | Pass |
 
-These results are from Linux on 26 December 2026. The full run on macOS was last done for v0.9.3.
+These results are from Linux on 31 December 2026. The full run on macOS was last done for v0.9.3.
 
-## 8. The interface
+## 9. The interface
 
 A dark, glassy, high-contrast theme with emerald, cyan and amber accents, defined in one CSS file (`app/frontend/src/styles/theme.css`) and copied to the fallback UI. Design choices:
 
@@ -208,17 +223,17 @@ A dark, glassy, high-contrast theme with emerald, cyan and amber accents, define
 
 Pictures of the running app are in `docs/screenshots/`.
 
-## 9. What is finished and what is not
+## 10. What is finished and what is not
 
 | Working and tested on synthetic data | Not done (needs a decision, a reviewer or a partner) |
 |---|---|
-| Stock, germination tests, requests, fair sharing, loans, reserve, forecast, regeneration shortlist | Recording returned seed and topping up partly filled requests (rules C05 and B-PART) |
+| Stock, germination tests, requests, fair sharing, loans, reserve, forecast, regeneration shortlist, storage check, field match, variety cards | Recording returned seed and topping up partly filled requests (rules C05 and B-PART) |
 | Import, export, backup, restore, tamper check | Backup encryption and keeping credentials across restarts |
 | English and Tamil interface | Tamil review by a native speaker who knows agriculture |
 | Automated tests on Linux | v0.9.4 on macOS and Windows; low-cost laptops |
 | | Feedback from a real seed bank; several computers sharing one bank |
 
-## 10. Glossary
+## 11. Glossary
 
 | Term | Meaning |
 |---|---|
@@ -233,7 +248,7 @@ Pictures of the running app are in `docs/screenshots/`.
 | Idempotency | Sending the same request twice has the same effect as sending it once |
 | Hash chain | Each audit record includes the hash of the previous one, so edits are detectable |
 
-## 11. Questions to test your own understanding
+## 12. Questions to test your own understanding
 
 1. Why does the ledger store `delta_grams` movements instead of a single "current stock" number per lot?
 2. In the M2 packet example, show that giving A 5 packets and B 4 packets makes the worst case worse.
