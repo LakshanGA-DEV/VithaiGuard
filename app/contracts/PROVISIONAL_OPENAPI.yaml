@@ -2940,6 +2940,252 @@ paths:
       security:
       - cookieSession: []
         csrfHeader: []
+  /v1/seed-care/storage:
+    get:
+      summary: Storage Check
+      operationId: get_storage_check_v1_seed_care_storage_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation or policy error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/variety-cards:
+    get:
+      summary: List Variety Cards
+      operationId: list_variety_cards_v1_variety_cards_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation or policy error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+    post:
+      summary: Save Variety Card
+      operationId: save_variety_card_v1_variety_cards_post
+      parameters:
+      - required: true
+        schema:
+          title: X-Vg-Csrf
+          type: string
+        name: X-VG-CSRF
+        in: header
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VarietyCardRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation or policy error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+        csrfHeader: []
+  /v1/field-match:
+    get:
+      summary: Field Match
+      operationId: get_field_match_v1_field_match_get
+      parameters:
+      - required: false
+        schema:
+          type: string
+          default: ''
+        name: conditions
+        in: query
+        description: Comma-separated, any of FLOOD, DROUGHT, SALT, PEST_DISEASE. At least one is needed.
+      - required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 400
+        name: maxDays
+        in: query
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation or policy error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
+  /v1/exports/variety-cards.csv:
+    get:
+      summary: Export Variety Cards
+      operationId: export_variety_cards_v1_exports_variety_cards_csv_get
+      parameters:
+      - required: false
+        schema:
+          title: Vg Session
+          type: string
+        name: vg_session
+        in: cookie
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            text/csv:
+              schema:
+                type: string
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Authentication required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Forbidden (role, Host, Origin, or CSRF violation)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '422':
+          description: Validation or policy error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+      security:
+      - cookieSession: []
 components:
   schemas:
     AdjustmentCreateRequest:
@@ -3130,6 +3376,46 @@ components:
           title: Confirmcandidatemigration
           type: boolean
           default: false
+    VarietyCardRequest:
+      title: VarietyCardRequest
+      required:
+      - varietyId
+      type: object
+      properties:
+        varietyId:
+          type: string
+        contributorCode:
+          type: string
+          maxLength: 40
+        originPlace:
+          type: string
+          maxLength: 80
+        conditions:
+          type: object
+          additionalProperties:
+            type: string
+            enum:
+            - FARMER_EXPERIENCE
+            - PUBLISHED
+            - FIELD_TRIAL
+        durationMinDays:
+          type: integer
+          nullable: true
+        durationMaxDays:
+          type: integer
+          nullable: true
+        growingNote:
+          type: string
+          maxLength: 1000
+        useNote:
+          type: string
+          maxLength: 1000
+        sourceText:
+          type: string
+          maxLength: 300
+        consentToShare:
+          type: boolean
+          default: false
     QualityTestCreateRequest:
       title: QualityTestCreateRequest
       required:
@@ -3152,6 +3438,12 @@ components:
           title: Testedseedcount
         germinatedSeedCount:
           title: Germinatedseedcount
+        moisturePct:
+          type: number
+          nullable: true
+          exclusiveMinimum: true
+          minimum: 0
+          maximum: 40
         destructiveSampleGrams:
           title: Destructivesamplegrams
           default: 0

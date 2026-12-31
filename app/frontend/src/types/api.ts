@@ -208,3 +208,51 @@ export interface AdjustmentCreateDto {
   reasonText: string;
   counterEntryMovementId?: string | null;
 }
+
+export interface StorageLot {
+  lotId: string;
+  lotCode: string;
+  varietyId: string;
+  grams: number;
+  germinationPct: number | null;
+  previousGerminationPct: number | null;
+  lastTestDate: string | null;
+  retestBy: string | null;
+  moisturePct: number | null;
+  moistureDate: string | null;
+  moistureLimitPct: number | null;
+  actions: string[];
+}
+
+export interface VarietyCard {
+  varietyId: string;
+  contributorCode: string;
+  originPlace: string;
+  conditions: Record<string, string>;
+  durationMinDays: number | null;
+  durationMaxDays: number | null;
+  growingNote: string;
+  useNote: string;
+  sourceText: string;
+  consentToShare: boolean;
+  version: number;
+  savedAtUtc: string;
+  missing: string[];
+}
+
+export interface FieldMatchResult {
+  conditions: string[];
+  maxDays: number | null;
+  matches: Array<{
+    varietyId: string;
+    met: Record<string, string>;
+    notRecorded: string[];
+    durationMinDays: number | null;
+    durationMaxDays: number | null;
+    fitsTime: boolean | null;
+    availableGrams: number | null;
+    sourceText: string;
+    growingNote: string;
+  }>;
+  withoutCard: string[];
+}

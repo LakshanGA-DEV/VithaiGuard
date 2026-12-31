@@ -33,6 +33,7 @@ SUITES=(
   "v091_math_properties|python3 -m unittest tests/test_v091_math_properties.py"
   "v092_security_hardening|python3 -m unittest -v tests/test_v092_security_hardening.py"
   "v094_audit_fixes|python3 -m unittest -v tests/test_v094_audit_fixes.py"
+  "seed_care|python3 -m unittest tests/test_seed_care.py"
   "v088_execution_controls|python3 tests/verify_v088_execution_controls.py"
   "localization|python3 localization/validate_translations.py"
 )

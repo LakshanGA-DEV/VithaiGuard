@@ -5,11 +5,14 @@ import type {
   BackupVerifyDto,
   BootstrapCredentialsDto,
   ConservationPreviewDto,
+  FieldMatchResult,
   ImportPreviewResponse,
   OperationalSnapshot,
   SeedRequestCreateDto,
   SimulationPreviewDto,
+  StorageLot,
   UserRole,
+  VarietyCard,
 } from "../types/api";
 
 export class ApiError extends Error {
@@ -183,6 +186,12 @@ export const vithaiApi = {
     apiRequest<ImportPreviewResponse>("/v1/imports/preview", { method: "POST", csrfToken, body: payload }),
   commitImport: (csrfToken: string, payload: Record<string, unknown>) =>
     apiRequest<Record<string, unknown>>("/v1/imports/commit", { method: "POST", csrfToken, body: payload }),
+  getStorageCheck: () => apiRequest<{ asOfDateLocal: string; lots: StorageLot[] }>("/v1/seed-care/storage"),
+  getVarietyCards: () => apiRequest<{ cards: VarietyCard[]; detailCount: number }>("/v1/variety-cards"),
+  saveVarietyCard: (csrfToken: string, payload: Record<string, unknown>) =>
+    apiRequest<{ cardId: string; version: number }>("/v1/variety-cards", { method: "POST", csrfToken, body: payload }),
+  getFieldMatch: (conditions: string[], maxDays: string) =>
+    apiRequest<FieldMatchResult>(`/v1/field-match?${new URLSearchParams({ conditions: conditions.join(","), ...(maxDays ? { maxDays } : {}) })}`),
   verifyAudit: () => apiRequest<AuditVerifyResult>("/v1/audit/verify"),
   getSettings: () => apiRequest<Record<string, unknown>>("/v1/settings"),
   createBackup: (csrfToken: string) =>

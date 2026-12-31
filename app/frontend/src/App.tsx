@@ -7,16 +7,18 @@ import { DistributionWorkspace } from "./components/DistributionWorkspace";
 import { InventoryWorkspace } from "./components/InventoryWorkspace";
 import { PlanningWorkspace } from "./components/PlanningWorkspace";
 import { ReportsSystemWorkspace, type BackupIdentityState } from "./components/ReportsSystemWorkspace";
+import { SeedCareWorkspace } from "./components/SeedCareWorkspace";
 import { useLocale } from "./i18n/useLocale";
 import { codeLabel, errorText } from "./components/ui";
 import type { OperationalSnapshot, UserRole } from "./types/api";
 
-type TabId = "dashboard" | "inventory" | "distribution" | "planning" | "reports";
+type TabId = "dashboard" | "inventory" | "distribution" | "planning" | "care" | "reports";
 const TABS: Array<{ id: TabId; i18nKey: string; fallback: string; icon: IconName }> = [
   { id: "dashboard", i18nKey: "nav.dashboard", fallback: "Dashboard", icon: "home" },
   { id: "inventory", i18nKey: "nav.inventory", fallback: "Inventory & Quality", icon: "ledger" },
   { id: "distribution", i18nKey: "nav.distribution", fallback: "Distribution & Loans", icon: "loans" },
   { id: "planning", i18nKey: "nav.planning", fallback: "Planning & Conservation", icon: "intelligence" },
+  { id: "care", i18nKey: "nav.care", fallback: "Seed Care & Knowledge", icon: "sprout" },
   { id: "reports", i18nKey: "nav.reports", fallback: "Reports & System", icon: "reports" },
 ];
 
@@ -242,6 +244,7 @@ export default function App() {
         {activeTab === "planning" && (
           <PlanningWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onRefresh={refreshSnapshot} onNotify={notify} onSimulationResult={addSimulationRun} />
         )}
+        {activeTab === "care" && <SeedCareWorkspace snapshot={snapshot} role={role} csrfToken={csrfToken} t={t} onNotify={notify} />}
         {activeTab === "reports" && (
           <ReportsSystemWorkspace
             role={role}

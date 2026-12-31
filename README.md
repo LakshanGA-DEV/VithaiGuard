@@ -40,6 +40,8 @@ Community seed banks keep traditional crop varieties alive by lending seed to fa
 
 These decisions matter most when there is not enough seed for everyone. VithaiGuard is a small tool that helps with exactly that moment. It keeps an exact ledger, shows where shortages are likely, and suggests a fair way to share scarce seed. The coordinator always makes the final call.
 
+Three more problems sit beside this one. Stored seed can die without anyone noticing. A farmer with a salty or flooded field may not know which old variety can stand it. And what an older farmer knows about a variety is lost if nobody writes it down. The Seed Care & Knowledge screen is for these.
+
 It is designed for the conditions a village seed bank actually has:
 
 - **No internet.** Everything runs on one ordinary laptop, with no cloud account, no CDN and no tracking.
@@ -57,6 +59,9 @@ It is designed for the conditions a village seed bank actually has:
 | ⚖️ Fair allocation (M2) | Shares scarce seed by the **fraction of each request** that can be met. Simple cases use proportional shares with exact largest-remainder rounding to whole grams. With minimum amounts or packet sizes, an exact **max-min** method raises the worst-served request's fraction as high as possible first |
 | 🛡️ Conservation reserve (M3) | Seed that is never offered for distribution, so a variety cannot be lent out of existence |
 | 🌱 Regeneration (M4) | Shortlist of varieties that need to be grown out again soon |
+| 🌡️ Storage check | Says which stored lots are losing their life: old tests, a real fall in germination, or paddy too damp to keep |
+| 🧭 Seed for a difficult field | Finds the varieties recorded as standing up to flood, drought, salt or pests, with the source and the amount that can be shared |
+| 📖 Variety cards | Saves what farmers know about a variety, keeps every version, and exports only what they agreed to share |
 | 📑 Reports and backup | CSV and Excel import with a check before saving, CSV export, verified backup and restore, and a tamper-evident history |
 
 Every allocation comes with a plain-language explanation of *why* each farmer received that amount.
@@ -134,16 +139,16 @@ VithaiGuard/
 
 **v0.9.4: research prototype for a competition demo on synthetic data only. Not authorized for production or real farmer data.**
 
-| Check (26 December 2026, Linux) | Result |
+| Check (31 December 2026, Linux) | Result |
 |---|---|
-| Backend and engine suites | 20/20 pass |
+| Backend and engine suites | 21/21 pass |
 | Unit tests of the interface | 11/11 pass |
-| Browser tests (Chromium, two demo profiles) | 26/26 pass |
-| Dependency audit (`pip-audit`, `npm audit`) | No known vulnerabilities |
+| Browser tests (Chrome, two demo profiles) | 28/28 pass |
+| Dependency audit (`pip-audit`, `npm audit`, 26 December 2026) | No known vulnerabilities |
 
 v0.9.3 passed the full verification on macOS on 7 December 2026; v0.9.4 still has to be rerun there. What changed is in [app/CHANGELOG.md](app/CHANGELOG.md).
 
-**Limits to know about:** no field test with a real seed bank yet; the Tamil text needs a review by a native speaker who knows agriculture (392 new or reworded strings and 25 flagged terms); the 95% range of the forecast can be slightly off at the extremes, and its correction awaits a faculty review (D22); one computer only; the demo runs on a fixed date (3 December 2026) so results can be repeated. Project decisions are recorded in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md).
+**Limits to know about:** no field test with a real seed bank yet; the Tamil text needs a review by a native speaker who knows agriculture (the lists are in `docs/engineering/`); the 95% range of the forecast can be slightly off at the extremes, and its correction awaits a faculty review (D22); one computer only; the demo runs on a fixed date (3 December 2026) so results can be repeated. Project decisions are recorded in [docs/project-lead/DECISIONS.md](docs/project-lead/DECISIONS.md).
 
 ## Roadmap
 

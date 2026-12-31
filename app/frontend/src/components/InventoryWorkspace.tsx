@@ -98,6 +98,7 @@ export const InventoryWorkspace: React.FC<Props> = ({
   const [testedCount, setTestedCount] = useState("100");
   const [germCount, setGermCount] = useState("88");
   const [sampleGrams, setSampleGrams] = useState("25");
+  const [moisture, setMoisture] = useState("");
   const [qualityRes, setQualityRes] = useState<Record<string, unknown> | null>(null);
 
   // Persistent Logical Adjustment Identity bound to actual (bankId, workspaceEpoch, role, actorId, demoProfile)
@@ -290,11 +291,13 @@ export const InventoryWorkspace: React.FC<Props> = ({
           testedSeedCount: Number(testedCount),
           germinatedSeedCount: Number(germCount),
           destructiveSampleGrams: Number(sampleGrams),
+          ...(moisture ? { moisturePct: Number(moisture) } : {}),
           notes: "Coordinator germination test",
         },
         `ui-qt-${Date.now()}`
       );
       setQualityRes(res);
+      setMoisture(""); // a reading belongs to one lot only
       await onRefresh();
       onNotify(t("inventory.test_recorded", "Quality assessment recorded with atomic destructive sample deduction."));
     } catch (err) {
@@ -564,6 +567,9 @@ export const InventoryWorkspace: React.FC<Props> = ({
           </Field>
           <Field label={t("inventory.sample_grams", "Seed used up by the test (g)")}>
             <input id="inp-qt-sample-grams" type="number" step="1" min="0" value={sampleGrams} onChange={(e) => setSampleGrams(e.target.value)} />
+          </Field>
+          <Field label={t("care.moisture_input", "Seed moisture % (optional)")} hint={t("care.moisture_hint", "From a moisture meter. Leave empty if not measured.")}>
+            <input id="inp-qt-moisture" type="number" step="0.1" min="0.1" max="40" value={moisture} onChange={(e) => setMoisture(e.target.value)} />
           </Field>
           <button id="btn-submit-test" className="btn" type="submit" disabled={!canWrite || allLots.length === 0}>{t("action.submit_test", "Save test result")}</button>
         </form>

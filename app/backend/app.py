@@ -58,6 +58,7 @@ from v06_routes import (  # noqa: E402
     UnifiedImportPreviewRequest,
     register_v06_routes,
 )
+from seed_care import register_seed_care_routes  # noqa: E402
 from ledger_bridge import (  # noqa: E402
     Actor,
     ContractError,
@@ -273,6 +274,7 @@ class QualityTestCreateRequest(BaseModel):
     testedSeedCount: Any
     germinatedSeedCount: Any
     destructiveSampleGrams: Any = 0
+    moisturePct: Optional[float] = Field(default=None, gt=0, le=40)
     verdict: Optional[str] = None
 
     if PYDANTIC_V2:
@@ -1489,6 +1491,7 @@ def create_app(
         connect_for_import=connect_for_import,
         err_resp=err_resp,
     )
+    register_seed_care_routes(app, sec=sec, state=state, connect=connect, err_resp=err_resp)
 
     active_frontend = FRONTEND_REACT_DIST if use_react_ui else FRONTEND_STATIC_FALLBACK
     if active_frontend.exists():
